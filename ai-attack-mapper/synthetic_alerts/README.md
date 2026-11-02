@@ -1,37 +1,90 @@
-# Synthetic ATLAS alerts (40)
+# Synthetic alerts (200)
 
-40 synthetic alerts, 10 per category (A, B, C, D): 19 pilot alerts plus 21 from batch 2.
+200 source-backed synthetic alerts, **50 per category A, B, C and D**. The original
+40 records are unchanged and remain first; 160 are appended. The additions are
+ready for group review. Separate human review is not yet recorded.
 
-## Files
+## Files and separation
 
-In `synthetic_alerts/`:
-- `alerts_final.jsonl`: the alerts the Mapper reads. It is the source of truth for the alert text. Classifier fields are NULL; only `ground_truth_category` is set.
+- `synthetic_alerts/alerts_final.jsonl`: narratives in the existing schema.
+  Classifier/detector result fields remain NULL for the additions; only the
+  ground-truth category is supplied as evaluation metadata.
+- `evaluation/ground_truth_final.json`: 200 aligned answers, with the original
+  40 answer objects unchanged. New mappings use ATLAS 2026.10, ATT&CK 20.0 and
+  the project's OWASP LLM 2026 vocabulary.
+- `evaluation/ground_truth_atlas_2026_09_id_compatible.json`: the same answers,
+  withholding two post-2026.09 ATLAS mappings for the existing Mapper catalog.
+  Five other ATLAS entries have no asserted match in either key. Other labels
+  and supported mappings remain available for these alerts.
+- `evaluation/review_log.csv`: original review rows, followed by 160 attributed
+  same-agent review rows. No group member's approval is implied.
+- [evaluation/dataset_200/](../evaluation/dataset_200/README.md): readable alerts,
+  exact source/page evidence, duplicate comparisons, exclusions and a blank
+  two-person review checklist. This material contains answer information.
 
-In `evaluation/`, which holds the answers and must stay out of anything the Mapper container mounts:
-- `ground_truth_final.json`: the answer key.
-  - Framework cells (`atlas_technique_primary`, `atlas_techniques_supporting`, `attck_techniques`, `owasp_llm_2026`) hold bare IDs only.
-  - Qualifiers such as "inferred", "secondary" or "attempted" are in `framework_notes`, keyed by ID.
-  - `in_scope` is true for all 40.
-  - `case_type` is Incident or Exercise.
-- `review_log.csv`: one review row per alert. It sits here because some of its notes name the label terms that were removed from alerts.
+Keep `evaluation/` outside Mapper mounts. Use the `mapper_input` database view,
+which exposes only `id`, `source`, `input` and `output`.
 
-The loader `synthetic_alerts/load_alerts.py` loads `alerts_final.jsonl` into alerts.db. It does not load the answer key or assign splits.
+## Loading: existing scripts, unchanged
 
-## Run order
+Run from `ai-attack-mapper/` in the project's Python environment:
 
-Run these from `ai-attack-mapper/`:
+```bash
+python synthetic_alerts/load_alerts.py --db alert_store/alerts.db --schema alert_store/schema.sql
+python alert_store/load_answer_key.py evaluation/ground_truth_atlas_2026_09_id_compatible.json --db alert_store/alerts.db
+```
 
-1. `python3 synthetic_alerts/load_alerts.py --db alerts.db --schema alert_store/schema.sql`
-   Use schema.sql on a fresh alerts.db. Re-running skips rows that are already loaded.
-2. `alert_store/load_answer_key.py`, with `evaluation/ground_truth_final.json`
-3. `alert_store/assign_split.py`
+The compatible key is recommended with the checked-in ATLAS 2026.09 catalog and
+frozen Mapper prompt. To load the complete 2026.10 research mappings instead,
+use `evaluation/ground_truth_final.json` in the second command. Both use the
+same loader and source-reference joins. Read the
+[framework notes](../evaluation/dataset_200/FRAMEWORK_NOTES.md) before scoring.
 
-## Sources
+On a fresh database these load 200 alerts and 200 keys. On a database containing
+the original 40 they add 160 and skip existing rows. Repeating them does not
+duplicate records or replace classifications, keys or splits. Choosing a different
+key later does not update existing answers unless `--overwrite` is used; prefer
+a separate experiment database when comparing key versions.
 
-The alerts are derived from public MITRE ATLAS case studies (https://atlas.mitre.org, data v2026.09) and public threat reports from Microsoft, Google GTIG, OpenAI, Anthropic, the FBI/IC3 and CNN. Every case has its `source_url` in `ground_truth_final.json`.
+Loading does **not** assign splits. Existing assignments and the held-out lock
+are preserved; appended answers initially have no split. After group review,
+agree the expanded evaluation protocol before assigning splits. Do not force-redraw
+the old evaluation. On a separately approved fresh experiment database:
 
-## Review
+```bash
+python alert_store/assign_split.py --db alert_store/alerts_200.db --seed 42 --dev-fraction 0.4
+```
 
-- **Drafting:** each alert was drafted by Shadi Atieh with an LLM from a fixed prompt template.
-- **Faithfulness and label check:** Claude (claude-opus-5-5) checked every alert against its source on 2026-10-02 (pilot) and 2026-10-10 (batch 2), covering faithfulness, outcome wording and label leakage. The results are in `evaluation/review_log.csv`.
-- **Human spot-check:** [TO CONFIRM: who, when, which alerts, what was checked]
+Load that database first using `alert_store/alerts_200.db` in both loading commands.
+The existing splitter is category-stratified, not source-group-aware; consult
+`evaluation/dataset_200/source_groups.csv` when deciding the protocol.
+
+## Evidence and review
+
+The additions have 30 ATLAS case sources, one ATT&CK campaign source, 84 scenarios
+from 42 corpus papers and 45 primary external-report/disclosure scenarios. Different
+payloads, model names or paper titles alone were not accepted as independence;
+closest overlaps and exclusions are recorded per candidate.
+
+New outcome counts: 104 confirmed bounded results, 14 partial/mixed, two unsuccessful,
+three hypothetical/prototype and 37 unspecified. A confirmed result can be generated
+code or a simulated action rather than an observed production compromise. The 19
+LLM-CVX entries have unspecified individual success because the accessed paper
+provides aggregate results rather than per-case traces.
+
+The original 40 retain their existing authorship and review provenance. The 160
+additions received same-agent source, taxonomy and mechanism review. Group reviewers
+should record their actual names, verdicts and evidence notes in the checklist
+before treating the set as independently validated.
+
+## Offline verification
+
+With the existing Mapper dependencies installed, no model or API key is needed:
+
+```bash
+python -m unittest discover -s synthetic_alerts -p test_dataset_loading.py -v
+```
+
+Checks cover baseline preservation, fresh/incremental loading, idempotence, existing
+split/classification preservation, framework-specific scoring with blank ATLAS
+answers, and the alternate key's compatibility with the existing catalog.

@@ -1,0 +1,25 @@
+{
+  "atlas_new_mappings": "2026.10",
+  "existing_mapper_atlas": "2026.09",
+  "attack": "20.0",
+  "owasp": "2026",
+  "official_atlas_snapshot": "https://github.com/mitre-atlas/atlas-data/blob/f56c1468731d6428e5bf875263b4643b46d67437/dist/v6/ATLAS-2026.10.yaml",
+  "snapshot_hashes": [
+    {
+      "file": "research\\source_snapshots\\ATLAS-2026.10.yaml",
+      "bytes": 1154660,
+      "sha256": "ac41ee9f99a47084ba5fdfc77ae83a28687e12390240fffeb37df7914ffe142d"
+    },
+    {
+      "file": "research\\source_snapshots\\ATLAS-2026.09.yaml",
+      "bytes": 841482,
+      "sha256": "935efa93e28294432d3e2f537eb94991ef8d1f8c58341cd360ea3321ddb66688"
+    },
+    {
+      "file": "research\\source_snapshots\\enterprise-attack-20.0.json",
+      "bytes": 55271014,
+      "sha256": "81113ba98afa2928f3dcff62022539f7ce30c315c32e14422f11ff95ce534352"
+    }
+  ],
+  "note": "CNA/vendor sources and exact paper pages are linked per evidence record. No research PDFs, local databases, downloaded framework bundles or credentials are committed."
+}

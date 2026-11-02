@@ -1,0 +1,72 @@
+{
+  "total_alerts": 200,
+  "original_unchanged": 40,
+  "new_alerts": 160,
+  "by_category": {
+    "A": 50,
+    "B": 50,
+    "C": 50,
+    "D": 50
+  },
+  "new_by_category": {
+    "B": 40,
+    "C": 40,
+    "D": 40,
+    "A": 40
+  },
+  "new_source_counts": {
+    "MITRE ATLAS": 30,
+    "Research corpus": 84,
+    "Primary external report": 45,
+    "MITRE ATT&CK": 1
+  },
+  "new_outcome_counts": {
+    "confirmed": 104,
+    "hypothetical": 3,
+    "partial": 14,
+    "attempted_failed": 2,
+    "unspecified": 37
+  },
+  "new_case_type_counts": {
+    "Exercise": 152,
+    "Incident": 8
+  },
+  "original_pdf_count": 226,
+  "pdfs_accessed_locally": 226,
+  "abstract_front_matter_screened": 226,
+  "papers_with_recorded_relevant_content_or_spot_check": 82,
+  "papers_with_certified_full_review": 0,
+  "retained_papers_without_recorded_technical_review": 144,
+  "earlier_triage_exclusions": 8,
+  "corpus_papers_supporting_selected_new_alerts": 42,
+  "held_drafts_not_included": 12,
+  "original_43_represented_or_merged": 29,
+  "original_43_not_selected": 14,
+  "same_agent_review_completed": true,
+  "independent_review_completed": false,
+  "uniqueness_basis": "Mechanism, exploited weakness, entry point, target, trust boundary, objective and consequence; not lexical uniqueness or paper counts.",
+  "null_primary_atlas_new_alerts": [
+    "NEW-C015",
+    "NEW-C029",
+    "NEW-C030",
+    "NEW-C031",
+    "NEW-C032"
+  ],
+  "new_ids_absent_from_baseline_atlas": [
+    "NEW-B040",
+    "NEW-C034"
+  ],
+  "baseline_sha256": "18930de61c7e6702e0cc1d63a2f90ba5fe75375a47dd24c7744a2e152d0083c8",
+  "preserved_baseline_bytes": true,
+  "final_selection_complete": true,
+  "validation_status": "all structural and loader checks passed",
+  "automated_checks_passed": 30,
+  "held_draft_disposition_counts": {
+    "duplicate_or_merged": 7,
+    "manual_uncertainty_or_source_conflict": 4,
+    "weaker_feasibility_only": 1
+  },
+  "additional_initial_atlas_duplicate_exclusions": 4,
+  "additional_initial_atlas_manual_cases": 2,
+  "inherited_baseline_version_notes": 7
+}

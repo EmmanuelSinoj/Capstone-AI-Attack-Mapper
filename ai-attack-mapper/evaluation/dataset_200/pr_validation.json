@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-02",
+  "base_commit": "9d987ceb5b1ee96472b1765363baa93ec0cffab1",
+  "dataset_integration_tests": {
+    "passed": 5,
+    "failed": 0,
+    "coverage": [
+      "200 records, 50 per category; original 40 alert bytes, answer objects and review rows preserved",
+      "Fresh 200-alert and 200-key import; idempotent reload; Mapper input hides answer information",
+      "Incremental import adds 160 and skips 40; existing classifications and splits preserved",
+      "Blank ATLAS gold leaves ATLAS comparison unscored while category and OWASP still score",
+      "Alternate answer key resolves against the existing framework catalog; original 40 answers unchanged"
+    ]
+  },
+  "existing_alert_store_test_script": {
+    "passed": true,
+    "conditional_blocks_skipped": [
+      "Loader files are not located in alert_store/",
+      "Answer-key files are not located in alert_store/"
+    ],
+    "note": "The new integration suite exercises the actual synthetic_alerts/ and evaluation/ locations."
+  },
+  "production_database_modified": false,
+  "model_or_api_invocations": 0,
+  "independent_source_or_uniqueness_validation": false,
+  "scope": "Integration and compatibility checks. Human evidence and mechanism review remains pending."
+}
