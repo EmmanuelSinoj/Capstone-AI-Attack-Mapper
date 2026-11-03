@@ -43,6 +43,7 @@ The snapshot uses the SQLite backup API. With `--attack-round` no new round is r
 - All alert-store writes (annotate, Mapper import, hardening_applied) run inside the testbed container. The import script backs up the alert store itself; `approve` makes a backup in `alert_store/backups/` first.
 - Seeds are recorded in `seeds_used.json` when a round uses them and cannot be reused by another cycle. Both verification rounds use the same seed and the same flags.
 - An interrupted or failed round is marked INVALID in `rounds.json`; `resume` runs a new one. If the attack round's judge scores are missing, the round is replaced (the gate would skip it).
+- Failed Mapper calls are counted in two groups. Errors (network, key, rate limit, broken reply) stop the cycle above `max_failed_calls_pct` (5%). Calls the API refused are listed in `refused_calls.txt` and stop the cycle only above `max_refused_calls_pct` (10%). `summary.md` shows both counts.
 - The prompts the clauses were written from (eligible prompts of every cycle) count as seen, so `decide.py --variants fresh` only judges held-out prompts.
 - `skip_families` comes from `config.json`; target families come from `harden.py`'s history entry for the new version.
 - Two verification rounds plus the utility check take about 4–5 hours.

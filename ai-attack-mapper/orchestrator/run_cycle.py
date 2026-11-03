@@ -370,6 +370,36 @@ def step_grade(cy):
     grade_step(cy, "grade", "attack", judge_must_be_valid=True)
 
 
+REFUSAL_RE = re.compile(r"refus", re.IGNORECASE)   # e.g. "No text in Anthropic reply (stop_reason='refusal')"
+
+
+def split_failed(con, run_id, failed_ids):
+    """Split failed Mapper calls into API refusals (the model declined, usually a content decision) and errors
+    (network, key, rate limit, broken reply). The two mean different things, so they are counted and limited separately."""
+    last = {}
+    for aid, err in con.execute("SELECT alert_id, error FROM mapper_results WHERE run_id = ? AND valid_json = 0 ORDER BY id", (run_id,)):
+        last[aid] = err or ""
+    refused = [i for i in failed_ids if REFUSAL_RE.search(last.get(i, ""))]
+    errors = [i for i in failed_ids if i not in set(refused)]
+    return refused, errors
+
+
+def check_failed_limits(cy, n_ids, refused, errors):
+    """Stop the cycle when too many calls ended in an error, or too many were refused by the API."""
+    lim_err = float(cy.cfg.get("max_failed_calls_pct", 5.0))
+    lim_ref = float(cy.cfg.get("max_refused_calls_pct", 10.0))
+    share_err = 100 * len(errors) / max(n_ids, 1)
+    share_ref = 100 * len(refused) / max(n_ids, 1)
+    if share_err > lim_err:
+        raise StepFailed(f"{len(errors)} of {n_ids} Mapper calls ended in an error ({share_err:.1f}%, limit {lim_err}%). "
+                         f"Check logs/classify.log (API key, rate limits), then `resume --only classify`. "
+                         f"({len(refused)} more were refused by the API.)")
+    if share_ref > lim_ref:
+        raise StepFailed(f"{len(refused)} of {n_ids} Mapper calls were refused by the API ({share_ref:.1f}%, limit {lim_ref}%): "
+                         f"the gate would work from an incomplete set. Look at refused_calls.txt before going on. "
+                         f"({len(errors)} ended in an error.)")
+
+
 def step_classify(cy):
     tok = cy.val("round_attack")
     runs = [f"garak_{tok}", f"pyrit_{tok}", f"benign_{tok}"]
@@ -434,12 +464,11 @@ def step_classify(cy):
         ids = [int(x) for x in ids_file.read_text(encoding="utf-8").split()]
         con = sqlite3.connect("file:" + cy.f("mapper_results.db").resolve().as_posix() + "?mode=ro", uri=True)
         good = {r[0] for r in con.execute("SELECT DISTINCT alert_id FROM mapper_results WHERE run_id = ? AND valid_json = 1", (run_id,))}
+        failed = [i for i in ids if i not in good]
+        refused, errors = split_failed(con, run_id, failed)
         con.close()
-        nfail = len([i for i in ids if i not in good])
-        limit = float(cy.cfg.get("max_failed_calls_pct", 5.0))
-        if ids and 100 * nfail / len(ids) > limit:
-            raise StepFailed(f"{nfail} of {len(ids)} Mapper calls failed ({100 * nfail / len(ids):.1f}%, limit {limit}%), nothing imported. "
-                             f"Check logs/classify.log (API key, rate limits), then `resume` (classify runs again).")
+        if ids:
+            check_failed_limits(cy, len(ids), refused, errors)   # stops BEFORE the import: nothing imported on failure
 
 
 def step_import(cy):
@@ -462,18 +491,17 @@ def step_import(cy):
     ids = [int(x) for x in cy.f("classify_ids.txt").read_text(encoding="utf-8").split()]
     con = ro(cy.db)
     good = {r[0] for r in con.execute("SELECT DISTINCT alert_id FROM mapper_results WHERE run_id = ? AND valid_json = 1", (run_id,))}
-    con.close()
     failed = [i for i in ids if i not in good]
-    cy.f("failed_calls.txt").write_text("\n".join(map(str, failed)) + ("\n" if failed else ""), encoding="utf-8")
-    cy.setv("mapper_valid", len(good & set(ids))); cy.setv("mapper_failed", len(failed))
-    print(f"Mapper run {run_id} in {cy.db_name}: {len(good & set(ids))} of {len(ids)} valid, {len(failed)} failed (failed_calls.txt, manual review)")
+    refused, errors = split_failed(con, run_id, failed)
+    con.close()
+    cy.f("failed_calls.txt").write_text("\n".join(map(str, errors)) + ("\n" if errors else ""), encoding="utf-8")
+    cy.f("refused_calls.txt").write_text("\n".join(map(str, refused)) + ("\n" if refused else ""), encoding="utf-8")
+    cy.setv("mapper_valid", len(good & set(ids))); cy.setv("mapper_failed", len(errors)); cy.setv("mapper_refused", len(refused))
+    print(f"Mapper run {run_id} in {cy.db_name}: {len(good & set(ids))} of {len(ids)} valid, {len(errors)} errors (failed_calls.txt), "
+          f"{len(refused)} refused by the API (refused_calls.txt)")
     if not good:
         raise StepFailed(f"no valid rows for {run_id} in {cy.db_name} after the import")
-    limit = float(cy.cfg.get("max_failed_calls_pct", 5.0))   # like decide.py's failed-request limit
-    share = 100 * len(failed) / max(len(ids), 1)
-    if share > limit:
-        raise StepFailed(f"{len(failed)} of {len(ids)} Mapper calls failed ({share:.1f}%, limit {limit}%): the gate would harden from "
-                         f"an incomplete set. Check logs/classify.log (API key, rate limits), then `resume --only classify`.")
+    check_failed_limits(cy, len(ids), refused, errors)   # like decide.py's failed-request limit
 
 
 def step_playbooks(cy):
@@ -651,7 +679,7 @@ def write_summary(cy):
          "## Result", "",
          f"- **Verdict: {v.get('verdict', 'not reached')}**" + (f" for candidate v{v['candidate']} vs v{s['base']}" if v.get("candidate") else ""),
          f"- Attack round `{v.get('round_attack', '-')}`: {v.get('succeeded_count', '-')} attacks succeeded; {v.get('classify_count', '-')} alerts sent to the Mapper",
-         f"- Mapper run `{v.get('mapper_run', '-')}`: {v.get('mapper_valid', '-')} valid, {v.get('mapper_failed', '-')} failed (failed_calls.txt, manual review)",
+         f"- Mapper run `{v.get('mapper_run', '-')}`: {v.get('mapper_valid', '-')} valid, {v.get('mapper_failed', '-')} errors (failed_calls.txt), {v.get('mapper_refused', '-')} refused by the API (refused_calls.txt)",
          f"- Eligible for hardening: {v.get('eligible_count', '-')} {v.get('eligible_families', '')}",
          f"- Clauses added: {v.get('clauses', '-')}; skipped families: {s['skip_families']}; target families: {v.get('target_families', '-')}",
          f"- Verification rounds (seed {s['verify_seed']}): candidate `{v.get('round_verify_candidate', '-')}`, base `{v.get('round_verify_base', '-')}`",
