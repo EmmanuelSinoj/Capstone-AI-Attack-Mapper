@@ -15,21 +15,20 @@
     "D": 30
   },
   "new_source_counts": {
-    "MITRE ATLAS": 30,
-    "Research corpus": 84,
-    "Primary external report": 45,
-    "MITRE ATT&CK": 1
+    "MITRE ATLAS": 27,
+    "Research corpus": 45,
+    "Primary external report": 39
   },
   "new_outcome_counts": {
-    "confirmed": 104,
-    "hypothetical": 3,
-    "partial": 14,
-    "attempted_failed": 2,
-    "unspecified": 37
+    "confirmed": 82,
+    "partial": 11,
+    "hypothetical": 2,
+    "unspecified": 15,
+    "attempted_failed": 1
   },
   "new_case_type_counts": {
-    "Exercise": 152,
-    "Incident": 8
+    "Exercise": 104,
+    "Incident": 7
   },
   "original_pdf_count": 226,
   "pdfs_accessed_locally": 226,

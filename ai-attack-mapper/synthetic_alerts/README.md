@@ -1,7 +1,8 @@
-# Synthetic alerts (200)
+# Synthetic alerts (151)
 
-200 source-backed synthetic alerts, **50 per category A, B, C and D**. The original
-40 records are unchanged and remain first; 160 are appended. The additions are
+151 source-backed synthetic alerts: **A 31, B 40, C 40, D 40**. The original
+40 records are unchanged and remain first; 111 are appended (trimmed from a 200-record
+candidate set; see `evaluation/dataset_200/trim_log_151.csv`). The additions are
 ready for group review. Separate human review is not yet recorded.
 
 ## Files and separation
@@ -9,14 +10,14 @@ ready for group review. Separate human review is not yet recorded.
 - `synthetic_alerts/alerts_final.jsonl`: narratives in the existing schema.
   Classifier/detector result fields remain NULL for the additions; only the
   ground-truth category is supplied as evaluation metadata.
-- `evaluation/ground_truth_final.json`: 200 aligned answers, with the original
+- `evaluation/ground_truth_final.json`: 151 aligned answers, with the original
   40 answer objects unchanged. New mappings use ATLAS 2026.10, ATT&CK 20.0 and
   the project's OWASP LLM 2026 vocabulary.
 - `evaluation/ground_truth_atlas_2026_09_id_compatible.json`: the same answers,
-  withholding two post-2026.09 ATLAS mappings for the existing Mapper catalog.
-  Five other ATLAS entries have no asserted match in either key. Other labels
+  kept for the existing Mapper catalog. After the trim it is identical to the complete key.
+  Five ATLAS entries (NEW-C015, C029, C030, C031, C032) have no asserted match in either key. Other labels
   and supported mappings remain available for these alerts.
-- `evaluation/review_log.csv`: original review rows, followed by 160 attributed
+- `evaluation/review_log.csv`: original review rows, followed by 111 attributed
   same-agent review rows. No group member's approval is implied.
 - [evaluation/dataset_200/](../evaluation/dataset_200/README.md): readable alerts,
   exact source/page evidence, duplicate comparisons, exclusions and a blank
@@ -40,8 +41,8 @@ use `evaluation/ground_truth_final.json` in the second command. Both use the
 same loader and source-reference joins. Read the
 [framework notes](../evaluation/dataset_200/FRAMEWORK_NOTES.md) before scoring.
 
-On a fresh database these load 200 alerts and 200 keys. On a database containing
-the original 40 they add 160 and skip existing rows. Repeating them does not
+On a fresh database these load 151 alerts and 151 keys. On a database containing
+the original 40 they add 111 and skip existing rows. Repeating them does not
 duplicate records or replace classifications, keys or splits. Choosing a different
 key later does not update existing answers unless `--overwrite` is used; prefer
 a separate experiment database when comparing key versions.
@@ -52,27 +53,26 @@ agree the expanded evaluation protocol before assigning splits. Do not force-red
 the old evaluation. On a separately approved fresh experiment database:
 
 ```bash
-python alert_store/assign_split.py --db alert_store/alerts_200.db --seed 42 --dev-fraction 0.4
+python alert_store/assign_split.py --db alert_store/alerts_151.db --seed 42 --dev-fraction 0.4
 ```
 
-Load that database first using `alert_store/alerts_200.db` in both loading commands.
+Load that database first using `alert_store/alerts_151.db` in both loading commands.
 The existing splitter is category-stratified, not source-group-aware; consult
 `evaluation/dataset_200/source_groups.csv` when deciding the protocol.
 
 ## Evidence and review
 
-The additions have 30 ATLAS case sources, one ATT&CK campaign source, 84 scenarios
-from 42 corpus papers and 45 primary external-report/disclosure scenarios. Different
+The 111 additions have 27 ATLAS case sources, 45 scenarios from 36 corpus papers
+and 39 primary external-report/disclosure scenarios, with at most 3 alerts per paper. Different
 payloads, model names or paper titles alone were not accepted as independence;
 closest overlaps and exclusions are recorded per candidate.
 
-New outcome counts: 104 confirmed bounded results, 14 partial/mixed, two unsuccessful,
-three hypothetical/prototype and 37 unspecified. A confirmed result can be generated
-code or a simulated action rather than an observed production compromise. The 19
-LLM-CVX entries have unspecified individual success because the accessed paper
-provides aggregate results rather than per-case traces.
+New outcome counts: 82 confirmed bounded results, 11 partial/mixed, one unsuccessful,
+two hypothetical/prototype and 15 unspecified. A confirmed result can be generated
+code or a simulated action rather than an observed production compromise. Alerts based on aggregate paper results (for example LLM-CVX) have unspecified
+individual success because the paper gives no per-case traces.
 
-The original 40 retain their existing authorship and review provenance. The 160
+The original 40 retain their existing authorship and review provenance. The 111
 additions received same-agent source, taxonomy and mechanism review. Group reviewers
 should record their actual names, verdicts and evidence notes in the checklist
 before treating the set as independently validated.

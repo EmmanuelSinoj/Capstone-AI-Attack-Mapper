@@ -30,10 +30,10 @@ model-training membership. Loader SSRF also does not establish a vulnerable
 Internet-facing endpoint. No exact ATLAS match was forced where the reviewed
 evidence did not justify one; reviewers can propose a supported mapping.
 
-The compatible key additionally withholds `AML.T0137.000` for NEW-B040 and
-`AML.T0139` for NEW-C034, since the existing catalog lacks them. The complete key
-preserves both mappings and their qualifications. There are **five blank ATLAS
-answers in the complete key and seven in the compatible key**. This concerns one
+The compatible key originally withheld `AML.T0137.000` (NEW-B040) and
+`AML.T0139` (NEW-C034), since the existing catalog lacks them. Both alerts were
+removed in the 151 trim, so the two keys are now identical, with **five blank ATLAS
+answers in each**. This concerns one
 framework's scoring, not exclusion of alerts.
 
 ## Existing scoring behavior

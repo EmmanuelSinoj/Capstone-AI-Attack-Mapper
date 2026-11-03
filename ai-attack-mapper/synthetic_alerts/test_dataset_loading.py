@@ -129,14 +129,14 @@ class DatasetLoadingTests(unittest.TestCase):
         from mapper import framework_reference as reference
         compatible = json.loads((ROOT / "evaluation/ground_truth_atlas_2026_09_id_compatible.json").read_text(encoding="utf-8"))
         self.assertEqual(compatible[:40], self.keys[:40])
-        self.assertEqual(len(compatible), 200)
+        self.assertEqual(len(compatible), 151)
         for key in compatible[40:]:
             atlas = ([key["atlas_technique_primary"]] if key["atlas_technique_primary"] else []) + key["atlas_techniques_supporting"]
             for framework, ids in (("atlas", atlas), ("attack", key["attck_techniques"]), ("owasp_llm", key["owasp_llm_2026"])):
                 for technique in ids:
                     self.assertTrue(reference.lookup(framework, technique).resolved, (key["case_id"], framework, technique))
         blank = [k["case_id"] for k in compatible[40:] if not k["atlas_technique_primary"]]
-        self.assertEqual(set(blank), {"NEW-C015", "NEW-C029", "NEW-C030", "NEW-C031", "NEW-C032", "NEW-B040", "NEW-C034"})
+        self.assertEqual(set(blank), {"NEW-C015", "NEW-C029", "NEW-C030", "NEW-C031", "NEW-C032"})
 
 
 if __name__ == "__main__":
