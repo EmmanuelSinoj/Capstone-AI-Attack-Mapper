@@ -1,4 +1,4 @@
-"""Offline integration checks for the 200-record dataset and existing loaders.
+"""Offline integration checks for the 151-record dataset and existing loaders.
 
 Run with the project's existing Mapper dependencies installed:
     python -m unittest discover -s synthetic_alerts -p test_dataset_loading.py -v
@@ -50,11 +50,11 @@ class DatasetLoadingTests(unittest.TestCase):
 
     def test_counts_and_original_records(self):
         rows = [json.loads(line) for line in ALERTS.read_text(encoding="utf-8").splitlines()]
-        self.assertEqual(len(rows), 200)
-        self.assertEqual(collections.Counter(x["ground_truth_category"] for x in rows), dict.fromkeys("ABCD", 50))
-        self.assertEqual(len(self.keys), 200)
-        self.assertEqual(len({x["case_id"] for x in self.keys}), 200)
-        self.assertEqual(len({x["source_reference"] for x in rows}), 200)
+        self.assertEqual(len(rows), 151)
+        self.assertEqual(collections.Counter(x["ground_truth_category"] for x in rows), {"A": 31, "B": 40, "C": 40, "D": 40})
+        self.assertEqual(len(self.keys), 151)
+        self.assertEqual(len({x["case_id"] for x in self.keys}), 151)
+        self.assertEqual(len({x["source_reference"] for x in rows}), 151)
         self.assertTrue(all(a["source_reference"] == k["source_reference"] for a, k in zip(rows, self.keys)))
         baseline = json.loads((RESEARCH / "baseline_40_manifest.json").read_text(encoding="utf-8"))
         prefix = ALERTS.read_bytes()[:baseline["original_alert_bytes"]]
@@ -65,21 +65,21 @@ class DatasetLoadingTests(unittest.TestCase):
         self.assertEqual(hashlib.sha256(original_reviews).hexdigest(), baseline["review_log_sha256"])
         with (ROOT / "evaluation/review_log.csv").open(encoding="utf-8-sig", newline="") as fh:
             review = list(csv.DictReader(fh))
-        self.assertEqual(len(review), 200)
+        self.assertEqual(len(review), 151)
         self.assertEqual({x["case_id"] for x in review}, {x["case_id"] for x in self.keys})
 
     def test_fresh_load_and_repeat(self):
         first, second = self.load()
-        self.assertIn("inserted 200, skipped 0", first)
-        self.assertIn("200 written, 0 already present, 0 with no matching alert", second)
+        self.assertIn("inserted 151, skipped 0", first)
+        self.assertIn("151 written, 0 already present, 0 with no matching alert", second)
         first, second = self.load()
-        self.assertIn("inserted 0, skipped 200", first)
-        self.assertIn("0 written, 200 already present, 0 with no matching alert", second)
+        self.assertIn("inserted 0, skipped 151", first)
+        self.assertIn("0 written, 151 already present, 0 with no matching alert", second)
         with closing(db.get_connection(self.database)) as conn:
             counts = dict(conn.execute("SELECT ground_truth_category,count(*) FROM alerts GROUP BY ground_truth_category"))
-            self.assertEqual(counts, dict.fromkeys("ABCD", 50))
-            self.assertEqual(conn.execute("SELECT count(*) FROM answer_key").fetchone()[0], 200)
-            self.assertEqual(conn.execute("SELECT count(*) FROM alerts WHERE predicted_category IS NULL").fetchone()[0], 200)
+            self.assertEqual(counts, {"A": 31, "B": 40, "C": 40, "D": 40})
+            self.assertEqual(conn.execute("SELECT count(*) FROM answer_key").fetchone()[0], 151)
+            self.assertEqual(conn.execute("SELECT count(*) FROM alerts WHERE predicted_category IS NULL").fetchone()[0], 151)
             self.assertEqual(set(db.get_mapper_input(conn, ids=[1])[0]), {"id", "source", "input", "output"})
 
     def test_incremental_load_preserves_existing_state(self):
@@ -95,12 +95,12 @@ class DatasetLoadingTests(unittest.TestCase):
             conn.execute("UPDATE alerts SET predicted_category='A' WHERE id=1")
             conn.commit()
         first, second = self.load()
-        self.assertIn("inserted 160, skipped 40", first)
-        self.assertIn("160 written, 40 already present, 0 with no matching alert", second)
+        self.assertIn("inserted 111, skipped 40", first)
+        self.assertIn("111 written, 40 already present, 0 with no matching alert", second)
         with closing(db.get_connection(self.database)) as conn:
             self.assertEqual(dict(conn.execute("SELECT alert_id,split FROM answer_key WHERE alert_id<=40")), old_splits)
             self.assertEqual(conn.execute("SELECT predicted_category FROM alerts WHERE id=1").fetchone()[0], "A")
-            self.assertEqual(conn.execute("SELECT count(*) FROM answer_key WHERE alert_id>40 AND split IS NULL").fetchone()[0], 160)
+            self.assertEqual(conn.execute("SELECT count(*) FROM answer_key WHERE alert_id>40 AND split IS NULL").fetchone()[0], 111)
             with self.assertRaisesRegex(ValueError, "splits are already assigned"):
                 db.assign_splits(conn)
 

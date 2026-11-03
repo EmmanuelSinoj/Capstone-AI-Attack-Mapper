@@ -1,18 +1,18 @@
 {
-  "total_alerts": 200,
+  "total_alerts": 151,
   "original_unchanged": 40,
-  "new_alerts": 160,
+  "new_alerts": 111,
   "by_category": {
-    "A": 50,
-    "B": 50,
-    "C": 50,
-    "D": 50
-  },
-  "new_by_category": {
+    "A": 31,
     "B": 40,
     "C": 40,
-    "D": 40,
-    "A": 40
+    "D": 40
+  },
+  "new_by_category": {
+    "A": 21,
+    "B": 30,
+    "C": 30,
+    "D": 30
   },
   "new_source_counts": {
     "MITRE ATLAS": 30,
@@ -68,5 +68,11 @@
   },
   "additional_initial_atlas_duplicate_exclusions": 4,
   "additional_initial_atlas_manual_cases": 2,
-  "inherited_baseline_version_notes": 7
+  "inherited_baseline_version_notes": 7,
+  "trim_151": {
+    "removed": 49,
+    "reworded": 1,
+    "log": "trim_log_151.csv",
+    "rule": "at most 3 alerts per source paper; B/C/D balanced to 40; original 40 unchanged"
+  }
 }

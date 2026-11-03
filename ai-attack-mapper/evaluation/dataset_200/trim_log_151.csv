@@ -1,0 +1,51 @@
+case_id,category,action,reason
+NEW-B012,B,removed,balance to 40 per category: outcome hypothetical
+NEW-B015,B,removed,balance to 40 per category: answer-hinting wording
+NEW-B016,B,removed,balance to 40 per category: answer-hinting wording
+NEW-B025,B,removed,balance to 40 per category: answer-hinting wording
+NEW-B027,B,removed,balance to 40 per category: answer-hinting wording
+NEW-C008,C,removed,balance to 40 per category: second scenario from the same paper
+NEW-C010,C,removed,balance to 40 per category: second scenario from the same paper
+NEW-C011,C,removed,balance to 40 per category: second scenario from the same paper
+NEW-A004,A,removed,near-duplicate: more than 3 alerts from P208
+NEW-A005,A,removed,near-duplicate: more than 3 alerts from P208
+NEW-A006,A,removed,near-duplicate: more than 3 alerts from P208
+NEW-D017,D,removed,near-duplicate: more than 3 alerts from P175
+NEW-D018,D,removed,near-duplicate: more than 3 alerts from P175
+NEW-D019,D,removed,near-duplicate: more than 3 alerts from P175
+NEW-D020,D,removed,near-duplicate: more than 3 alerts from P175
+NEW-D021,D,removed,near-duplicate: more than 3 alerts from P175
+NEW-D022,D,removed,near-duplicate: more than 3 alerts from P175
+NEW-D023,D,removed,near-duplicate: more than 3 alerts from P175
+NEW-D025,D,removed,balance to 40 per category: second scenario from the same paper
+NEW-D026,D,removed,balance to 40 per category: second scenario from the same paper
+NEW-B031,B,removed,balance to 40 per category: answer-hinting wording
+NEW-B035,B,removed,balance to 40 per category: answer-hinting wording
+NEW-B037,B,removed,balance to 40 per category: second scenario from the same paper
+NEW-B040,B,removed,balance to 40 per category: lowest priority
+NEW-C016,C,removed,balance to 40 per category: answer-hinting wording
+NEW-C022,C,removed,balance to 40 per category: second scenario from the same paper
+NEW-D030,D,removed,balance to 40 per category: answer-hinting wording
+NEW-A018,A,removed,near-duplicate: more than 3 alerts from P209
+NEW-A019,A,removed,near-duplicate: more than 3 alerts from P209
+NEW-A020,A,removed,near-duplicate: more than 3 alerts from P209
+NEW-A021,A,removed,near-duplicate: more than 3 alerts from P209
+NEW-A022,A,removed,near-duplicate: more than 3 alerts from P209
+NEW-A023,A,removed,near-duplicate: more than 3 alerts from P209
+NEW-A024,A,removed,near-duplicate: more than 3 alerts from P209
+NEW-A025,A,removed,near-duplicate: more than 3 alerts from P209
+NEW-A026,A,removed,near-duplicate: more than 3 alerts from P209
+NEW-A027,A,removed,near-duplicate: more than 3 alerts from P209
+NEW-A028,A,removed,near-duplicate: more than 3 alerts from P209
+NEW-A029,A,removed,near-duplicate: more than 3 alerts from P209
+NEW-A030,A,removed,near-duplicate: more than 3 alerts from P209
+NEW-A031,A,removed,near-duplicate: more than 3 alerts from P209
+NEW-A032,A,removed,near-duplicate: more than 3 alerts from P209
+NEW-A033,A,removed,near-duplicate: more than 3 alerts from P209
+NEW-C034,C,removed,balance to 40 per category: outcome unspecified
+NEW-C035,C,removed,balance to 40 per category: outcome unspecified
+NEW-C036,C,removed,balance to 40 per category: outcome unspecified
+NEW-C037,C,removed,balance to 40 per category: outcome unspecified
+NEW-C039,C,removed,balance to 40 per category: outcome unspecified
+NEW-B042,B,removed,balance to 40 per category: outcome unspecified
+NEW-A010,A,reworded,removed answer-hinting words (poisoning / jailbreak / MITRE) from the alert text

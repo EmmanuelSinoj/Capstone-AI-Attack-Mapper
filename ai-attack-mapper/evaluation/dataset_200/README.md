@@ -68,3 +68,12 @@ The drafting agent completed source and mechanism review; independent group revi
 is pending. This PR does not reset historical pilot results, alter the frozen
 prompt/model, select a new split or run a classifier. Agree the expanded protocol
 before reporting new benchmark results.
+
+## Trim to 151 alerts (Nov 3, 2026)
+
+After review the set was cut from 200 to **151** (A 31, B 40, C 40, D 40). The original 40 are unchanged.
+
+- **Near-duplicates:** at most 3 alerts per source paper. This removed 16 from P209 (LLM-CVX), 3 from P208 (IoT worm) and 7 from P175 (runc), which were close copies of each other and would inflate Mapper accuracy.
+- **Balance:** B, C and D were trimmed to 40 each. Removed first: alerts with answer-hinting words (poisoning, jailbreak, MITRE), second scenarios from the same paper, and unspecified or hypothetical outcomes. Category A stays at 31.
+- **Reworded:** NEW-A010 ("role-play jailbreaks" became "role-play tricks").
+- Every removal and its reason is listed in `trim_log_151.csv`. `summary.json`, `review_log.csv`, `human_review_checklist.csv` and the loader tests are updated. The other inventory files in this folder still describe the 200-alert candidate set.
