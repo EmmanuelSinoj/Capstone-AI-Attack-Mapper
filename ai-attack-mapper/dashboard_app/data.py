@@ -517,3 +517,146 @@ def playbooks(_mtime: float) -> pd.DataFrame:
         df["pb"] = df["playbook"].map(parse)
         df["control"] = df["pb"].map(lambda p: p.get("recommended_control") or "unspecified")
     return df
+
+
+# ---------------------------------------------------------------------------------------------------- pipeline cycles
+# Cycles written by orchestrator/run_cycle.py: one folder per cycle with state.json, summary.md and (after a decision) approval.json.
+CYCLES_DIR = Path(os.environ.get("CYCLES_DIR") or (ROOT / "orchestrator" / "cycles"))
+
+# Keep in step with STEPS in orchestrator/run_cycle.py: (name, what it does, stage shown on the Pipeline runs page)
+CYCLE_STEPS = [
+    ("attack", "Attack round on the base version", "Attack"),
+    ("grade", "Grade the attack round", "Attack"),
+    ("classify", "Mapper on the round's succeeded attacks", "Classify"),
+    ("import", "Import Mapper results into the alert store", "Classify"),
+    ("playbooks", "Playbooks for the classified alerts", "Respond"),
+    ("gate", "Gate: eligible attacks for hardening", "Respond"),
+    ("harden", "Store the hardened prompt as a new version (not active)", "Respond"),
+    ("verify_candidate", "Verification round on the new version", "Verify"),
+    ("grade_candidate", "Grade the new-version round", "Verify"),
+    ("verify_base", "Verification round on the base version", "Verify"),
+    ("grade_base", "Grade the base-version round", "Verify"),
+    ("utility", "Harmless-message check, base vs new", "Verify"),
+    ("decide", "Live results and verdict", "Decide"),
+    ("evaluate", "Before/after evaluation", "Decide"),
+    ("summary", "Write summary.md and stop for approval", "Decide"),
+]
+
+
+def _read_json(path: Path):
+    try:
+        return json.loads(path.read_text(encoding="utf-8", errors="replace"))
+    except (OSError, ValueError):
+        return None
+
+
+def cycles_mtime() -> float:
+    """Cache key: changes whenever a cycle writes its state or approval file."""
+    if not CYCLES_DIR.exists():
+        return 0.0
+    files = list(CYCLES_DIR.glob("*/state.json")) + list(CYCLES_DIR.glob("*/approval.json")) + list(CYCLES_DIR.glob("*/summary.md")) + list(CYCLES_DIR.glob("*/decide.txt"))
+    return max((f.stat().st_mtime for f in files), default=0.0)
+
+
+@st.cache_data(show_spinner=False)
+def pipeline_cycles(_mtime: float) -> list:
+    """Every cycle folder with a readable state.json, oldest first: name, state, approval events, summary.md text."""
+    out = []
+    if not CYCLES_DIR.exists():
+        return out
+    for d in sorted(p for p in CYCLES_DIR.iterdir() if p.is_dir()):
+        state = _read_json(d / "state.json")
+        if not isinstance(state, dict):
+            continue
+        approval = _read_json(d / "approval.json")
+        events = approval.get("events", []) if isinstance(approval, dict) else []
+        try:
+            summary = (d / "summary.md").read_text(encoding="utf-8", errors="replace")[:30000]
+        except OSError:
+            summary = ""
+        try:
+            decide = (d / "decide.txt").read_text(encoding="utf-8", errors="replace")[:60000]
+        except OSError:
+            decide = ""
+        out.append({"name": d.name, "state": state, "events": events, "summary": summary, "decide": decide})
+    return out
+
+
+STALE_MINUTES = 30      # a "running" step with no new state or log output for this long is flagged as possibly crashed
+
+
+def cycle_lock() -> str | None:
+    """Contents of the orchestrator lock file while a cycle is executing (None when nothing is running)."""
+    try:
+        return (CYCLES_DIR / ".lock").read_text(encoding="utf-8", errors="replace").strip() or "locked"
+    except OSError:
+        return None
+
+
+def cycle_log(name: str, step: str | None = None, n: int = 18) -> tuple[str, float, str] | None:
+    """(log file name, last-modified time, last n lines) of the step's log, else the newest log of the cycle. Read live, not cached."""
+    logs = CYCLES_DIR / name / "logs"
+    pick = logs / f"{step}.log" if step else None
+    if pick is None or not pick.exists():
+        files = sorted(logs.glob("*.log"), key=lambda p: p.stat().st_mtime) if logs.exists() else []
+        pick = files[-1] if files else None
+    if pick is None:
+        return None
+    try:
+        lines = pick.read_text(encoding="utf-8", errors="replace").splitlines()
+    except OSError:
+        return None
+    return pick.name, pick.stat().st_mtime, "\n".join(lines[-n:])
+
+
+def cycle_activity(name: str, step: str | None = None) -> float:
+    """Latest sign of life of a cycle: its state file or the log it is writing (epoch seconds, 0 if none)."""
+    times = []
+    state = CYCLES_DIR / name / "state.json"
+    if state.exists():
+        times.append(state.stat().st_mtime)
+    log = cycle_log(name, step, 1)
+    if log:
+        times.append(log[1])
+    return max(times, default=0.0)
+
+
+def cycle_ids(name: str, filename: str) -> list:
+    """Alert ids listed in failed_calls.txt / refused_calls.txt of a cycle."""
+    try:
+        return [x for x in (CYCLES_DIR / name / filename).read_text(encoding="utf-8", errors="replace").split() if x.isdigit()]
+    except OSError:
+        return []
+
+
+_FAIL = re.compile(r"^0\. (?P<who>parent|candidate) v(?P<v>\d+): (?P<nf>\d+) failed of (?P<n>\d+) requests \((?P<share>[\d.]+)%")
+_ATTACK = re.compile(r"^1\. (?P<name>.+?): parent (?P<p>[\d.]+)% over (?P<pn>\d+) attacks x\d+ repeats \(95% CI (?P<plo>\d+)-(?P<phi>\d+)%\)\s+->\s+"
+                     r"candidate (?P<c>[\d.]+)% over (?P<cn>\d+) attacks x\d+ repeats \(95% CI (?P<clo>\d+)-(?P<chi>\d+)%\)\s+=> (?P<res>.+?)\s*$")
+_BENIGN = re.compile(r"^2\. benign refusals: parent (?P<kp>\d+)/(?P<n>\d+), candidate (?P<kc>\d+)/\d+, rise (?P<rise>[+-]?[\d.]+) points, "
+                     r"upper 95% bound (?P<upper>[+-]?[\d.]+) \(tolerance (?P<tol>[\d.]+)")
+_FAMILY = re.compile(r"^3\. (?P<fam>\S+): parent (?P<p>[\d.]+)% over (?P<pn>\d+) attacks .*->\s+candidate (?P<c>[\d.]+)% over (?P<cn>\d+) attacks")
+
+
+def parse_decide(text: str) -> dict:
+    """Numbers from the decide step's printed output (decide.txt). Lines that do not match are kept in 'other', never dropped."""
+    out = {"failed": [], "attacks": [], "benign": None, "families": [], "checks": "", "verdict": None, "other": []}
+    for line in (text or "").splitlines():
+        s = line.rstrip()
+        m = _FAIL.match(s) or _ATTACK.match(s) or _BENIGN.match(s) or _FAMILY.match(s)
+        if _FAIL.match(s):
+            out["failed"].append(m.groupdict())
+        elif _ATTACK.match(s):
+            out["attacks"].append(m.groupdict())
+        elif _BENIGN.match(s):
+            out["benign"] = m.groupdict()
+        elif _FAMILY.match(s):
+            d = m.groupdict()
+            d["regression"] = s.endswith("REGRESSION")
+            out["families"].append(d)
+        elif s.startswith("checks:"):
+            out["checks"] = s[len("checks:"):].strip()
+        elif s.startswith("VERDICT:"):
+            out["verdict"] = s.split(":", 1)[1].strip()
+        elif re.match(r"^[0-3]\. ", s):
+            out["other"].append(s)
+    return out

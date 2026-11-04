@@ -1,7 +1,7 @@
 # AI Attack Mapper dashboard
 
 One Streamlit app with a page per part of the pipeline: Overview, Attack campaigns, Detection,
-Classification, Alert explorer, Auto-hardening, Playbooks, Evaluation. Read-only.
+Classification, Alert explorer, Auto-hardening, Playbooks, Pipeline runs, Evaluation. Read-only.
 
 ```
 cd ai-attack-mapper
@@ -18,6 +18,7 @@ Settings (environment variables, all optional):
 | `HARDENING_DIR` | `auto_hardening` | `history.jsonl` decisions, `utility_*.csv` checks |
 | `REPORTS_DIR` | `attack_generation/reports` | `rounds.json` (invalid rounds) |
 | `INVALID_ROUNDS` | `20261005_v6-2` | used when `rounds.json` is not present |
+| `CYCLES_DIR` | `orchestrator/cycles` | orchestrator cycle folders (`state.json`, `summary.md`, `approval.json`) shown on Pipeline runs |
 | `TESTBED_URL` | `http://localhost:8000` | testbed API; the active prompt version comes from `GET /prompts` |
 
 PowerShell: `$env:ALERTS_DB_PATH = "alert_store\alerts.db"`
