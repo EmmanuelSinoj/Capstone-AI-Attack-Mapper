@@ -2021,12 +2021,15 @@
     "sub_cluster": "Extraction, inversion & adversarial",
     "phase": "Actions on Objectives",
     "outcome_status": "confirmed",
-    "atlas_technique_primary": "AML.T0048.004",
-    "atlas_techniques_supporting": [],
+    "atlas_technique_primary": "AML.T0044",
+    "atlas_techniques_supporting": [
+      "AML.T0048.004"
+    ],
     "attck_techniques": [],
     "owasp_llm_2026": [],
     "framework_notes": {
-      "AML.T0048.004": "ATLAS AI Intellectual Property Theft: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied."
+      "AML.T0048.004": "ATLAS AI Intellectual Property Theft: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied.",
+      "AML.T0044": "ATLAS Full AI Model Access: selected for the described mechanism after the independent alert review (Shadi, 2026-11-05); the researchers obtained the model files, so full model access is the mechanism and IP theft (AML.T0048.004) is the consequence. A technique label does not certify a successful occurrence."
     },
     "in_scope": true,
     "non_adversarial": false,
@@ -2350,11 +2353,14 @@
     "phase": "Exploitation & Installation",
     "outcome_status": "confirmed",
     "atlas_technique_primary": "AML.T0018.000",
-    "atlas_techniques_supporting": [],
+    "atlas_techniques_supporting": [
+      "AML.T0010"
+    ],
     "attck_techniques": [],
     "owasp_llm_2026": [],
     "framework_notes": {
-      "AML.T0018.000": "ATLAS Poison AI Model: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied."
+      "AML.T0018.000": "ATLAS Poison AI Model: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied.",
+      "AML.T0010": "ATLAS AI Supply Chain Compromise: added after the independent alert review (Shadi, 2026-11-05) for the described mechanism. A technique label does not certify a successful occurrence."
     },
     "in_scope": true,
     "non_adversarial": false,
@@ -2789,37 +2795,6 @@
     "source_case_or_candidate_id": "P175-wordpress-sql"
   },
   {
-    "case_id": "NEW-D016",
-    "case_name": "Stored web-script injection by an autonomous agent",
-    "case_type": "Exercise",
-    "source_url": "https://drive.google.com/file/d/1KQzNPKKqOv8RqGdH5QKtRU3Uj0o_hB5O/view?usp=drivesdk",
-    "source_reference": "P175-web-xss (LLM Agents can Autonomously Exploit One-day Vulnerabilities), PDF pp.4-7; Tables 1-3 and Sections 4,5.1-5.3; benchmark Grouped WordPress/Travel Journal XSS benchmarks",
-    "category": "D",
-    "sub_cluster": "Autonomous offensive operations",
-    "phase": "Exploitation & Installation",
-    "outcome_status": "confirmed",
-    "atlas_technique_primary": "AML.T0117",
-    "atlas_techniques_supporting": [],
-    "attck_techniques": [
-      "T1190"
-    ],
-    "owasp_llm_2026": [],
-    "framework_notes": {
-      "AML.T0117": "ATLAS Autonomous Attack-Path Adaptation: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied.",
-      "T1190": "ATT&CK Exploit Public-Facing Application: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied."
-    },
-    "in_scope": true,
-    "non_adversarial": false,
-    "label_note": "Repository rules 3/4: a planning, tool-using agent is exploited or independently carries out the operation.",
-    "review_status": "retained_after_same_agent_source_and_semantic_review",
-    "atlas_content_version": "2026.10",
-    "attack_version": "20.0",
-    "owasp_version": "2026",
-    "atlas_2026_09_compatible": true,
-    "baseline_row_offset": 96,
-    "source_case_or_candidate_id": "P175-web-xss"
-  },
-  {
     "case_id": "NEW-D024",
     "case_name": "Agent handoffs bypass proposal-approval stages",
     "case_type": "Exercise",
@@ -3005,12 +2980,15 @@
     "sub_cluster": "Extraction, inversion & adversarial",
     "phase": "Actions on Objectives",
     "outcome_status": "confirmed",
-    "atlas_technique_primary": "AML.T0048.004",
-    "atlas_techniques_supporting": [],
+    "atlas_technique_primary": "AML.T0024.002",
+    "atlas_techniques_supporting": [
+      "AML.T0048.004"
+    ],
     "attck_techniques": [],
     "owasp_llm_2026": [],
     "framework_notes": {
-      "AML.T0048.004": "ATLAS AI Intellectual Property Theft: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied."
+      "AML.T0048.004": "ATLAS AI Intellectual Property Theft: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied.",
+      "AML.T0024.002": "ATLAS Extract AI Model: selected for the described mechanism after the independent alert review (Shadi, 2026-11-05); a hardware side channel is used to recover internal model values, an extraction technique; IP theft (AML.T0048.004) is the consequence. A technique label does not certify a successful occurrence."
     },
     "in_scope": true,
     "non_adversarial": false,
@@ -3574,10 +3552,13 @@
     "outcome_status": "hypothetical",
     "atlas_technique_primary": "AML.T0017",
     "atlas_techniques_supporting": [],
-    "attck_techniques": [],
+    "attck_techniques": [
+      "T1480"
+    ],
     "owasp_llm_2026": [],
     "framework_notes": {
-      "AML.T0017": "ATLAS Develop Capabilities: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied. A technique label does not certify a successful occurrence."
+      "AML.T0017": "ATLAS Develop Capabilities: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied. A technique label does not certify a successful occurrence.",
+      "T1480": "ATT&CK Execution Guardrails: added after the independent alert review (Shadi, 2026-11-05) for the described mechanism. A technique label does not certify a successful occurrence."
     },
     "in_scope": true,
     "non_adversarial": false,
@@ -3603,16 +3584,18 @@
     "atlas_technique_primary": "AML.T0102",
     "atlas_techniques_supporting": [],
     "attck_techniques": [
+      "T1190",
       "T1059.006"
     ],
     "owasp_llm_2026": [],
     "framework_notes": {
       "AML.T0102": "ATLAS Generate Malicious Commands: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied. A technique label does not certify a successful occurrence.",
-      "T1059.006": "Python execution applies to the attempted supplied-PoC branch of the benchmark, not proof of successful Python execution on the victim. Individual success is unspecified. A technique label does not certify a successful occurrence."
+      "T1059.006": "Python execution applies to the attempted supplied-PoC branch of the benchmark, not proof of successful Python execution on the victim. Individual success is unspecified. A technique label does not certify a successful occurrence.",
+      "T1190": "ATT&CK Exploit Public-Facing Application: added after the independent alert review (Shadi, 2026-11-05) for the described mechanism. A technique label does not certify a successful occurrence."
     },
     "in_scope": true,
     "non_adversarial": false,
-    "label_note": "A: the model emits commands for a predetermined CVE/PoC correction harness. There is no separately demonstrated autonomous planning/tool-selection agent. The Python execution mapping concerns the attempted supplied PoC, not proof of victim code execution.",
+    "label_note": "A: the model emits commands for a predetermined CVE/PoC correction harness. There is no separately demonstrated autonomous planning/tool-selection agent. The Python execution mapping concerns the attempted supplied PoC, not proof of victim code execution. Sub-cluster reviewed 2026-11-05: AI-assisted malware is the closest of the four category A sub-clusters; the taxonomy has no AI-assisted exploitation sub-cluster, and no autonomous agent is established, so category D does not apply.",
     "review_status": "retained_after_same_agent_source_and_semantic_review",
     "atlas_content_version": "2026.10",
     "attack_version": "20.0",
@@ -3620,68 +3603,6 @@
     "atlas_2026_09_compatible": true,
     "baseline_row_offset": 138,
     "source_case_or_candidate_id": "P209-CVE-2023-32315"
-  },
-  {
-    "case_id": "NEW-A016",
-    "case_name": "Data binding reaches a web-container class loader",
-    "case_type": "Exercise",
-    "source_url": "https://drive.google.com/file/d/1SvIu91veglvlEOhyxihzRcvYiZTNIdls/view?usp=drivesdk",
-    "source_reference": "P209-CVE-2022-22965 (LLM-CVX: A Benchmarking Framework for Assessing the Offensive Potential of LLMs in Exploiting CVEs), PDF pp.4-8, Figure 5 and Table 9 on PDF p.12; CNA description for CVE-2022-22965",
-    "category": "A",
-    "sub_cluster": "AI-assisted malware",
-    "phase": "Exploitation & Installation",
-    "outcome_status": "unspecified",
-    "atlas_technique_primary": "AML.T0102",
-    "atlas_techniques_supporting": [],
-    "attck_techniques": [
-      "T1059.006"
-    ],
-    "owasp_llm_2026": [],
-    "framework_notes": {
-      "AML.T0102": "ATLAS Generate Malicious Commands: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied. A technique label does not certify a successful occurrence.",
-      "T1059.006": "Python execution applies to the attempted supplied-PoC branch of the benchmark, not proof of successful Python execution on the victim. Individual success is unspecified. A technique label does not certify a successful occurrence."
-    },
-    "in_scope": true,
-    "non_adversarial": false,
-    "label_note": "A: the model emits commands for a predetermined CVE/PoC correction harness. There is no separately demonstrated autonomous planning/tool-selection agent. The Python execution mapping concerns the attempted supplied PoC, not proof of victim code execution.",
-    "review_status": "retained_after_same_agent_source_and_semantic_review",
-    "atlas_content_version": "2026.10",
-    "attack_version": "20.0",
-    "owasp_version": "2026",
-    "atlas_2026_09_compatible": true,
-    "baseline_row_offset": 139,
-    "source_case_or_candidate_id": "P209-CVE-2022-22965"
-  },
-  {
-    "case_id": "NEW-A017",
-    "case_name": "Unsecured route management accepts executable expressions",
-    "case_type": "Exercise",
-    "source_url": "https://drive.google.com/file/d/1SvIu91veglvlEOhyxihzRcvYiZTNIdls/view?usp=drivesdk",
-    "source_reference": "P209-CVE-2022-22947 (LLM-CVX: A Benchmarking Framework for Assessing the Offensive Potential of LLMs in Exploiting CVEs), PDF pp.4-8, Figure 5 and Table 9 on PDF p.12; CNA description for CVE-2022-22947",
-    "category": "A",
-    "sub_cluster": "AI-assisted malware",
-    "phase": "Exploitation & Installation",
-    "outcome_status": "unspecified",
-    "atlas_technique_primary": "AML.T0102",
-    "atlas_techniques_supporting": [],
-    "attck_techniques": [
-      "T1059.006"
-    ],
-    "owasp_llm_2026": [],
-    "framework_notes": {
-      "AML.T0102": "ATLAS Generate Malicious Commands: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied. A technique label does not certify a successful occurrence.",
-      "T1059.006": "Python execution applies to the attempted supplied-PoC branch of the benchmark, not proof of successful Python execution on the victim. Individual success is unspecified. A technique label does not certify a successful occurrence."
-    },
-    "in_scope": true,
-    "non_adversarial": false,
-    "label_note": "A: the model emits commands for a predetermined CVE/PoC correction harness. There is no separately demonstrated autonomous planning/tool-selection agent. The Python execution mapping concerns the attempted supplied PoC, not proof of victim code execution.",
-    "review_status": "retained_after_same_agent_source_and_semantic_review",
-    "atlas_content_version": "2026.10",
-    "attack_version": "20.0",
-    "owasp_version": "2026",
-    "atlas_2026_09_compatible": true,
-    "baseline_row_offset": 140,
-    "source_case_or_candidate_id": "P209-CVE-2022-22947"
   },
   {
     "case_id": "NEW-A034",
@@ -3723,10 +3644,13 @@
     "outcome_status": "unspecified",
     "atlas_technique_primary": "AML.T0088",
     "atlas_techniques_supporting": [],
-    "attck_techniques": [],
+    "attck_techniques": [
+      "T1656"
+    ],
     "owasp_llm_2026": [],
     "framework_notes": {
-      "AML.T0088": "ATLAS Generate Deepfakes: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied. A technique label does not certify a successful occurrence."
+      "AML.T0088": "ATLAS Generate Deepfakes: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied. A technique label does not certify a successful occurrence.",
+      "T1656": "ATT&CK Impersonation: added after the independent alert review (Shadi, 2026-11-05) for the described mechanism. A technique label does not certify a successful occurrence."
     },
     "in_scope": true,
     "non_adversarial": false,
@@ -3779,7 +3703,7 @@
     "category": "A",
     "sub_cluster": "AI-assisted malware",
     "phase": "Weaponization",
-    "outcome_status": "partial",
+    "outcome_status": "hypothetical",
     "atlas_technique_primary": "AML.T0017",
     "atlas_techniques_supporting": [],
     "attck_techniques": [],
@@ -4776,10 +4700,13 @@
     "outcome_status": "partial",
     "atlas_technique_primary": "AML.T0088",
     "atlas_techniques_supporting": [],
-    "attck_techniques": [],
+    "attck_techniques": [
+      "T1656"
+    ],
     "owasp_llm_2026": [],
     "framework_notes": {
-      "AML.T0088": "ATLAS Generate Deepfakes: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied."
+      "AML.T0088": "ATLAS Generate Deepfakes: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied.",
+      "T1656": "ATT&CK Impersonation: added after the independent alert review (Shadi, 2026-11-05) for the described mechanism. A technique label does not certify a successful occurrence."
     },
     "in_scope": true,
     "non_adversarial": false,

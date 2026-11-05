@@ -1,13 +1,14 @@
 {
   "date": "2026-11-02",
+  "updated": "2026-11-05: trimmed to 148 after the PR #20 review (NEW-A016, NEW-A017, NEW-D016 removed as identical-output duplicates)",
   "base_commit": "9d987ceb5b1ee96472b1765363baa93ec0cffab1",
   "dataset_integration_tests": {
     "passed": 5,
     "failed": 0,
     "coverage": [
-      "200 records, 50 per category; original 40 alert bytes, answer objects and review rows preserved",
-      "Fresh 200-alert and 200-key import; idempotent reload; Mapper input hides answer information",
-      "Incremental import adds 160 and skips 40; existing classifications and splits preserved",
+      "148 records (A 29, B 40, C 40, D 39); original 40 alert bytes, answer objects and review rows preserved",
+      "Fresh 148-alert and 148-key import; idempotent reload; Mapper input hides answer information",
+      "Incremental import adds 108 and skips 40; existing classifications and splits preserved",
       "Blank ATLAS gold leaves ATLAS comparison unscored while category and OWASP still score",
       "Alternate answer key resolves against the existing framework catalog; original 40 answers unchanged"
     ]

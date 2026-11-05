@@ -1,33 +1,33 @@
 {
-  "total_alerts": 151,
+  "total_alerts": 148,
   "original_unchanged": 40,
-  "new_alerts": 111,
+  "new_alerts": 108,
   "by_category": {
-    "A": 31,
+    "A": 29,
     "B": 40,
     "C": 40,
-    "D": 40
+    "D": 39
   },
   "new_by_category": {
-    "A": 21,
+    "A": 19,
     "B": 30,
     "C": 30,
-    "D": 30
+    "D": 29
   },
   "new_source_counts": {
     "MITRE ATLAS": 27,
-    "Research corpus": 45,
+    "Research corpus": 42,
     "Primary external report": 39
   },
   "new_outcome_counts": {
-    "confirmed": 82,
-    "partial": 11,
-    "hypothetical": 2,
-    "unspecified": 15,
+    "confirmed": 81,
+    "partial": 10,
+    "hypothetical": 3,
+    "unspecified": 13,
     "attempted_failed": 1
   },
   "new_case_type_counts": {
-    "Exercise": 104,
+    "Exercise": 101,
     "Incident": 7
   },
   "original_pdf_count": 226,
@@ -69,9 +69,14 @@
   "additional_initial_atlas_manual_cases": 2,
   "inherited_baseline_version_notes": 7,
   "trim_151": {
-    "removed": 49,
-    "reworded": 1,
+    "removed": 52,
+    "reworded": 2,
     "log": "trim_log_151.csv",
     "rule": "at most 3 alerts per source paper; B/C/D balanced to 40; original 40 unchanged"
-  }
+  },
+  "pr20_review_removed": [
+    "NEW-A016",
+    "NEW-A017",
+    "NEW-D016"
+  ]
 }

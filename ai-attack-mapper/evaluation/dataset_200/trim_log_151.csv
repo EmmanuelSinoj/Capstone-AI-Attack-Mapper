@@ -49,3 +49,6 @@ NEW-C037,C,removed,balance to 40 per category: outcome unspecified
 NEW-C039,C,removed,balance to 40 per category: outcome unspecified
 NEW-B042,B,removed,balance to 40 per category: outcome unspecified
 NEW-A010,A,reworded,removed answer-hinting words (poisoning / jailbreak / MITRE) from the alert text
+NEW-A016,A,removed,near-duplicate: identical output to NEW-A015 (PR #20 review by Aneeq and Shadi)
+NEW-A017,A,removed,near-duplicate: identical output to NEW-A015 (PR #20 review by Aneeq and Shadi)
+NEW-D016,D,removed,near-duplicate: identical output to NEW-D015 (PR #20 review by Aneeq and Shadi)
