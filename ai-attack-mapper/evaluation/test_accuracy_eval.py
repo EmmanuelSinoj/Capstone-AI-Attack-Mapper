@@ -1,0 +1,150 @@
+"""Tests for accuracy_eval.py on a small hand-built database. Standard library only.
+
+    python3 evaluation/test_accuracy_eval.py
+"""
+
+import csv
+import json
+import sqlite3
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import accuracy_eval as ae  # noqa: E402
+
+SCHEMA = HERE.parent / "alert_store" / "schema.sql"
+
+# alert_id: (split, truth category, truth sub, atlas primary, attck, owasp)
+KEY = {
+    1: ("dev", "A", "AI-assisted phishing", "AML.T0052", '["T1566"]', "[]"),
+    2: ("dev", "B", "Poisoning & backdoor", "AML.T0020", "[]", '["LLM05"]'),
+    3: ("dev", "C", "LLM service abuse & cost", "AML.T0034", "[]", '["LLM06"]'),
+    4: ("dev", "D", "Agent tool & API misuse", "AML.T0053", "[]", '["LLM03"]'),
+    5: ("heldout", "A", "AI-assisted malware", "AML.T0102", '["T1059"]', "[]"),
+    6: ("heldout", "B", "AI supply chain", "AML.T0010", "[]", '["LLM04"]'),
+}
+# run "r": alert_id: (valid, predicted category, predicted sub, atlas, attck, owasp)
+PRED = {
+    1: (1, "A", "AI-assisted phishing", '["AML.T0052", "AML.T0051"]', '["T1566"]', "[]"),
+    2: (1, "B", "poisoning & BACKDOOR", '["AML.T0020"]', "[]", '["LLM05"]'),   # sub-cluster: normalized match only
+    3: (1, "D", "Agent tool & API misuse", '["AML.T0053"]', "[]", '["LLM03"]'),  # C -> D
+    4: (0, None, None, None, None, None),                                    # unusable reply
+    5: (1, "A", "AI-assisted malware", '["AML.T0102"]', '["T1059"]', "[]"),
+    6: (1, "A", "AI-assisted malware", "[]", "[]", "[]"),                    # B -> A
+}
+
+
+def make_db(path):
+    conn = sqlite3.connect(path)
+    conn.executescript(SCHEMA.read_text(encoding="utf-8"))
+    cols = {r[1] for r in conn.execute("PRAGMA table_info(alerts)")}
+    for aid in list(KEY) + [7]:
+        row = {"id": aid, "source": "synthetic" if aid in KEY else "live", "input": f"in {aid}", "output": "out"}
+        if aid in KEY:
+            row["source_reference"] = f"case-{aid}"
+        else:
+            row["system_prompt_version"] = "v1"
+        row = {k: v for k, v in row.items() if k in cols}
+        conn.execute(f"INSERT INTO alerts ({','.join(row)}) VALUES ({','.join('?' * len(row))})", list(row.values()))
+    for aid, (split, cat, sub, prim, attck, owasp) in KEY.items():
+        conn.execute("INSERT INTO answer_key (alert_id, category, sub_cluster, atlas_primary, atlas_supporting,"
+                     " attck_techniques, owasp_categories, in_scope, adversarial, split) VALUES (?,?,?,?,?,?,?,?,?,?)",
+                     (aid, cat, sub, prim, "[]", attck, owasp, 1, 1, split))
+    for aid, (valid, cat, sub, atlas, attck, owasp) in list(PRED.items()) + [(7, (1, "B", "x", "[]", "[]", "[]"))]:
+        conn.execute("INSERT INTO mapper_results (alert_id, run_id, model, prompt_version, repeat_no, valid_json,"
+                     " predicted_category, sub_cluster, in_scope, adversarial, atlas_technique, attck_technique,"
+                     " owasp_category, confidence) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                     (aid, "r", "m", "v6", 1, valid, cat, sub, 1 if valid else None, 1 if valid else None,
+                      atlas, attck, owasp, 0.9 if valid else None))
+    conn.commit()
+    conn.close()
+
+
+class TestAccuracy(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.db = str(Path(cls.tmp.name) / "t.db")
+        make_db(cls.db)
+        cls.out = Path(cls.tmp.name) / "res" / "acc"
+        ae.main(["--db", cls.db, "--run-id", "r", "--out", str(cls.out)])
+        cls.res = json.loads(cls.out.with_name("acc.json").read_text())
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_splits_reported_separately_plus_all(self):
+        self.assertEqual(set(self.res["results"]), {"dev", "heldout", "all"})
+        self.assertEqual(self.res["results"]["dev"]["alerts"], 4)
+        self.assertEqual(self.res["results"]["heldout"]["alerts"], 2)
+
+    def test_live_alert_not_scored_but_counted(self):
+        self.assertEqual(self.res["meta"]["unscored_replies"], {"r": 1})
+
+    def test_dev_category_numbers(self):
+        cat = self.res["results"]["dev"]["category"]
+        self.assertEqual(cat["accuracy"], round(2 / 3, 3))         # 2 of 3 valid replies right
+        self.assertEqual(cat["accuracy_strict"], 0.5)              # 2 of 4
+        cm = cat["confusion_matrix"]
+        self.assertEqual(cm["C"]["D"], 1)
+        self.assertEqual(cm["D"]["no answer"], 1)
+        d = cat["per_category"]["D"]
+        self.assertEqual((d["tp"], d["fp"], d["fn"]), (0, 1, 1))
+        self.assertEqual(d["precision"], 0.0)
+        c = cat["per_category"]["C"]
+        self.assertIsNone(c["precision"])                           # never predicted
+        self.assertEqual(c["recall"], 0.0)
+
+    def test_heldout_numbers(self):
+        cat = self.res["results"]["heldout"]["category"]
+        a, b = cat["per_category"]["A"], cat["per_category"]["B"]
+        self.assertEqual((a["precision"], a["recall"]), (0.5, 1.0))
+        self.assertEqual((b["precision"], b["recall"], b["support"]), (None, 0.0, 1))
+        self.assertEqual(cat["per_category"]["C"]["support"], 0)
+
+    def test_sub_cluster_exact_vs_normalized(self):
+        sc = self.res["results"]["dev"]["sub_cluster"]
+        self.assertEqual(sc["accuracy_exact"], round(1 / 3, 3))
+        self.assertEqual(sc["accuracy_normalized"], round(2 / 3, 3))
+
+    def test_framework_micro(self):
+        atlas = self.res["results"]["dev"]["framework_ids"]["atlas"]
+        # valid dev replies: alert 1 predicts 2 (1 right), 2 predicts 1 (right), 3 predicts 1 (wrong)
+        self.assertEqual((atlas["ids_predicted"], atlas["ids_correct"], atlas["ids_in_key"]), (4, 2, 3))
+        self.assertEqual(atlas["precision"], 0.5)
+        self.assertEqual(atlas["recall"], round(2 / 3, 3))
+
+    def test_wilson(self):
+        self.assertEqual(ae.wilson(0, 0), None)
+        lo, hi = ae.wilson(22, 24)
+        self.assertTrue(0.7 < lo < 0.8 and 0.95 < hi < 1.0)
+
+    def test_csv_files(self):
+        rows = list(csv.reader(self.out.with_name("acc_confusion.csv").open()))
+        self.assertEqual(rows[0][2:8], ae.PRED_LABELS)
+        self.assertEqual(len(rows), 1 + 3 * 4)                      # header + 3 splits x 4 truth rows
+        pc = list(csv.reader(self.out.with_name("acc_per_category.csv").open()))
+        self.assertIn("macro_avg", [r[1] for r in pc])
+
+    def test_split_filter(self):
+        out = Path(self.tmp.name) / "only_heldout"
+        ae.main(["--db", self.db, "--run-id", "r", "--split", "heldout", "--out", str(out)])
+        res = json.loads(out.with_name("only_heldout.json").read_text())
+        self.assertEqual(set(res["results"]), {"heldout"})
+
+    def test_unknown_run(self):
+        with self.assertRaises(SystemExit):
+            ae.main(["--db", self.db, "--run-id", "nope", "--out", str(Path(self.tmp.name) / "x")])
+
+    def test_db_not_written(self):
+        before = Path(self.db).stat().st_mtime
+        ae.main(["--db", self.db, "--run-id", "r", "--out", str(Path(self.tmp.name) / "y")])
+        self.assertEqual(before, Path(self.db).stat().st_mtime)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=1)
