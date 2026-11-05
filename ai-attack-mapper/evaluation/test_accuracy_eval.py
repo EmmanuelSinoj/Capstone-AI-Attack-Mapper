@@ -118,6 +118,40 @@ class TestAccuracy(unittest.TestCase):
         self.assertEqual(atlas["precision"], 0.5)
         self.assertEqual(atlas["recall"], round(2 / 3, 3))
 
+    def test_framework_without_key_ids_is_skipped(self):
+        # dev ATT&CK: only alert 1 has key IDs; alert 2 and 3 predicted none / none, alert 4 invalid
+        attck = self.res["results"]["dev"]["framework_ids"]["attack"]
+        self.assertEqual(attck["alerts_with_key_ids"], 1)
+        self.assertEqual(attck["alerts_skipped_no_key_ids"], 2)
+        # dev OWASP: alert 1 has no key IDs, so nothing it predicts can lower precision
+        owasp = self.res["results"]["dev"]["framework_ids"]["owasp_llm"]
+        self.assertEqual(owasp["alerts_skipped_no_key_ids"], 1)
+        self.assertEqual(owasp["precision"], 0.5)          # alert 2 right, alert 3 wrong
+
+    def test_null_atlas_primary_and_unsplit_alerts(self):
+        tmp = Path(self.tmp.name)
+        db = str(tmp / "expanded.db")
+        make_db(db)
+        conn = sqlite3.connect(db)
+        # a newly added alert: no split yet, key deliberately asserts no ATLAS IDs
+        conn.execute("INSERT INTO alerts (id, source, input, output, source_reference) VALUES (8,'synthetic','x','y','case-8')")
+        conn.execute("INSERT INTO answer_key (alert_id, category, sub_cluster, atlas_primary, atlas_supporting,"
+                     " attck_techniques, owasp_categories, in_scope, adversarial, split)"
+                     " VALUES (8,'C','RAG poisoning & data extraction',NULL,'[]','[]','[\"LLM09\"]',1,1,NULL)")
+        conn.execute("INSERT INTO mapper_results (alert_id, run_id, model, prompt_version, repeat_no, valid_json,"
+                     " predicted_category, sub_cluster, in_scope, adversarial, atlas_technique, attck_technique,"
+                     " owasp_category, confidence) VALUES (8,'r','m','v6',1,1,'C','RAG poisoning & data extraction',"
+                     "1,1,'[\"AML.T0070\"]','[]','[\"LLM09\"]',0.8)")
+        conn.commit()
+        conn.close()
+        out = tmp / "expanded"
+        ae.main(["--db", db, "--run-id", "r", "--out", str(out)])
+        res = json.loads(out.with_name("expanded.json").read_text())["results"]
+        self.assertEqual(set(res), {"dev", "heldout", "unsplit", "all"})
+        self.assertEqual(res["unsplit"]["category"]["accuracy"], 1.0)
+        self.assertEqual(res["unsplit"]["framework_ids"]["atlas"]["alerts_skipped_no_key_ids"], 1)
+        self.assertEqual(res["all"]["alerts"], 7)
+
     def test_wilson(self):
         self.assertEqual(ae.wilson(0, 0), None)
         lo, hi = ae.wilson(22, 24)

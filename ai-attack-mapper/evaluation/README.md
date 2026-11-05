@@ -25,12 +25,12 @@ python evaluation/accuracy_eval.py --db my_test.db \
 - `<out>_per_category.csv`: precision, recall, F1 and support per category, plus macro and weighted averages.
 - A printed summary.
 
-**What it reports, per split.** Dev and held-out are always separate, as D2 US9 requires, because the prompt was tuned on dev.
+**What it reports, per split.** Dev and held-out are always separate, as D2 US9 requires, because the prompt was tuned on dev. Alerts that have no split yet, such as alerts newly added to the dataset, are reported as `unsplit`. `all` combines every split present.
 
 - **Category:** accuracy over valid replies, and strict accuracy (an unusable reply counts as wrong), each with a 95% Wilson interval. Also per-category precision, recall, F1 and support (one-vs-rest), macro and weighted averages, and the confusion matrix.
 - **Sub-cluster:** accuracy, exact and ignoring case and punctuation.
 - **In-scope and adversarial:** accuracy.
-- **Framework IDs** (ATLAS, ATT&CK, OWASP LLM): set precision, recall and F1, pooled over all alerts, plus "any match" (at least one correct ID). Revoked IDs are mapped to their current replacement on both sides, the same as `mapper/pilot.py`.
+- **Framework IDs** (ATLAS, ATT&CK, OWASP LLM): set precision, recall and F1, pooled over the alerts whose key lists IDs for that framework, plus "any match" (at least one correct ID). An alert whose key has no IDs for a framework is skipped for that framework and counted, the same as `mapper/pilot.py`. In the 151-alert set this covers the 5 deliberately unasserted ATLAS mappings, and the many alerts with no ATT&CK or OWASP IDs. Revoked IDs are mapped to their current replacement on both sides.
 - **Valid-JSON rate.**
 
 **Notes**

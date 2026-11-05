@@ -7,8 +7,9 @@ Scores existing Mapper runs against the answer key. It never calls a model: Glad
 Read-only. Reads the `mapper_scores` view (each Mapper reply next to the key), the
 `mapper_results` ID lists and the `answer_key` framework IDs. Runs on the host.
 
-What it reports, for each split (dev and held-out separately, as D2 US9 requires, plus
-"all" when both are present):
+What it reports, for each split (dev and held-out separately, as D2 US9 requires; alerts
+with no split yet, such as newly added ones, as "unsplit"; plus "all" when there is more
+than one):
   - category: accuracy (over valid replies) and strict accuracy (unusable reply = wrong),
     each with a 95% Wilson interval; per-category precision / recall / F1 / support for A-D;
     macro and support-weighted averages; a confusion matrix (truth A-D x predicted A-E +
@@ -16,8 +17,9 @@ What it reports, for each split (dev and held-out separately, as D2 US9 requires
   - sub-cluster accuracy (exact, and ignoring case/punctuation)
   - in-scope and adversarial accuracy
   - framework IDs (ATLAS, ATT&CK, OWASP LLM): set-based precision / recall / F1, pooled over
-    all alerts (micro), plus "any match" (at least one correct ID). Revoked IDs are mapped to
-    their replacement on both sides, as in mapper/pilot.py.
+    the alerts whose key lists IDs for that framework (micro), plus "any match" (at least one
+    correct ID). Alerts whose key has no IDs for a framework are skipped for it and counted,
+    as in mapper/pilot.py. Revoked IDs are mapped to their replacement on both sides.
   - valid-JSON rate
   - the misclassified alerts (id, truth, predicted) for the error analysis
 
@@ -190,21 +192,25 @@ def score(rows: list[dict]) -> dict:
 
     fw = {}
     for f, _ in FRAMEWORKS:
-        tp = n_pred = n_gold = any_hit = scored = 0
+        tp = n_pred = n_gold = any_hit = scored = skipped = 0
         for r in valid:
             gold, pred = r["truth_ids"][f], r["pred_ids"][f]
-            n_pred += len(pred)
             if not gold:
+                # The key asserts no IDs for this framework on this alert (e.g. OWASP for most
+                # category A alerts, or a deliberately unasserted ATLAS mapping). Nothing to
+                # compare against: skipped for precision AND recall, as mapper/pilot.py does.
+                skipped += 1
                 continue
             scored += 1
+            n_pred += len(pred)
             n_gold += len(gold)
             hit = len(gold & pred)
             tp += hit
             any_hit += 1 if hit else 0
-        # predictions on alerts with no key IDs for this framework count against precision
         p_, r_ = ratio(tp, n_pred), ratio(tp, n_gold)
         fw[f] = {"precision": _r(p_), "recall": _r(r_), "f1": _r(f1(p_, r_)),
                  "any_match": _r(ratio(any_hit, scored)), "alerts_with_key_ids": scored,
+                 "alerts_skipped_no_key_ids": skipped,
                  "ids_predicted": n_pred, "ids_in_key": n_gold, "ids_correct": tp}
 
     errors = [{"alert_id": r["alert_id"], "run_id": r["run_id"], "repeat": r["repeat_no"],
@@ -314,7 +320,8 @@ def print_summary(results: dict, meta: dict) -> None:
         for f, label in (("atlas", "ATLAS"), ("attack", "ATT&CK"), ("owasp_llm", "OWASP LLM")):
             v = res["framework_ids"][f]
             print(f"  {label:10} IDs  P {fmt(v['precision'])}  R {fmt(v['recall'])}  F1 {fmt(v['f1'])}  "
-                  f"any-match {fmt(v['any_match'])}")
+                  f"any-match {fmt(v['any_match'])}  (on {v['alerts_with_key_ids']} alerts; "
+                  f"{v['alerts_skipped_no_key_ids']} with no key IDs skipped)")
         if res["misclassified"]:
             mis = ", ".join(f"{e['alert_id']} {e['truth']}->{e['predicted']}" for e in res["misclassified"][:12])
             more = f" (+{len(res['misclassified']) - 12} more)" if len(res["misclassified"]) > 12 else ""
@@ -347,7 +354,7 @@ def main(argv=None) -> int:
             "notes": ["Each reply is one prediction; repeats count separately.",
                       "Category accuracy is over valid replies; strict counts an unusable reply as wrong.",
                       "Per-category scores are one-vs-rest; an unusable reply is a miss for its true category.",
-                      "Framework ID precision/recall are pooled over alerts (micro); revoked IDs mapped on both sides."]}
+                      "Framework ID precision/recall are pooled over alerts (micro), on alerts whose key has IDs for that framework; revoked IDs mapped on both sides."]}
     base = Path(a.out)
     base.parent.mkdir(parents=True, exist_ok=True)
     js = base.with_name(base.name + ".json")
