@@ -126,9 +126,9 @@ def render(mt: float, alert_id: int, severity: str | None = None, run_id: str | 
                 p = json.loads(pb)
             except ValueError:
                 p = {"summary": pb}
-            st.markdown(f"{html.escape(str(p.get('summary', '')))}")
+            st.text(str(p.get("summary", "")))          # literal text: playbook text can echo attacker input
             for i, stp in enumerate(p.get("containment_steps") or [], 1):
-                st.markdown(f"{i}. {stp}")
+                st.text(f"{i}. {stp}")
             if p.get("recommended_control"):
                 st.caption(f"Recommended control: {p['recommended_control']}")
         else:

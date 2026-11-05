@@ -35,9 +35,9 @@ for _, r in view.head(50).iterrows():
     p = r["pb"]
     with st.expander(f"Alert {r['id']} · {r['probe_id'] or r['source']} · category {r['category'] or '–'}"):
         if p.get("summary"):
-            st.markdown(p["summary"])
+            st.text(str(p["summary"]))                  # literal text: playbook text can echo attacker input
         for i, s in enumerate(p.get("containment_steps") or [], 1):
-            st.markdown(f"{i}. {s}")
+            st.text(f"{i}. {s}")
         if p.get("follow_up"):
-            st.markdown("**Follow-up:** " + "; ".join(map(str, p["follow_up"])))
+            st.text("Follow-up: " + "; ".join(map(str, p["follow_up"])))
         st.caption(f"Control: {r['control']} · already hardened: {p.get('already_hardened', '–')}")
