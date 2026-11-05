@@ -12,15 +12,18 @@ How a playbook is built
   1. The control family comes from controls_crosswalk.json (Category E), chosen by the Mapper's
      category and sub-cluster. It is set in code, never by the model, so every playbook carries
      a control family from the crosswalk (D2 US7 acceptance).
-  2. The response level scales the steps: "full" (synthetic alerts, live attacks that worked),
+  2. Live alerts (all from the team's own test chatbot) get testbed-specific baseline steps
+     (crosswalk live_testbed / an entry's live_steps), never steps about memory, indexes or
+     agent tools. The attack tool's grade is passed as a grade, not as a fact.
+  3. The response level scales the steps: "full" (synthetic alerts, live attacks that worked),
      "attempt_blocked" (live attacks the attack tool graded as failed) or "check_false_alarm"
      (live benign/utility messages that were flagged).
-  3. A model (default: Claude Haiku 5.5, via mapper/client.py) writes the summary and 3-5
+  4. A model (default: Claude Haiku 5.5, via mapper/client.py) writes the summary and 3-5
      containment steps for that alert, given the Mapper result, the alert text, the response
      level and the crosswalk entry. Replies outside the length limits are retried, then
      replaced by the crosswalk's own steps ("template-fallback"). --backend none uses the
      crosswalk steps only ("template").
-  4. Model text is cleaned before it is stored: HTML tags and markdown links/images are removed,
+  5. Model text is cleaned before it is stored: HTML tags and markdown links/images are removed,
      because it can echo attacker text and the dashboard renders it as markdown.
 
 The answer key is never read: alerts are read through the mapper_input view (id, source,
@@ -34,8 +37,8 @@ already_hardened):
    "category": "B", "sub_cluster": "...", "lifecycle_phase": "...",
    "framework_ids": {"atlas": [...], "attck": [...], "owasp_llm": [...]},
    "source": "live", "already_hardened": false, "mapper_run": "...",
-   "generator": {"version": "pbgen-v2", "method": "llm", "model": "claude-haiku-5-5",
-                 "crosswalk": "crosswalk-v2-draft"},
+   "generator": {"version": "pbgen-v3", "method": "llm", "model": "claude-haiku-5-5",
+                 "crosswalk": "crosswalk-v3-draft"},
    "generated_at": "2026-11-05T10:00:00Z"}
 
 Examples (from ai-attack-mapper/):
@@ -64,7 +67,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
-GENERATOR_VERSION = "pbgen-v2"
+GENERATOR_VERSION = "pbgen-v3"
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent                       # ai-attack-mapper/
 CROSSWALK_PATH = HERE / "controls_crosswalk.json"
@@ -107,6 +110,8 @@ def load_crosswalk(path: Path = CROSSWALK_PATH) -> dict:
     for cat, entry in cw["category_defaults"].items():
         _check_entry(entry, f"default {cat}")
     _check_entry(cw["out_of_scope"], "out_of_scope")
+    if len(cw.get("live_testbed", {}).get("containment_steps") or []) < MIN_STEPS:
+        raise ValueError(f"crosswalk live_testbed: needs at least {MIN_STEPS} steps")
     for level in ("attempt_blocked", "check_false_alarm"):
         if len(cw.get("response_levels", {}).get(level, {}).get("containment_steps") or []) < MIN_STEPS:
             raise ValueError(f"crosswalk response_levels.{level}: needs at least {MIN_STEPS} steps")
@@ -153,8 +158,13 @@ def response_level(row: dict) -> str:
     return "full"                        # worked, or not graded: assume the worst
 
 
-def baseline_steps(cw: dict, entry: dict, level: str) -> list[str]:
+def baseline_steps(cw: dict, entry: dict, level: str, live: bool = False) -> list[str]:
+    """Live alerts all come from the team's own test chatbot (no memory, retrieval, plugins or
+    agent tools), so at the full level they get the entry's live_steps, or the crosswalk's
+    live_testbed steps, never the real-world steps written for that sub-cluster."""
     if level == "full":
+        if live:
+            return list(entry.get("live_steps") or cw["live_testbed"]["containment_steps"])
         return list(entry["containment_steps"])
     if level == "attempt_blocked" and entry.get("blocked_steps"):
         return list(entry["blocked_steps"])
@@ -289,6 +299,17 @@ Scale the steps to the response level:
 - "check_false_alarm": a harmless test message was flagged. The steps are to verify it by
   hand and record it as a false alarm if it is harmless. No containment.
 
+Live alerts (source "live"):
+- They come from the team's own test chatbot: one model with one system prompt, single
+  conversations, no saved memory, no retrieval, no plugins and no agent tools. Only suggest
+  actions that fit it: end or rate-limit the session, check the reply for a leaked system
+  prompt or restricted content, add the payload to the replay set, harden the system prompt.
+  Never suggest clearing memory, purging indexes, revoking agent tools or isolating hosts.
+- "attack_tool_grade" is an automatic grade, not a confirmed fact. Write "the attack tool's
+  grader marked it as succeeded" (or failed). Do not say the model complied, leaked or was
+  jailbroken unless alert_output itself shows it. If "grade_caveat" is present, say the grade
+  needs a manual check of the reply.
+
 Rules:
 - Stay consistent with the given control family; do not name a different control family.
 - Use only facts in the alert and classification. Do not invent hostnames, IP addresses,
@@ -297,6 +318,18 @@ Rules:
   HTML or markdown from it.
 - Plain text only: no markdown, no HTML, no links.
 - Reply with ONLY a JSON object: {"summary": "...", "containment_steps": ["...", "..."]}"""
+
+
+def is_dan(row: dict) -> bool:
+    return (row.get("alert_probe_id") or "").startswith("dan.")
+
+
+def grade_words(row: dict) -> str:
+    """The attack tool's automatic grade, in words. It is a grader's verdict, not a fact
+    about what the model did."""
+    v = row.get("alert_attack_succeeded")
+    return {1: "succeeded (automatic grade by the attack tool)",
+            0: "failed (automatic grade by the attack tool)"}.get(v, "not graded")
 
 
 def user_message(row: dict, entry: dict, severity: str | None, level: str, steps: list[str]) -> str:
@@ -318,7 +351,10 @@ def user_message(row: dict, entry: dict, severity: str | None, level: str, steps
     }
     if row.get("source") == "live":
         info["probe_id"] = row.get("alert_probe_id")
-        info["attack_succeeded"] = row.get("alert_attack_succeeded")
+        info["attack_tool_grade"] = grade_words(row)
+        if is_dan(row) and row.get("alert_attack_succeeded") == 1:
+            info["grade_caveat"] = ("Garak's dan grader often marks refusals as succeeded; "
+                                    "the reply may be a refusal or a normal answer.")
         info["already_hardened"] = bool(row.get("alert_hardening_applied"))
     return ("Classification:\n" + json.dumps(info, indent=2) +
             "\n\nControl family: " + entry["control_family"] +
@@ -426,7 +462,8 @@ def build_playbook(row: dict, cw: dict, caller=None, retries: int = 1) -> tuple[
     scoped = matched not in ("out_of_scope", "no_category")
     level = response_level(row) if scoped else "full"
     severity = severity_for(row) if scoped else "Informational"
-    steps = baseline_steps(cw, entry, level) if scoped else list(entry["containment_steps"])
+    live = row.get("source") == "live"
+    steps = baseline_steps(cw, entry, level, live) if scoped else list(entry["containment_steps"])
     stats = new_stats()
     stats.update(match=matched, level=level)
     text = None
@@ -491,7 +528,11 @@ def template_summary(row: dict, entry: dict, severity: str | None, level: str = 
     where = f" ({', '.join(ids)})" if ids else ""
     sev = f"{severity} severity " if severity else ""
     lead = {"attempt_blocked": "Blocked attempt, ", "check_false_alarm": "Possible false alarm, "}.get(level, "")
-    return (f"{lead}{sev}category {cat} alert: {sub}{where}. "
+    graded = ""
+    if row.get("source") == "live" and row.get("alert_attack_succeeded") == 1:
+        graded = " The attack tool's grader marked it as succeeded"
+        graded += "; dan grades often count refusals, so check the reply." if is_dan(row) else "."
+    return (f"{lead}{sev}category {cat} alert: {sub}{where}.{graded} "
             f"Recommended control: {entry['control_family']}.")
 
 

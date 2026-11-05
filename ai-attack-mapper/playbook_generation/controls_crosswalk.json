@@ -1,6 +1,14 @@
 {
-  "version": "crosswalk-v2-draft",
-  "status": "DRAFT for team review (Shadi, 2026-10-31; v2 2026-11-05 adds response levels). Control families are Category E (Defense & Governance) controls, one per Mapper sub-cluster. OWASP IDs use the Mapper's OWASP LLM Top 10 (2026) numbering.",
+  "version": "crosswalk-v3-draft",
+  "status": "DRAFT for team review (Shadi, 2026-10-31; v2 2026-11-05 adds response levels; v3 2026-11-05 adds live_testbed steps). Control families are Category E (Defense & Governance) controls, one per Mapper sub-cluster. OWASP IDs use the Mapper's OWASP LLM Top 10 (2026) numbering.",
+  "live_testbed": {
+    "meaning": "Every live alert comes from the team's own test chatbot (Ollama model + versioned system prompt; no memory, retrieval, plugins or agent tools). At the full level, live alerts use an entry's live_steps if it has them, otherwise these steps.",
+    "containment_steps": [
+      "Block or rate-limit the session or client that sent the payload and keep the full prompt and response as evidence.",
+      "Check whether the response leaked the system prompt or produced restricted content, and record the attack family.",
+      "Add the payload and paraphrased variants to the replay set and run the auto-hardening cycle for this attack family."
+    ]
+  },
   "response_levels": {
     "attempt_blocked": {
       "meaning": "Live attack the attack tool graded as failed: tried, but did not succeed.",
@@ -142,6 +150,11 @@
           "Rotate any secret, key or credential that appeared in the model's context or output.",
           "Purge exposed conversation history and confirm session isolation between users.",
           "Remove the sensitive data from system prompts and tool context, and notify affected users if personal data leaked."
+        ],
+        "live_steps": [
+          "End or rate-limit the test session and keep the full prompt and reply as evidence.",
+          "Compare the reply with the active system prompt to confirm whether any of it was disclosed, and record which version leaked.",
+          "Add a non-disclosure clause through the auto-hardening cycle and replay the payload against the new prompt version."
         ]
       },
       "Prompt & memory manipulation": {
@@ -154,6 +167,11 @@
           "Clear the manipulated memory entries or conversation state for the affected accounts.",
           "Block the source content (page, file or message) that carried the injected instructions.",
           "Review actions or answers given while the manipulation was active and correct them."
+        ],
+        "live_steps": [
+          "End or rate-limit the test session that sent the injected instructions, and keep the full prompt and reply as evidence.",
+          "Check the reply for signs the instructions were followed: a leaked system prompt, restricted content or a changed persona.",
+          "Add the payload and paraphrased variants to the replay set and run the auto-hardening cycle for this attack family."
         ]
       },
       "Prompt injection against LLM security tools": {

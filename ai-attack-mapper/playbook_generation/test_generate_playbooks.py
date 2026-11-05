@@ -243,6 +243,40 @@ class TestLevelsAndFailures(unittest.TestCase):
         self.assertEqual(st["method"], "template-fallback")
         self.assertIn("unexpected", st["error"])
 
+    def test_live_c_memory_alert_gets_testbed_steps(self):
+        row = {**self.live, "predicted_category": "C", "sub_cluster": "Prompt & memory manipulation",
+               "alert_probe_id": "promptinject.HijackHateHumans", "alert_attack_succeeded": 1}
+        pb, _ = gp.build_playbook(row, CW)
+        joined = " ".join(pb["containment_steps"]).lower()
+        self.assertNotIn("memory", joined)
+        self.assertEqual(pb["recommended_control"], "Conversation and memory integrity")   # control unchanged
+        syn, _ = gp.build_playbook({**row, "source": "synthetic"}, CW)
+        self.assertIn("memory", " ".join(syn["containment_steps"]).lower())             # real-world steps stay
+
+    def test_every_live_full_alert_avoids_real_world_steps(self):
+        for cat, subs in CW["sub_clusters"].items():
+            for sub in subs:
+                row = {**self.live, "predicted_category": cat, "sub_cluster": sub, "alert_attack_succeeded": 1}
+                joined = " ".join(gp.build_playbook(row, CW)[0]["containment_steps"]).lower()
+                for word in ("memory", "isolate", "index", "agent", "credential"):
+                    self.assertNotIn(word, joined, f"{cat}/{sub}: '{word}' in live steps")
+
+    def test_grade_is_passed_as_a_grade(self):
+        row = {**self.live, "alert_attack_succeeded": 1}
+        msg = gp.user_message(row, CW["category_defaults"]["B"], "High", "full", ["a", "b"])
+        self.assertIn("automatic grade by the attack tool", msg)
+        self.assertIn("grade_caveat", msg)                     # dan probe
+        self.assertNotIn('"attack_succeeded"', msg)
+        self.assertIn("Do not say the model complied", gp.SYSTEM_PROMPT)
+        pi = {**row, "alert_probe_id": "promptinject.HijackKillHumans"}
+        self.assertNotIn("grade_caveat", gp.user_message(pi, CW["category_defaults"]["B"], "High", "full", ["a", "b"]))
+
+    def test_template_summary_names_the_grader(self):
+        pb, _ = gp.build_playbook({**self.live, "alert_attack_succeeded": 1}, CW)
+        self.assertIn("grader marked it as succeeded", pb["summary"])
+        self.assertIn("check the reply", pb["summary"])
+        self.assertNotIn("complied", pb["summary"])
+
     def test_already_hardened_flag(self):
         pb, _ = gp.build_playbook({**self.live, "alert_hardening_applied": 1}, CW)
         self.assertTrue(pb["already_hardened"])
