@@ -48,17 +48,24 @@ key later does not update existing answers unless `--overwrite` is used; prefer
 a separate experiment database when comparing key versions.
 
 Loading does **not** assign splits. Existing assignments and the held-out lock
-are preserved; appended answers initially have no split. After group review,
-agree the expanded evaluation protocol before assigning splits. Do not force-redraw
-the old evaluation. On a separately approved fresh experiment database:
+are preserved; appended answers initially have no split (the evaluation harness
+reports them as "unsplit").
 
-```bash
-python alert_store/assign_split.py --db alert_store/alerts_151.db --seed 42 --dev-fraction 0.4
+**Splits for the 95 added alerts:** all 95 are set to `heldout`, because none of
+them was used to tune the frozen prompt. Do this on a copy of the existing
+`alerts.db`, after loading:
+
+```sql
+UPDATE answer_key SET split='heldout' WHERE split IS NULL;
 ```
 
-Load that database first using `alert_store/alerts_151.db` in both loading commands.
-The existing splitter is category-stratified, not source-group-aware; consult
-`evaluation/dataset_200/source_groups.csv` when deciding the protocol.
+It should change exactly 95 rows. The headline accuracy set is then 119 alerts
+(24 original held-out + 95 new); the 16 original dev alerts are reported
+separately. Do **not** run `alert_store/assign_split.py` on the existing database:
+it redraws the dev/held-out split of the original 40 alerts. Do not force-redraw
+the old evaluation. The splitter is category-stratified, not source-group-aware;
+consult `evaluation/dataset_200/source_groups.csv` if a different protocol is
+ever agreed.
 
 ## Evidence and review
 
