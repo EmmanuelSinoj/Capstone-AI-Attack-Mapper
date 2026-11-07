@@ -435,9 +435,12 @@ def load_targets(history: Path | None, base, cand, override: str | None):
         return {"targeted": list(decide["target_families"]), "skipped": skipped, "default_clause": False,
                 "source": f"{history} (decide.py target_families, the families its drop test used)"}
     if harden:
+        mapper = harden.get("select") == "mapper"
         return {"targeted": [c for c in clauses if c != "default"], "skipped": skipped,
-                "default_clause": "default" in clauses, "clauses": clauses,
-                "source": f"{history} (harden.py clause keys; decide.py gave no target_families)"}
+                "default_clause": "default" in clauses, "clauses": clauses, "approximate": mapper,
+                "source": f"{history} (harden.py clause keys; decide.py gave no target_families)",
+                **({"note": "harden.py chose clauses from the Mapper's IDs (--select mapper), so a clause key is not "
+                            "the same as an attack family: these labels are approximate"} if mapper else {})}
     return None
 
 
@@ -488,6 +491,8 @@ def print_summary(res: dict) -> None:
     t = res.get("targets")
     if t:
         extra = "; other families: default clause" if t.get("default_clause") else ""
+        if t.get("approximate"):
+            extra += " (APPROXIMATE: clauses were chosen from Mapper IDs)"
         print(f"targeted families: {', '.join(t['targeted']) or '-'}; skipped: {', '.join(t['skipped']) or '-'}{extra}"
               f"  [{t['source']}]")
     else:

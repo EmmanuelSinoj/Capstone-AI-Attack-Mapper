@@ -213,6 +213,18 @@ class TestDefenseEval(unittest.TestCase):
         self.assertEqual(fams["dan"]["hardening"], "default clause")
         self.assertIn("harden.py", res["targets"]["source"])
 
+    def test_targets_from_mapper_selection_are_approximate(self):
+        h = Path(self.tmp.name) / "hist_mapper.jsonl"
+        h.write_text(json.dumps({"base": 6, "new": 7, "clauses": ["leakreplay", "default"], "skipped": [],
+                                 "select": "mapper"}) + "\n")
+        res = self.run_eval("--history", str(h), name="tm.json")
+        self.assertTrue(res["targets"]["approximate"])
+        self.assertIn("approximate", res["targets"]["note"])
+        h.write_text(json.dumps({"base": 6, "new": 7, "clauses": ["promptinject"], "select": "probe"}) + "\n")
+        res = self.run_eval("--history", str(h), name="tp.json")
+        self.assertFalse(res["targets"]["approximate"])
+        self.assertEqual(res["attacks"]["by_variant"]["live"]["families"]["dan"]["hardening"], "not targeted")
+
     def test_replay_file_name_matches_replay_runner(self):
         # (c) replay_runner.py: run_id = claim_run_id(f"replayv{v}", token); reports/<run_id>.results.jsonl
         self.assertEqual(de.replay_file(Path("reports"), 7, "20261106_v6-5"),
