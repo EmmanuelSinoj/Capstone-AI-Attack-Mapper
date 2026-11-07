@@ -8,8 +8,10 @@ Read-only. Reads the `mapper_scores` view (each Mapper reply next to the key), t
 `mapper_results` ID lists and the `answer_key` framework IDs. Runs on the host.
 
 What it reports, for each split (dev and held-out separately, as D2 US9 requires; alerts
-with no split yet, such as newly added ones, as "unsplit"; plus "all" when there is more
-than one):
+with no split, such as alerts added after assign_split.py ran (the loader leaves their split
+NULL), as "unsplit"; then "headline (not dev)" = every alert the prompt was not tuned on, i.e.
+held-out + unsplit, which is the headline accuracy; plus "all"). The split is read from the
+database (answer_key.split, through the mapper_scores view), never from the key file:
   - category: accuracy (over valid replies) and strict accuracy (unusable reply = wrong),
     each with a 95% Wilson interval; per-category precision / recall / F1 / support for A-D;
     macro and support-weighted averages; a confusion matrix (truth A-D x predicted A-E +
@@ -245,21 +247,33 @@ def score(rows: list[dict]) -> dict:
     }
 
 
+HEADLINE = "headline (not dev)"
+
+
 def evaluate(rows: list[dict], split: str) -> dict:
+    """Groups, in order: dev, heldout, unsplit (alerts the split was never drawn for, e.g. alerts added after
+    assign_split.py ran: the loader leaves their split NULL and assign_splits() refuses to redraw), any other split
+    value (reported, never silently dropped); then 'headline (not dev)' = every alert the prompt was NOT tuned on
+    (heldout + unsplit + others), when that differs from heldout alone; then 'all'."""
     by_split = defaultdict(list)
     for r in rows:
         by_split[r["split"] or "unsplit"].append(r)
+    order = ["dev", "heldout", "unsplit"] + sorted(k for k in by_split if k not in ("dev", "heldout", "unsplit"))
+    present = [s for s in order if by_split.get(s)]
+    not_dev = [s for s in present if s != "dev"]
     if split in ("dev", "heldout"):
-        wanted = [split]
-    else:
-        wanted = [s for s in ("dev", "heldout", "unsplit") if by_split.get(s)]
-    out = {}
-    for s in wanted:
-        if not by_split.get(s):
-            raise SystemExit(f"no scored replies in split '{s}' for the given run(s)")
-        out[s] = score(by_split[s])
-    if split == "all" and len(wanted) > 1:
-        out["all"] = score([r for s in wanted for r in by_split[s]])
+        if not by_split.get(split):
+            raise SystemExit(f"no scored replies in split '{split}' for the given run(s)")
+        return {split: score(by_split[split])}
+    if split == "headline":
+        if not not_dev:
+            raise SystemExit("no scored replies outside the dev split for the given run(s)")
+        return {HEADLINE: score([r for s in not_dev for r in by_split[s]])}
+    out = {s: score(by_split[s]) for s in present}
+    if any(s != "heldout" for s in not_dev):          # otherwise the headline is just the held-out split
+        out[HEADLINE] = score([r for s in not_dev for r in by_split[s]])
+    if len(present) > 1:
+        out["all"] = score([r for s in present for r in by_split[s]])
     return out
 
 
@@ -333,8 +347,9 @@ def main(argv=None) -> int:
     ap.add_argument("--db", required=True)
     ap.add_argument("--run-id", action="append", required=True,
                     help="mapper_results.run_id; repeat for several (e.g. the dev run and the held-out run)")
-    ap.add_argument("--split", choices=["dev", "heldout", "all"], default="all",
-                    help="all (default) = each split separately, plus combined")
+    ap.add_argument("--split", choices=["dev", "heldout", "headline", "all"], default="all",
+                    help="all (default) = each split separately, the headline (every alert not in dev) and combined; "
+                         "headline = only the alerts the prompt was not tuned on")
     ap.add_argument("--out", required=True, help="output path without extension, e.g. evaluation/accuracy_haiku_v6")
     a = ap.parse_args(argv)
 

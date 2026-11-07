@@ -15,7 +15,7 @@ python evaluation/accuracy_eval.py --db my_test.db \
 | Option | What |
 |---|---|
 | `--run-id` | a `mapper_results.run_id`; repeat the flag for the dev run and the held-out run |
-| `--split` | `all` (default): dev and held-out each separately, plus combined. `dev` or `heldout`: that split only |
+| `--split` | `all` (default): every split separately, the headline and combined. `dev`, `heldout` or `headline`: that group only |
 | `--out` | output path without extension |
 
 **Outputs**
@@ -25,7 +25,7 @@ python evaluation/accuracy_eval.py --db my_test.db \
 - `<out>_per_category.csv`: precision, recall, F1 and support per category, plus macro and weighted averages.
 - A printed summary.
 
-**What it reports, per split.** Dev and held-out are always separate, as D2 US9 requires, because the prompt was tuned on dev. Alerts that have no split yet, such as alerts newly added to the dataset, are reported as `unsplit`. `all` combines every split present.
+**What it reports, per split.** Dev and held-out are always separate, as D2 US9 requires, because the prompt was tuned on dev. Alerts that have no split, such as alerts added after `assign_split.py` ran, are reported as `unsplit`. The loader leaves their split empty, and `assign_splits()` refuses to redraw. **`headline (not dev)`** combines every alert the prompt was not tuned on (held-out plus unsplit). With the 135-alert set that is 24 + 95 = 119 alerts, with the 16 dev alerts reported separately. `all` combines everything. The split is always read from the database (`answer_key.split`), never from the key file.
 
 - **Category:** accuracy over valid replies, and strict accuracy (an unusable reply counts as wrong), each with a 95% Wilson interval. Also per-category precision, recall, F1 and support (one-vs-rest), macro and weighted averages, and the confusion matrix.
 - **Sub-cluster:** accuracy, exact and ignoring case and punctuation.

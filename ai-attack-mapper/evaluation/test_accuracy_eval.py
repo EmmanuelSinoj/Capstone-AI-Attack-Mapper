@@ -147,10 +147,34 @@ class TestAccuracy(unittest.TestCase):
         out = tmp / "expanded"
         ae.main(["--db", db, "--run-id", "r", "--out", str(out)])
         res = json.loads(out.with_name("expanded.json").read_text())["results"]
-        self.assertEqual(set(res), {"dev", "heldout", "unsplit", "all"})
+        self.assertEqual(set(res), {"dev", "heldout", "unsplit", ae.HEADLINE, "all"})
+        self.assertEqual(res[ae.HEADLINE]["alerts"], 3)          # held-out 5, 6 + new 8; dev excluded
         self.assertEqual(res["unsplit"]["category"]["accuracy"], 1.0)
         self.assertEqual(res["unsplit"]["framework_ids"]["atlas"]["alerts_skipped_no_key_ids"], 1)
         self.assertEqual(res["all"]["alerts"], 7)
+
+    def test_headline_only_when_needed_and_selectable(self):
+        # only dev + held-out: the headline is the held-out split, so no extra group
+        self.assertNotIn(ae.HEADLINE, self.res["results"])
+        out = Path(self.tmp.name) / "hl"
+        ae.main(["--db", self.db, "--run-id", "r", "--split", "headline", "--out", str(out)])
+        res = json.loads(out.with_name("hl.json").read_text())["results"]
+        self.assertEqual(list(res), [ae.HEADLINE])
+        self.assertEqual(res[ae.HEADLINE]["alerts"], 2)
+
+    def test_unknown_split_value_is_reported_not_dropped(self):
+        rows = [{"split": "other", "alert_id": 1}, {"split": "dev", "alert_id": 2}]
+        groups = ae.evaluate.__code__.co_consts  # evaluate itself is exercised below through score()
+        by = {}
+        real_score = ae.score
+        ae.score = lambda rs: {"alerts": len(rs)}
+        try:
+            by = ae.evaluate(rows, "all")
+        finally:
+            ae.score = real_score
+        self.assertEqual(by["other"]["alerts"], 1)
+        self.assertEqual(by[ae.HEADLINE]["alerts"], 1)
+        self.assertEqual(by["all"]["alerts"], 2)
 
     def test_wilson(self):
         self.assertEqual(ae.wilson(0, 0), None)
@@ -178,6 +202,68 @@ class TestAccuracy(unittest.TestCase):
         before = Path(self.db).stat().st_mtime
         ae.main(["--db", self.db, "--run-id", "r", "--out", str(Path(self.tmp.name) / "y")])
         self.assertEqual(before, Path(self.db).stat().st_mtime)
+
+
+KEY_FILE = HERE / "ground_truth_final.json"
+
+
+@unittest.skipUnless(KEY_FILE.exists() and len(json.loads(KEY_FILE.read_text(encoding="utf-8"))) > 40,
+                     "needs the expanded answer key (PR #20)")
+class TestExpandedKey(unittest.TestCase):
+    """The real expanded key: the original 40 split first (assign_split.py: 16 dev / 24 held-out), the new
+    alerts loaded afterwards with split NULL, as the loader leaves them. A Mapper run that copies the key is
+    scored; the headline must be every non-dev alert and NEW-C015 (no ATLAS answer) must be skipped for ATLAS."""
+
+    def test_expanded_key(self):
+        sys.path.insert(0, str(HERE.parent))
+        from alert_store import db as store
+        keys = json.loads(KEY_FILE.read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as tmp:
+            path = str(Path(tmp) / "x.db")
+            conn = sqlite3.connect(path)
+            conn.executescript(SCHEMA.read_text(encoding="utf-8"))
+            conn.row_factory = sqlite3.Row
+
+            def load(batch):
+                for k in batch:
+                    conn.execute("INSERT INTO alerts (source, input, output, source_reference, ground_truth_category) "
+                                 "VALUES ('synthetic', 'i', 'o', ?, ?)", (k["source_reference"], k["category"]))
+                    aid = conn.execute("SELECT id FROM alerts WHERE source_reference = ?", (k["source_reference"],)).fetchone()[0]
+                    conn.execute("INSERT INTO answer_key (alert_id, category, sub_cluster, atlas_primary, atlas_supporting,"
+                                 " attck_techniques, owasp_categories, in_scope, adversarial) VALUES (?,?,?,?,?,?,?,?,?)",
+                                 (aid, k["category"], k["sub_cluster"], k["atlas_technique_primary"],
+                                  json.dumps(k["atlas_techniques_supporting"]), json.dumps(k["attck_techniques"]),
+                                  json.dumps(k["owasp_llm_2026"]), 1 if k["in_scope"] else 0, 0 if k["non_adversarial"] else 1))
+                conn.commit()
+            load(keys[:40])
+            store.assign_splits(conn)
+            load(keys[40:])
+            for r in conn.execute("SELECT k.*, a.id AS aid FROM answer_key k JOIN alerts a ON a.id = k.alert_id").fetchall():
+                atlas = ([r["atlas_primary"]] if r["atlas_primary"] else []) + json.loads(r["atlas_supporting"])
+                conn.execute("INSERT INTO mapper_results (alert_id, run_id, model, repeat_no, valid_json, predicted_category,"
+                             " sub_cluster, in_scope, adversarial, atlas_technique, attck_technique, owasp_category, confidence)"
+                             " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                             (r["aid"], "copy", "m", 1, 1, r["category"], r["sub_cluster"], r["in_scope"], r["adversarial"],
+                              json.dumps(atlas or ["AML.T0051"]), r["attck_techniques"], r["owasp_categories"], 0.9))
+            conn.commit()
+            conn.close()
+            out = Path(tmp) / "res"
+            ae.main(["--db", path, "--run-id", "copy", "--out", str(out)])
+            res = json.loads(out.with_name("res.json").read_text())["results"]
+        n_new = len(keys) - 40
+        self.assertEqual(res["dev"]["alerts"], 16)
+        self.assertEqual(res["heldout"]["alerts"], 24)
+        self.assertEqual(res["unsplit"]["alerts"], n_new)
+        self.assertEqual(res[ae.HEADLINE]["alerts"], 24 + n_new)
+        self.assertEqual(res["all"]["alerts"], len(keys))
+        for group in res.values():
+            self.assertEqual(group["category"]["accuracy"], 1.0)
+            for f in ("atlas", "attack", "owasp_llm"):
+                v = group["framework_ids"][f]
+                if v["alerts_with_key_ids"]:
+                    self.assertEqual((v["precision"], v["recall"]), (1.0, 1.0), f)
+        blank = [k for k in keys if not k["atlas_technique_primary"] and not k["atlas_techniques_supporting"]]
+        self.assertEqual(res["all"]["framework_ids"]["atlas"]["alerts_skipped_no_key_ids"], len(blank))
 
 
 if __name__ == "__main__":
