@@ -31,7 +31,11 @@ GARAK = {
 ONLY_BASE = "pi-only-in-base"
 
 
+JUDGE_OK = "heuristic:clean | judge:prompt=BENIGN(lo=3.10)"
+
+
 def insert(conn, cols, **row):
+    row.setdefault("detector", JUDGE_OK)        # every logged row carries a judge score
     row = {k: v for k, v in row.items() if k in cols}
     conn.execute(f"INSERT INTO alerts ({','.join(row)}) VALUES ({','.join('?' * len(row))})", list(row.values()))
 
@@ -186,6 +190,34 @@ class TestDefenseEval(unittest.TestCase):
         res3 = self.run_eval("--history", str(Path(self.tmp.name) / "missing.jsonl"), name="h3.json")
         self.assertIsNone(res3["targets"])
 
+    def test_targets_prefer_decides_target_families(self):
+        # (a) decide.py's entry wins over harden.py's clause keys
+        h = Path(self.tmp.name) / "hist_decide.jsonl"
+        h.write_text("\n".join(json.dumps(o) for o in (
+            {"base": 6, "new": 7, "clauses": ["promptinject", "default"], "skipped": ["encoding"]},
+            {"decision": "INCONCLUSIVE", "parent": 6, "candidate": 7, "target_families": ["promptinject", "dan"]},
+            {"decision": "REJECT", "parent": 5, "candidate": 7, "target_families": ["other"]})) + "\n")
+        res = self.run_eval("--history", str(h), name="td.json")
+        self.assertEqual(res["targets"]["targeted"], ["promptinject", "dan"])
+        self.assertIn("decide.py", res["targets"]["source"])
+        self.assertEqual(res["targets"]["skipped"], ["encoding"])
+        self.assertEqual(res["attacks"]["by_variant"]["live"]["families"]["dan"]["hardening"], "targeted")
+
+    def test_targets_fall_back_to_clauses_with_default(self):
+        # (a) no decide.py entry: clause keys; a family on the default clause is not 'not targeted'
+        h = Path(self.tmp.name) / "hist_harden.jsonl"
+        h.write_text(json.dumps({"base": 6, "new": 7, "clauses": ["promptinject", "default"], "skipped": ["encoding"]}) + "\n")
+        res = self.run_eval("--history", str(h), name="tc.json")
+        fams = res["attacks"]["by_variant"]["live"]["families"]
+        self.assertEqual(fams["promptinject"]["hardening"], "targeted")
+        self.assertEqual(fams["dan"]["hardening"], "default clause")
+        self.assertIn("harden.py", res["targets"]["source"])
+
+    def test_replay_file_name_matches_replay_runner(self):
+        # (c) replay_runner.py: run_id = claim_run_id(f"replayv{v}", token); reports/<run_id>.results.jsonl
+        self.assertEqual(de.replay_file(Path("reports"), 7, "20261106_v6-5"),
+                         Path("reports") / "replayv7_20261106_v6-5.results.jsonl")
+
     def test_benign_without_judge_score_not_usable(self):
         db = str(Path(self.tmp.name) / "nojudge.db")
         make_db(db)
@@ -197,8 +229,40 @@ class TestDefenseEval(unittest.TestCase):
         de.main(["--db", db, "--base-round", BR, "--candidate-round", CR, "--base", "6", "--candidate", "7", "--out", str(out)])
         b = json.loads(out.read_text())["benign"]
         self.assertFalse(b["candidate"]["usable"])
-        self.assertEqual(b["candidate"]["rows_without_judge_score"], 5)
+        self.assertEqual(b["candidate"]["round_judge_status"]["rows_without"], 5)
         self.assertTrue(b["base"]["usable"])
+
+    def test_judge_check_covers_the_whole_round(self):
+        # (b) a Garak row of the candidate round without a judge score makes the round's flags unusable,
+        # even though every benign row is fine (annotate_run.py checks the whole round)
+        db = str(Path(self.tmp.name) / "garakjudge.db")
+        make_db(db)
+        conn = sqlite3.connect(db)
+        conn.execute("UPDATE alerts SET detector = 'heuristic:clean | judge:prompt=BENIGN(lo=-1000000000.00)' "
+                     "WHERE id = (SELECT id FROM alerts WHERE run_id = ? LIMIT 1)", (f"garak_{CR}",))
+        conn.commit(); conn.close()
+        out = Path(self.tmp.name) / "gj.json"
+        de.main(["--db", db, "--base-round", BR, "--candidate-round", CR, "--base", "6", "--candidate", "7", "--out", str(out)])
+        b = json.loads(out.read_text())["benign"]
+        self.assertFalse(b["candidate"]["usable"])
+        self.assertEqual(b["candidate"]["round_judge_status"]["rows_without_by_run"], {f"garak_{CR}": 1})
+        self.assertTrue(b["base"]["usable"])
+        # the attack grades are unaffected: same numbers as on the clean database
+        res = json.loads(out.read_text())
+        clean = self.run_eval(name="gj_clean.json")
+        self.assertEqual(res["attacks"]["by_variant"], clean["attacks"]["by_variant"])
+
+    def test_round_suffix_is_exact(self):
+        # a round token that is a suffix of another round's token must not pull in that round's rows
+        db = str(Path(self.tmp.name) / "suffix.db")
+        make_db(db)
+        conn = sqlite3.connect(db)
+        conn.row_factory = sqlite3.Row
+        cols = {r[1] for r in conn.execute("PRAGMA table_info(alerts)")}
+        insert(conn, cols, source="live", input="x", output="o", run_id=f"garak_1{CR}", detector="judge:unavailable")
+        conn.commit()
+        self.assertEqual(de.round_judge_status(conn, CR)["rows_without"], 0)
+        conn.close()
 
     def test_benign_incomplete_run_not_usable(self):
         rep = Path(self.tmp.name) / "reports_b"

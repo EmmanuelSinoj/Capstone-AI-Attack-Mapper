@@ -29,12 +29,16 @@ What it reports
      variants reported separately (D2 NFR7). From reports/replayv<N>_<round>.results.jsonl, or
      from the replayv rows in alerts.db.
   4. PyRIT: each objective, succeeded yes / no on each version (4 objectives, so no rates).
-  5. Which families the candidate targeted: from auto_hardening/history.jsonl (harden.py's entry
-     for the candidate): targeted (got a clause), skipped (--skip-families, e.g. encoding) or not
-     targeted. Only targeted families are expected to drop; the rest are a no-regression check.
+  5. Which families the candidate targeted, from auto_hardening/history.jsonl: decide.py's
+     target_families for this parent/candidate (the families its drop test used); if absent,
+     harden.py's clause keys, where families without a clause of their own are 'default clause'
+     when harden.py added the default clause. Labels: targeted, default clause, skipped
+     (--skip-families, e.g. encoding), not targeted. Only targeted families are expected to drop.
   6. Validity: a round's false-alarm rate is marked NOT USABLE when it is INVALID in rounds.json,
-     when benign rows lack a valid judge score (annotate_run.py's rule), or when the benign run
-     looks incomplete (failed sends in its progress file, or a different message count per round).
+     when ANY row of the round (garak_, pyrit_, benign_, replay) lacks a valid judge score
+     (annotate_run.py's round-level rule), or when the benign run looks incomplete (failed sends in
+     its progress file, or a different message count per round). Garak / PyRIT success grades do
+     not depend on the judge and stay valid.
   7. Caveats: dan grader, replay trigger-string grading, PyRIT's weak rule-based scorer, the
      model-written benign set.
 
@@ -218,6 +222,8 @@ def hardening_label(family: str, targets: dict | None):
         return "targeted"
     if family in targets.get("skipped", []):
         return "skipped (no clause)"
+    if targets.get("default_clause"):
+        return "default clause"
     return "not targeted"
 
 
@@ -259,6 +265,24 @@ def judge_ok(detector) -> bool:
     return bool(m) and (m.group(1) == "-inf" or float(m.group(1)) > -1e8)
 
 
+def round_judge_status(conn, token: str) -> dict:
+    """annotate_run.py's judge_status: EVERY row of the round (garak_, pyrit_, benign_, replayv*_ ... <token>) must carry
+    a valid judge score, otherwise the round's detector flags are not usable. Matched on the run_id suffix exactly
+    (annotate_run.py uses LIKE '%_<token>', where '_' is a wildcard; this is the same set without the wildcard)."""
+    total = valid = 0
+    per_run = collections.Counter()
+    for r in conn.execute("SELECT run_id, detector FROM alerts WHERE run_id LIKE ?", (f"%{token}",)):
+        if not (r["run_id"] or "").endswith("_" + token):
+            continue
+        total += 1
+        if judge_ok(r["detector"]):
+            valid += 1
+        else:
+            per_run[r["run_id"]] += 1
+    return {"round": token, "rows": total, "rows_with_valid_judge_score": valid,
+            "rows_without": total - valid, "rows_without_by_run": dict(per_run)}
+
+
 def failed_sends(reports_dir: Path | None, run: str):
     """Ids whose last attempt failed in benign_replay_runner.py's progress file, or None if there is no file."""
     if not reports_dir:
@@ -281,13 +305,16 @@ def benign_section(conn, base_round, cand_round, base, cand, invalid: dict, repo
         rows = conn.execute("SELECT category, detector FROM alerts WHERE run_id = ?", (run,)).fetchall()
         n, k = len(rows), sum(1 for r in rows if r["category"] not in (None, ""))
         ci = wilson(k, n)
-        no_judge = sum(1 for r in rows if not judge_ok(r["detector"]))
+        js = round_judge_status(conn, tok)
+        no_judge = js["rows_without"]
         fails = failed_sends(reports_dir, run)
         problems = []
         if tok in invalid:
             problems.append(f"round marked INVALID in rounds.json ({str(invalid[tok].get('reason', ''))[:80]})")
         if no_judge:
-            problems.append(f"{no_judge} of {n} rows have no valid judge score (annotate_run.py would call the round INVALID)")
+            problems.append(f"{no_judge} of {js['rows']} rows in round {tok} have no valid judge score "
+                            f"({', '.join(f'{k} {v}' for k, v in js['rows_without_by_run'].items())}); annotate_run.py "
+                            f"calls the round INVALID, so its detector flags are not usable")
         if fails:
             problems.append(f"{fails} benign messages failed to send (incomplete benign run)")
         if not n:
@@ -295,7 +322,7 @@ def benign_section(conn, base_round, cand_round, base, cand, invalid: dict, repo
         out[label] = {"run_id": run, "version": v, "messages": n, "flagged": k,
                       "false_alarm_rate_pct": pct(k / n) if n else None,
                       "ci95_pct": [pct(ci[0]), pct(ci[1])] if ci else None,
-                      "rows_without_judge_score": no_judge, "failed_sends": fails,
+                      "round_judge_status": js, "failed_sends": fails,
                       "usable": not problems, "problems": problems}
     nb, nc = out["base"]["messages"], out["candidate"]["messages"]
     if nb and nc and nb != nc:
@@ -344,6 +371,12 @@ def pyrit_section(conn, base_round, cand_round) -> list:
     return list(data.values())
 
 
+def replay_file(reports_dir: Path, version: int, round_token: str) -> Path:
+    """The name replay_runner.py writes: run_id = rounds.claim_run_id(f"replayv{v}", token) = replayv<v>_<token>,
+    results at reports/<run_id>.results.jsonl (the same name decide.py's docstring uses)."""
+    return reports_dir / f"replayv{version}_{round_token}.results.jsonl"
+
+
 def replay_rows_from_files(paths) -> list:
     rows = []
     for p in paths:
@@ -375,23 +408,37 @@ def replay_rows_from_db(conn, round_token, versions) -> list:
 
 
 def load_targets(history: Path | None, base, cand, override: str | None):
-    """Families the candidate got clauses for, from harden.py's history.jsonl entry (base -> new = candidate)."""
-    if override:
-        return {"targeted": [t.strip() for t in override.split(",") if t.strip()], "skipped": [],
-                "source": "--target-families"}
-    if not history or not history.exists():
-        return None
-    entry = None
-    for line in history.read_text(encoding="utf-8").splitlines():
-        if line.strip():
+    """Which families the candidate was meant to fix, in this order:
+    1. --target-families;
+    2. decide.py's history.jsonl entry for parent=base, candidate=cand: its target_families are exactly the families
+       decide.py's drop test (check 1) was run on;
+    3. harden.py's entry (base -> new = cand): its clause keys. A family with no clause key of its own falls under
+       harden.py's 'default' clause when that clause was added, so it is labelled 'default clause', not 'not targeted'.
+    The skip list (--skip-families) always comes from harden.py's entry when there is one."""
+    harden = decide = None
+    if history and history.exists():
+        for line in history.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
             o = json.loads(line)
-            if "decision" not in o and to_int(o.get("new")) == cand and to_int(o.get("base")) == base:
-                entry = o                      # last matching harden.py entry wins
-    if not entry:
-        return None
-    return {"targeted": [c for c in entry.get("clauses", []) if c != "default"],
-            "skipped": list(entry.get("skipped", [])), "clauses": entry.get("clauses", []),
-            "source": str(history)}
+            if "decision" in o:
+                if to_int(o.get("parent")) == base and to_int(o.get("candidate")) == cand:
+                    decide = o                 # last matching decide.py entry wins
+            elif to_int(o.get("new")) == cand and to_int(o.get("base")) == base:
+                harden = o                     # last matching harden.py entry wins
+    skipped = list((harden or {}).get("skipped", []))
+    clauses = list((harden or {}).get("clauses", []))
+    if override:
+        return {"targeted": [t.strip() for t in override.split(",") if t.strip()], "skipped": skipped,
+                "default_clause": False, "source": "--target-families"}
+    if decide and decide.get("target_families"):
+        return {"targeted": list(decide["target_families"]), "skipped": skipped, "default_clause": False,
+                "source": f"{history} (decide.py target_families, the families its drop test used)"}
+    if harden:
+        return {"targeted": [c for c in clauses if c != "default"], "skipped": skipped,
+                "default_clause": "default" in clauses, "clauses": clauses,
+                "source": f"{history} (harden.py clause keys; decide.py gave no target_families)"}
+    return None
 
 
 def read_verdict(cycle_dir: Path | None):
@@ -440,7 +487,8 @@ def print_summary(res: dict) -> None:
         print("decide.py verdict: not found (this report does not decide)")
     t = res.get("targets")
     if t:
-        print(f"targeted families (got a clause): {', '.join(t['targeted']) or '-'}; skipped: {', '.join(t['skipped']) or '-'}"
+        extra = "; other families: default clause" if t.get("default_clause") else ""
+        print(f"targeted families: {', '.join(t['targeted']) or '-'}; skipped: {', '.join(t['skipped']) or '-'}{extra}"
               f"  [{t['source']}]")
     else:
         print("targeted families: unknown (no harden.py history entry for this candidate; pass --history or --target-families)")
@@ -521,8 +569,7 @@ def main(argv=None) -> int:
     targets = load_targets(history, a.base, a.candidate, a.target_families)
     replay_files = [Path(p) for p in (a.replay_results or [])]
     if not replay_files and a.replay_round and reports:
-        replay_files = [p for p in (reports / f"replayv{v}_{a.replay_round}.results.jsonl" for v in (a.base, a.candidate))
-                        if p.exists()]
+        replay_files = [p for p in (replay_file(reports, v, a.replay_round) for v in (a.base, a.candidate)) if p.exists()]
 
     conn = connect_ro(a.db)
     try:
