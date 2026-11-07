@@ -52,8 +52,8 @@ the mechanism is supported and the unknown status stays explicit.
 
 ## Scope and limits
 
-New primary support (111 alerts): 27 ATLAS cases, 45 corpus-derived
-scenarios from 36 papers, and 39 external primary reports/disclosures. A paper
+New primary support (95 alerts): 27 ATLAS cases, 41 corpus-derived
+scenarios from 35 papers, and 27 external primary reports/disclosures. A paper
 can describe materially different attack paths; those records are not necessarily
 statistically independent samples.
 

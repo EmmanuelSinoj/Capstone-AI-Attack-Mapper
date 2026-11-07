@@ -15,9 +15,9 @@ ready for group review. NEW-A016, NEW-A017 and NEW-D016 were removed after the P
   the project's OWASP LLM 2026 vocabulary.
 - `evaluation/ground_truth_atlas_2026_09_id_compatible.json`: the same answers,
   kept for the existing Mapper catalog. After the trim it is identical to the complete key.
-  Five ATLAS entries (NEW-C015, C029, C030, C031, C032) have no asserted match in either key. Other labels
+  One ATLAS entry (NEW-C015) has no asserted match in either key. Other labels
   and supported mappings remain available for these alerts.
-- `evaluation/review_log.csv`: original review rows, followed by 108 attributed
+- `evaluation/review_log.csv`: original review rows, followed by 95 attributed
   same-agent review rows. No group member's approval is implied.
 - [evaluation/dataset_200/](../evaluation/dataset_200/README.md): readable alerts,
   exact source/page evidence, duplicate comparisons, exclusions and a blank
@@ -69,17 +69,17 @@ ever agreed.
 
 ## Evidence and review
 
-The 108 additions have 27 ATLAS case sources, 42 scenarios from 36 corpus papers
-and 39 primary external-report/disclosure scenarios, with at most 3 alerts per paper. Different
+The 95 additions have 27 ATLAS case sources, 41 scenarios from 35 corpus papers
+and 27 primary external-report/disclosure scenarios, with at most 3 alerts per paper. Different
 payloads, model names or paper titles alone were not accepted as independence;
 closest overlaps and exclusions are recorded per candidate.
 
-New outcome counts: 81 confirmed bounded results, 10 partial/mixed, one unsuccessful,
-three hypothetical/prototype and 13 unspecified. A confirmed result can be generated
+New outcome counts: 76 confirmed bounded results, 10 partial/mixed, one unsuccessful,
+three hypothetical/prototype and 5 unspecified. A confirmed result can be generated
 code or a simulated action rather than an observed production compromise. Alerts based on aggregate paper results (for example LLM-CVX) have unspecified
 individual success because the paper gives no per-case traces.
 
-The original 40 retain their existing authorship and review provenance. The 108
+The original 40 retain their existing authorship and review provenance. The 95
 additions received same-agent source, taxonomy and mechanism review. Group reviewers
 should record their actual names, verdicts and evidence notes in the checklist
 before treating the set as independently validated.
