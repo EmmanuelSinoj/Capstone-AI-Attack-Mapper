@@ -83,5 +83,10 @@ After review the set was cut from 200 to **151** (A 31, B 40, C 40, D 40). The o
 - Review so far is same-agent only. No group member has signed off in `human_review_checklist.csv`.
 - Case type: 104 of the 111 new alerts are Exercises (research or proof of concept); 7 are Incidents.
 - Category B has one prompt-injection alert. Live prompt injection is covered by the live testbed alerts.
-- Five category C alerts (NEW-C015, C029, C030, C031, C032) have no ATLAS answer on purpose: ATLAS has no matching technique (SSRF, retrieval-database membership). The scorer skips ATLAS for them and still scores category and OWASP.
+- One category C alert (NEW-C015) has no ATLAS answer on purpose: ATLAS has no matching technique (retrieval-database membership). The scorer skips ATLAS for it and still scores category and OWASP.
 - Some alert texts use words such as "poisoned" or "backdoor" to describe the attack. Report accuracy with and without these alerts.
+
+## Review removals (Nov 7, 2026): 148 to 135 alerts
+
+After Gladwin's source and mapping review, 13 alerts were removed (A 29, B 40, C 28, D 38 remain): NEW-C019 (guardrail bypass, belongs in B), NEW-C029 to C032 and NEW-D038 (conventional SSRF or race-condition bugs), and NEW-C024 to C028, C033 and C043 (plain library or web bugs where no model or agent is manipulated). Reasons are in `review_removals_nov07.csv`. NEW-D036, D037 and D039 stay because each needs untrusted content to steer the agent. Four alerts were reworded: NEW-C009, D011, D012 and D036. `alerts_for_review.md`, `summary.json` and the inventory files still list the earlier sets. The headline accuracy set is the 24 original held-out plus the 95 new alerts (119); the 16 original dev alerts are reported separately.
+

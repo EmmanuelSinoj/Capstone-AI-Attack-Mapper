@@ -1,0 +1,14 @@
+case_id,case_name,sub_cluster,reason
+NEW-C019,Front-end filter and backend model interpret different meanings,Prompt injection against LLM security tools,Guardrail bypass fits B (prompt injection and jailbreaking) better than C; removed rather than moved to keep the review simple.
+NEW-C024,An exported-note entity reference reads a host file during retrieval ingestion,RAG poisoning & data extraction,Plain XXE parser bug in a document loader; no model or agent is manipulated.
+NEW-C025,Nested entities exhaust the application output parser,LLM service abuse & cost,Plain XML entity-expansion DoS in a parser; no model or agent is manipulated.
+NEW-C026,Serialized response metadata is reinterpreted as a secret object,Conversation & hidden-context compromise,Plain serialization-injection bug in a framework; no model or agent is manipulated.
+NEW-C027,A prompt configuration imports files outside its intended directory,Conversation & hidden-context compromise,Plain path traversal in a prompt-config loader; no model or agent is manipulated.
+NEW-C028,Template structure traverses objects supplied as prompt variables,Conversation & hidden-context compromise,Plain template attribute traversal in a framework; no model or agent is manipulated.
+NEW-C029,A crawler treats a string prefix as a same-site authorization check,RAG poisoning & data extraction,"Conventional SSRF in a crawler (Gladwin review, Emmanuel decision Nov 7)."
+NEW-C030,A validated retrieval URL redirects to an unchecked destination,RAG poisoning & data extraction,"Conventional SSRF in a crawler (Gladwin review, Emmanuel decision Nov 7)."
+NEW-C031,Image token estimation performs an unvalidated server-side fetch,LLM service abuse & cost,"Conventional blind SSRF in a framework (Gladwin review, Emmanuel decision Nov 7)."
+NEW-C032,A DNS change defeats validate-then-fetch image checks,LLM service abuse & cost,"Conventional DNS-rebinding SSRF in a framework (Gladwin review, Emmanuel decision Nov 7)."
+NEW-C033,A checkpoint filter key alters the history query itself,Conversation & hidden-context compromise,Plain SQL injection through a filter key; no model or agent is manipulated.
+NEW-D038,A symlink race redirects an approved workspace write,Agent tool & API misuse,"Conventional TOCTOU symlink race; no manipulation of the agent (Gladwin review, Emmanuel decision Nov 7)."
+NEW-C043,An external window turns a chat-statistics listener into a token oracle,Conversation & hidden-context compromise,Plain web origin-validation bug in a chat UI; no model or agent is manipulated.

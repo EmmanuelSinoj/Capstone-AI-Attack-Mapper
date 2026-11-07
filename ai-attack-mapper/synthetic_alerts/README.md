@@ -1,16 +1,16 @@
-# Synthetic alerts (148)
+# Synthetic alerts (135)
 
-148 source-backed synthetic alerts: **A 29, B 40, C 40, D 39**. The original
-40 records are unchanged and remain first; 108 are appended (trimmed from a 200-record
+135 source-backed synthetic alerts: **A 29, B 40, C 28, D 38**. The original
+40 records are unchanged and remain first; 95 are appended (trimmed from a 200-record
 candidate set; see `evaluation/dataset_200/trim_log_151.csv`). The additions are
-ready for group review. NEW-A016, NEW-A017 and NEW-D016 were removed after the PR #20 review because their outputs were identical to NEW-A015 and NEW-D015 (see the trim log). Separate human review is not yet recorded.
+ready for group review. NEW-A016, NEW-A017 and NEW-D016 were removed after the PR #20 review because their outputs were identical to NEW-A015 and NEW-D015 (see the trim log). On Nov 7 a further 13 were removed after Gladwin's review (see `evaluation/dataset_200/review_removals_nov07.csv`) and four were reworded (NEW-C009, D011, D012, D036). Separate human review is not yet recorded for the A and B additions.
 
 ## Files and separation
 
 - `synthetic_alerts/alerts_final.jsonl`: narratives in the existing schema.
   Classifier/detector result fields remain NULL for the additions; only the
   ground-truth category is supplied as evaluation metadata.
-- `evaluation/ground_truth_final.json`: 148 aligned answers, with the original
+- `evaluation/ground_truth_final.json`: 135 aligned answers, with the original
   40 answer objects unchanged. New mappings use ATLAS 2026.10, ATT&CK 20.0 and
   the project's OWASP LLM 2026 vocabulary.
 - `evaluation/ground_truth_atlas_2026_09_id_compatible.json`: the same answers,
@@ -41,8 +41,8 @@ use `evaluation/ground_truth_final.json` in the second command. Both use the
 same loader and source-reference joins. Read the
 [framework notes](../evaluation/dataset_200/FRAMEWORK_NOTES.md) before scoring.
 
-On a fresh database these load 148 alerts and 148 keys. On a database containing
-the original 40 they add 108 and skip existing rows. Repeating them does not
+On a fresh database these load 135 alerts and 135 keys. On a database containing
+the original 40 they add 95 and skip existing rows. Repeating them does not
 duplicate records or replace classifications, keys or splits. Choosing a different
 key later does not update existing answers unless `--overwrite` is used; prefer
 a separate experiment database when comparing key versions.
