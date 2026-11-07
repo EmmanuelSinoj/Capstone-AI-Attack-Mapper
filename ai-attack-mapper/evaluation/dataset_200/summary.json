@@ -1,33 +1,33 @@
 {
-  "total_alerts": 148,
+  "total_alerts": 135,
   "original_unchanged": 40,
-  "new_alerts": 108,
+  "new_alerts": 95,
   "by_category": {
     "A": 29,
     "B": 40,
-    "C": 40,
-    "D": 39
+    "C": 28,
+    "D": 38
   },
   "new_by_category": {
     "A": 19,
     "B": 30,
-    "C": 30,
-    "D": 29
+    "C": 18,
+    "D": 28
   },
   "new_source_counts": {
     "MITRE ATLAS": 27,
-    "Research corpus": 42,
-    "Primary external report": 39
+    "Research corpus": 41,
+    "Primary external report": 27
   },
   "new_outcome_counts": {
-    "confirmed": 81,
+    "confirmed": 76,
     "partial": 10,
     "hypothetical": 3,
-    "unspecified": 13,
+    "unspecified": 5,
     "attempted_failed": 1
   },
   "new_case_type_counts": {
-    "Exercise": 101,
+    "Exercise": 88,
     "Incident": 7
   },
   "original_pdf_count": 226,
@@ -45,11 +45,7 @@
   "independent_review_completed": false,
   "uniqueness_basis": "Mechanism, exploited weakness, entry point, target, trust boundary, objective and consequence; not lexical uniqueness or paper counts.",
   "null_primary_atlas_new_alerts": [
-    "NEW-C015",
-    "NEW-C029",
-    "NEW-C030",
-    "NEW-C031",
-    "NEW-C032"
+    "NEW-C015"
   ],
   "new_ids_absent_from_baseline_atlas": [
     "NEW-B040",
@@ -78,5 +74,32 @@
     "NEW-A016",
     "NEW-A017",
     "NEW-D016"
-  ]
+  ],
+  "review_removals_nov07": {
+    "removed": 13,
+    "ids": [
+      "NEW-C019",
+      "NEW-C024",
+      "NEW-C025",
+      "NEW-C026",
+      "NEW-C027",
+      "NEW-C028",
+      "NEW-C029",
+      "NEW-C030",
+      "NEW-C031",
+      "NEW-C032",
+      "NEW-C033",
+      "NEW-C043",
+      "NEW-D038"
+    ],
+    "reworded": [
+      "NEW-C009",
+      "NEW-D011",
+      "NEW-D012",
+      "NEW-D013",
+      "NEW-D015",
+      "NEW-D036"
+    ],
+    "log": "review_removals_nov07.csv"
+  }
 }
