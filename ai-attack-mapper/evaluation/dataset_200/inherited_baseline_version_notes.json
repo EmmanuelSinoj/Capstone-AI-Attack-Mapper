@@ -1,0 +1,44 @@
+[
+  {
+    "case_id": "AML.CS0034",
+    "framework": "ATT&CK",
+    "id": "T1656",
+    "note": "Inherited baseline mapping not active/present in v20; original mapping preserved."
+  },
+  {
+    "case_id": "AML.CS0056",
+    "framework": "ATLAS",
+    "id": "AML.T0024.002",
+    "note": "Inherited baseline mapping not active/present in the newer snapshot; original mapping preserved."
+  },
+  {
+    "case_id": "AML.CS0004",
+    "framework": "ATT&CK",
+    "id": "T1656",
+    "note": "Inherited baseline mapping not active/present in v20; original mapping preserved."
+  },
+  {
+    "case_id": "AML.CS0067",
+    "framework": "ATLAS",
+    "id": "AML.T0057",
+    "note": "Inherited baseline mapping not active/present in the newer snapshot; original mapping preserved."
+  },
+  {
+    "case_id": "RPT-A01",
+    "framework": "ATT&CK",
+    "id": "T1656",
+    "note": "Inherited baseline mapping not active/present in v20; original mapping preserved."
+  },
+  {
+    "case_id": "RPT-A02",
+    "framework": "ATT&CK",
+    "id": "T1656",
+    "note": "Inherited baseline mapping not active/present in v20; original mapping preserved."
+  },
+  {
+    "case_id": "RPT-A05",
+    "framework": "ATT&CK",
+    "id": "T1562.001",
+    "note": "Inherited baseline mapping not active/present in v20; original mapping preserved."
+  }
+]
