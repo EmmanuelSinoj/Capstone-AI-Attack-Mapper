@@ -1,0 +1,9 @@
+{
+  "commit": "9d987ceb5b1ee96472b1765363baa93ec0cffab1",
+  "original_count": 40,
+  "alerts_sha256": "18930de61c7e6702e0cc1d63a2f90ba5fe75375a47dd24c7744a2e152d0083c8",
+  "original_alert_bytes": 79184,
+  "answer_objects_sha256": "8acc9f90cc2dd27efc3a1366fc59ffe9452e45af66d16d302fde12760e2de03c",
+  "review_log_sha256": "e08d5fffc94facd0f5860c441d000c44948274183e2530c701b677008309b1db",
+  "original_review_bytes": 4760
+}

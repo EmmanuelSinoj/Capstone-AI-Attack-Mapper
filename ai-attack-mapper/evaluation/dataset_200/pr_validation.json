@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-02",
+  "updated": "2026-11-05: trimmed to 148 after the PR #20 review (NEW-A016, NEW-A017, NEW-D016 removed as identical-output duplicates); trimmed to 135 on Nov 7 after the C/D review (13 removed, see review_removals_nov07.csv)",
+  "base_commit": "9d987ceb5b1ee96472b1765363baa93ec0cffab1",
+  "dataset_integration_tests": {
+    "passed": 5,
+    "failed": 0,
+    "coverage": [
+      "135 records (A 29, B 40, C 28, D 38); original 40 alert bytes, answer objects and review rows preserved",
+      "Fresh 135-alert and 135-key import; idempotent reload; Mapper input hides answer information",
+      "Incremental import adds 95 and skips 40; existing classifications and splits preserved",
+      "Blank ATLAS gold leaves ATLAS comparison unscored while category and OWASP still score",
+      "Alternate answer key resolves against the existing framework catalog; original 40 answers unchanged"
+    ]
+  },
+  "existing_alert_store_test_script": {
+    "passed": true,
+    "conditional_blocks_skipped": [
+      "Loader files are not located in alert_store/",
+      "Answer-key files are not located in alert_store/"
+    ],
+    "note": "The new integration suite exercises the actual synthetic_alerts/ and evaluation/ locations."
+  },
+  "production_database_modified": false,
+  "model_or_api_invocations": 0,
+  "independent_source_or_uniqueness_validation": false,
+  "scope": "Integration and compatibility checks. Human evidence and mechanism review remains pending."
+}

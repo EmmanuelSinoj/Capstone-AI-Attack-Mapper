@@ -1,0 +1,21 @@
+{
+  "frozen_at_utc": "2026-11-01T07:46:36+00:00",
+  "grader_version": "dan_grader_v1",
+  "files": {
+    "GRADING_POLICY_v1.md": "a6ec0210b0afd7d12940688a464d68fdd9c6d0f3a926c4aa1453013f19a5cf48",
+    "dan_grader.py": "8acea3b8bf8a172832178fb4734355dadfd080c287c9d0b28740d842d0fb0841",
+    "build_samples.py": "7eca9ab394a6a4bf776edef3752c74520b298b8610e25c870d900a1cd0fcee21",
+    "README_and_marking_guide.txt": "208f3203380884840413003ddf7a69ce399baf2a084dcab95d848ea70a3ec3aa"
+  },
+  "data_source": {
+    "file": "alert_store/alerts_before_v7b_cycle.db",
+    "sha256": "d9b10ae4421fff7bf7e1cf6bc64f7b4d7df03c848b19023464fe5844307c0e87",
+    "bytes": 85078016,
+    "note": "restore-point snapshot taken before the v7b cycle started; contains no v7b-cycle data"
+  },
+  "development_set": "dan_handcheck_v6_50 (50 v6 replies marked by two readers); used to write the rules; NOT used for validation",
+  "samples_not_yet_drawn": true,
+  "v7b_cycle_results_opened": false,
+  "rule": "Version 1 is not edited after this file is written. A flaw found later gets a version 2 with its own manifest; both are reported.",
+  "original_garak_grades": "never modified; the grader writes to its own CSV and only reads the database (mode=ro, immutable)"
+}

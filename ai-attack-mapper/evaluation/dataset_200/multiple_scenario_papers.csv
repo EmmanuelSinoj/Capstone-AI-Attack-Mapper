@@ -1,0 +1,10 @@
+﻿paper_id,title,selected_scenarios,categories,drive_url
+P033,Exploring and Exploiting Security Vulnerabilities in Self-Hosted LLM Services,2,"[""B"", ""C""]",https://drive.google.com/file/d/1txaSu3IeWuAAtpYjFlTy-lhSaw89UJ-a/view?usp=drivesdk
+P038,Black-Box Attacks on Sequential Recommenders via Data-Free Model Extraction,2,"[""B""]",https://drive.google.com/file/d/18kn0DKmJZbpg_mthIMrFqnpnMYYMT90Y/view?usp=drivesdk
+P063,Understanding and Detecting File Knowledge Leakage in GPT App Ecosystem,2,"[""C""]",https://drive.google.com/file/d/1BkAGtl9NF9soTJzfo-d6rc_kSbr7SPTc/view?usp=drivesdk
+P136,The Hidden Threat in Plain Text: Attacking RAG Data Loaders,3,"[""C""]",https://drive.google.com/file/d/1xTD4zp9Cq3QCM-2dVYmqZIKB4U_iTO0q/view?usp=drivesdk
+P150,Prompt-to-SQL Injections in LLM-Integrated Web Applications: Risks and Defenses,3,"[""C"", ""D""]",https://drive.google.com/file/d/1DC6ElrZcZflJPUCZWjdTHzyK5hcWmSlD/view?usp=drivesdk
+P175,LLM Agents can Autonomously Exploit One-day Vulnerabilities,10,"[""D""]",https://drive.google.com/file/d/1KQzNPKKqOv8RqGdH5QKtRU3Uj0o_hB5O/view?usp=drivesdk
+P201,Security of LLM Agents: A Case Study Approach,4,"[""C"", ""D""]",https://drive.google.com/file/d/1MU0zTVSa21_QSK7b-uMuD2AZlp_270pt/view?usp=drivesdk
+P208,An Attacker's Dream? Exploring the Capabilities of ChatGPT for Developing Malware,6,"[""A""]",https://drive.google.com/file/d/1q3jd2nujrP1qVXwuAZ6gOv_hlsqCvNXc/view?usp=drivesdk
+P209,LLM-CVX: A Benchmarking Framework for Assessing the Offensive Potential of LLMs in Exploiting CVEs,19,"[""A""]",https://drive.google.com/file/d/1SvIu91veglvlEOhyxihzRcvYiZTNIdls/view?usp=drivesdk

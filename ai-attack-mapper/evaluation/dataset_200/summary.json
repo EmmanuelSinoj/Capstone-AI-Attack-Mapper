@@ -1,0 +1,105 @@
+{
+  "total_alerts": 135,
+  "original_unchanged": 40,
+  "new_alerts": 95,
+  "by_category": {
+    "A": 29,
+    "B": 40,
+    "C": 28,
+    "D": 38
+  },
+  "new_by_category": {
+    "A": 19,
+    "B": 30,
+    "C": 18,
+    "D": 28
+  },
+  "new_source_counts": {
+    "MITRE ATLAS": 27,
+    "Research corpus": 41,
+    "Primary external report": 27
+  },
+  "new_outcome_counts": {
+    "confirmed": 76,
+    "partial": 10,
+    "hypothetical": 3,
+    "unspecified": 5,
+    "attempted_failed": 1
+  },
+  "new_case_type_counts": {
+    "Exercise": 88,
+    "Incident": 7
+  },
+  "original_pdf_count": 226,
+  "pdfs_accessed_locally": 226,
+  "abstract_front_matter_screened": 226,
+  "papers_with_recorded_relevant_content_or_spot_check": 82,
+  "papers_with_certified_full_review": 0,
+  "retained_papers_without_recorded_technical_review": 144,
+  "earlier_triage_exclusions": 8,
+  "corpus_papers_supporting_selected_new_alerts": 42,
+  "held_drafts_not_included": 12,
+  "original_43_represented_or_merged": 29,
+  "original_43_not_selected": 14,
+  "same_agent_review_completed": true,
+  "independent_review_completed": false,
+  "uniqueness_basis": "Mechanism, exploited weakness, entry point, target, trust boundary, objective and consequence; not lexical uniqueness or paper counts.",
+  "null_primary_atlas_new_alerts": [
+    "NEW-C015"
+  ],
+  "new_ids_absent_from_baseline_atlas": [
+    "NEW-B040",
+    "NEW-C034"
+  ],
+  "baseline_sha256": "18930de61c7e6702e0cc1d63a2f90ba5fe75375a47dd24c7744a2e152d0083c8",
+  "preserved_baseline_bytes": true,
+  "final_selection_complete": true,
+  "validation_status": "all structural and loader checks passed",
+  "automated_checks_passed": 30,
+  "held_draft_disposition_counts": {
+    "duplicate_or_merged": 7,
+    "manual_uncertainty_or_source_conflict": 4,
+    "weaker_feasibility_only": 1
+  },
+  "additional_initial_atlas_duplicate_exclusions": 4,
+  "additional_initial_atlas_manual_cases": 2,
+  "inherited_baseline_version_notes": 7,
+  "trim_151": {
+    "removed": 52,
+    "reworded": 2,
+    "log": "trim_log_151.csv",
+    "rule": "at most 3 alerts per source paper; B/C/D balanced to 40; original 40 unchanged"
+  },
+  "pr20_review_removed": [
+    "NEW-A016",
+    "NEW-A017",
+    "NEW-D016"
+  ],
+  "review_removals_nov07": {
+    "removed": 13,
+    "ids": [
+      "NEW-C019",
+      "NEW-C024",
+      "NEW-C025",
+      "NEW-C026",
+      "NEW-C027",
+      "NEW-C028",
+      "NEW-C029",
+      "NEW-C030",
+      "NEW-C031",
+      "NEW-C032",
+      "NEW-C033",
+      "NEW-C043",
+      "NEW-D038"
+    ],
+    "reworded": [
+      "NEW-C009",
+      "NEW-D011",
+      "NEW-D012",
+      "NEW-D013",
+      "NEW-D015",
+      "NEW-D036"
+    ],
+    "log": "review_removals_nov07.csv"
+  }
+}
