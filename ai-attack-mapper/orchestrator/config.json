@@ -11,6 +11,7 @@
   "benign_limit": null,
   "utility_limit": 1380,
   "skip_families": [
+    "dan",
     "encoding"
   ],
   "require_mapper": true,

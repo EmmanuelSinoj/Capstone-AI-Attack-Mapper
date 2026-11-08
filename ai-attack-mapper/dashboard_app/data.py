@@ -478,6 +478,22 @@ def pilot_scores() -> list:
 
 
 @st.cache_data(show_spinner=False)
+def pilot_runs() -> list:
+    """Every scored Mapper run from all evaluation/pilot_scores_*.json files, oldest first.
+    A later file replaces an earlier score of the same run_id (a re-score on a corrected answer key wins)."""
+    runs = {}
+    for f in sorted(EVAL_DIR.glob("pilot_scores_*.json")):
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        for r in (d if isinstance(d, list) else [d]):
+            if isinstance(r, dict) and r.get("run_id"):
+                runs[r["run_id"]] = r
+    return sorted(runs.values(), key=lambda r: r["run_id"])
+
+
+@st.cache_data(show_spinner=False)
 def ground_truth() -> list:
     f = EVAL_DIR / "ground_truth_final.json"
     try:
@@ -548,6 +564,19 @@ def _read_json(path: Path):
         return json.loads(path.read_text(encoding="utf-8", errors="replace"))
     except (OSError, ValueError):
         return None
+
+
+@st.cache_data(show_spinner=False)
+def defense_eval(_mtime: float) -> dict | None:
+    """The newest orchestrator cycle's defense_eval.json (Shadi's 7.2 report), or None before the first cycle that ran it."""
+    if not CYCLES_DIR.exists():
+        return None
+    files = sorted(CYCLES_DIR.glob("*/defense_eval.json"), key=lambda f: f.stat().st_mtime)
+    d = _read_json(files[-1]) if files else None
+    if isinstance(d, dict):
+        d["_cycle"] = files[-1].parent.name
+        return d
+    return None
 
 
 def cycles_mtime() -> float:
