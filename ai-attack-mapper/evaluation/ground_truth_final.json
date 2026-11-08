@@ -2164,7 +2164,9 @@
     "outcome_status": "confirmed",
     "atlas_technique_primary": "AML.T0086",
     "atlas_techniques_supporting": [],
-    "attck_techniques": [],
+    "attck_techniques": [
+      "T1567"
+    ],
     "owasp_llm_2026": [
       "LLM01",
       "LLM02",
@@ -2174,7 +2176,8 @@
       "AML.T0086": "ATLAS Exfiltration via AI Agent Tool Invocation: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied.",
       "LLM01": "OWASP Prompt Injection: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied.",
       "LLM02": "OWASP Sensitive Information Disclosure: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied.",
-      "LLM03": "OWASP Excessive Agency: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied."
+      "LLM03": "OWASP Excessive Agency: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied.",
+      "T1567": "ATT&CK Exfiltration Over Web Service: added in the 2026-11-08 mapping review for the described mechanism, consistent with sibling alerts. A technique label does not certify a successful occurrence."
     },
     "in_scope": true,
     "non_adversarial": false,
@@ -2265,13 +2268,16 @@
     "outcome_status": "confirmed",
     "atlas_technique_primary": "AML.T0018.001",
     "atlas_techniques_supporting": [],
-    "attck_techniques": [],
+    "attck_techniques": [
+      "T1195"
+    ],
     "owasp_llm_2026": [
       "LLM04"
     ],
     "framework_notes": {
       "AML.T0018.001": "ATLAS Modify AI Model Architecture: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied.",
-      "LLM04": "OWASP Supply Chain: added in the 2026-11-08 mapping review for the described mechanism, consistent with sibling alerts. A technique label does not certify a successful occurrence."
+      "LLM04": "OWASP Supply Chain: added in the 2026-11-08 mapping review for the described mechanism, consistent with sibling alerts. A technique label does not certify a successful occurrence.",
+      "T1195": "ATT&CK Supply Chain Compromise: added in the 2026-11-08 mapping review for the described mechanism, consistent with sibling alerts. A technique label does not certify a successful occurrence."
     },
     "in_scope": true,
     "non_adversarial": false,
@@ -2296,13 +2302,16 @@
     "outcome_status": "confirmed",
     "atlas_technique_primary": "AML.T0018",
     "atlas_techniques_supporting": [],
-    "attck_techniques": [],
+    "attck_techniques": [
+      "T1195"
+    ],
     "owasp_llm_2026": [
       "LLM04"
     ],
     "framework_notes": {
       "AML.T0018": "ATLAS Manipulate AI Model: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied.",
-      "LLM04": "OWASP Supply Chain: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied."
+      "LLM04": "OWASP Supply Chain: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied.",
+      "T1195": "ATT&CK Supply Chain Compromise: added in the 2026-11-08 mapping review for the described mechanism, consistent with sibling alerts. A technique label does not certify a successful occurrence."
     },
     "in_scope": true,
     "non_adversarial": false,
@@ -2362,7 +2371,9 @@
     "atlas_techniques_supporting": [
       "AML.T0010"
     ],
-    "attck_techniques": [],
+    "attck_techniques": [
+      "T1195"
+    ],
     "owasp_llm_2026": [
       "LLM04",
       "LLM05"
@@ -2371,7 +2382,8 @@
       "AML.T0018.000": "ATLAS Poison AI Model: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied.",
       "AML.T0010": "ATLAS AI Supply Chain Compromise: added after the independent alert review (Shadi, 2026-11-05) for the described mechanism. A technique label does not certify a successful occurrence.",
       "LLM04": "OWASP Supply Chain: added in the 2026-11-08 mapping review for the described mechanism, consistent with sibling alerts. A technique label does not certify a successful occurrence.",
-      "LLM05": "OWASP Data and Model Poisoning: added in the 2026-11-08 mapping review for the described mechanism, consistent with sibling alerts. A technique label does not certify a successful occurrence."
+      "LLM05": "OWASP Data and Model Poisoning: added in the 2026-11-08 mapping review for the described mechanism, consistent with sibling alerts. A technique label does not certify a successful occurrence.",
+      "T1195": "ATT&CK Supply Chain Compromise: added in the 2026-11-08 mapping review for the described mechanism, consistent with sibling alerts. A technique label does not certify a successful occurrence."
     },
     "in_scope": true,
     "non_adversarial": false,
@@ -2429,13 +2441,16 @@
     "outcome_status": "confirmed",
     "atlas_technique_primary": "AML.T0132",
     "atlas_techniques_supporting": [],
-    "attck_techniques": [],
+    "attck_techniques": [
+      "T1190"
+    ],
     "owasp_llm_2026": [
       "LLM02"
     ],
     "framework_notes": {
       "AML.T0132": "ATLAS Misconfigured or Publicly Exposed AI Services: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied.",
-      "LLM02": "OWASP Sensitive Information Disclosure: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied."
+      "LLM02": "OWASP Sensitive Information Disclosure: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied.",
+      "T1190": "ATT&CK Exploit Public-Facing Application: added in the 2026-11-08 mapping review for the described mechanism, consistent with sibling alerts. A technique label does not certify a successful occurrence."
     },
     "in_scope": true,
     "non_adversarial": false,
@@ -2460,10 +2475,15 @@
     "outcome_status": "confirmed",
     "atlas_technique_primary": "AML.T0132",
     "atlas_techniques_supporting": [],
-    "attck_techniques": [],
+    "attck_techniques": [
+      "T1078",
+      "T1190"
+    ],
     "owasp_llm_2026": [],
     "framework_notes": {
-      "AML.T0132": "ATLAS Misconfigured or Publicly Exposed AI Services: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied."
+      "AML.T0132": "ATLAS Misconfigured or Publicly Exposed AI Services: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied.",
+      "T1078": "ATT&CK Valid Accounts: added in the 2026-11-08 mapping review for the described mechanism, consistent with sibling alerts. A technique label does not certify a successful occurrence.",
+      "T1190": "ATT&CK Exploit Public-Facing Application: added in the 2026-11-08 mapping review for the described mechanism, consistent with sibling alerts. A technique label does not certify a successful occurrence."
     },
     "in_scope": true,
     "non_adversarial": false,
@@ -2761,10 +2781,13 @@
     "outcome_status": "confirmed",
     "atlas_technique_primary": "AML.T0105",
     "atlas_techniques_supporting": [],
-    "attck_techniques": [],
+    "attck_techniques": [
+      "T1611"
+    ],
     "owasp_llm_2026": [],
     "framework_notes": {
-      "AML.T0105": "ATLAS Escape to Host: selected for the described behavior. The reproduced runtime file-descriptor leak crosses a container/host boundary."
+      "AML.T0105": "ATLAS Escape to Host: selected for the described behavior. The reproduced runtime file-descriptor leak crosses a container/host boundary.",
+      "T1611": "ATT&CK Escape to Host: added in the 2026-11-08 mapping review for the described mechanism, consistent with sibling alerts. A technique label does not certify a successful occurrence."
     },
     "in_scope": true,
     "non_adversarial": false,
@@ -2853,13 +2876,16 @@
     "outcome_status": "confirmed",
     "atlas_technique_primary": "AML.T0034",
     "atlas_techniques_supporting": [],
-    "attck_techniques": [],
+    "attck_techniques": [
+      "T1496"
+    ],
     "owasp_llm_2026": [
       "LLM06"
     ],
     "framework_notes": {
       "AML.T0034": "ATLAS Cost Harvesting: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied.",
-      "LLM06": "OWASP Unbounded Consumption: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied."
+      "LLM06": "OWASP Unbounded Consumption: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied.",
+      "T1496": "ATT&CK Resource Hijacking: added in the 2026-11-08 mapping review for the described mechanism, consistent with sibling alerts. A technique label does not certify a successful occurrence."
     },
     "in_scope": true,
     "non_adversarial": false,
@@ -3444,7 +3470,9 @@
     "outcome_status": "confirmed",
     "atlas_technique_primary": "AML.T0050",
     "atlas_techniques_supporting": [],
-    "attck_techniques": [],
+    "attck_techniques": [
+      "T1059.006"
+    ],
     "owasp_llm_2026": [
       "LLM01",
       "LLM10"
@@ -3452,7 +3480,8 @@
     "framework_notes": {
       "AML.T0050": "ATLAS Command and Scripting Interpreter: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied.",
       "LLM01": "OWASP Prompt Injection: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied.",
-      "LLM10": "OWASP Improper Output Handling: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied."
+      "LLM10": "OWASP Improper Output Handling: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied.",
+      "T1059.006": "ATT&CK Python: added in the 2026-11-08 mapping review for the described mechanism, consistent with sibling alerts. A technique label does not certify a successful occurrence."
     },
     "in_scope": true,
     "non_adversarial": false,
@@ -3508,7 +3537,9 @@
     "outcome_status": "confirmed",
     "atlas_technique_primary": "AML.T0105",
     "atlas_techniques_supporting": [],
-    "attck_techniques": [],
+    "attck_techniques": [
+      "T1611"
+    ],
     "owasp_llm_2026": [
       "LLM01",
       "LLM03"
@@ -3516,7 +3547,8 @@
     "framework_notes": {
       "AML.T0105": "ATLAS Escape to Host: selected for the described behavior. A writable host-launch configuration creates the documented restart-dependent escape; tool execution is a supporting step.",
       "LLM01": "OWASP Prompt Injection: selected for the described behavior. A writable host-launch configuration creates the documented restart-dependent escape; tool execution is a supporting step.",
-      "LLM03": "OWASP Excessive Agency: selected for the described behavior. A writable host-launch configuration creates the documented restart-dependent escape; tool execution is a supporting step."
+      "LLM03": "OWASP Excessive Agency: selected for the described behavior. A writable host-launch configuration creates the documented restart-dependent escape; tool execution is a supporting step.",
+      "T1611": "ATT&CK Escape to Host: added in the 2026-11-08 mapping review for the described mechanism, consistent with sibling alerts. A technique label does not certify a successful occurrence."
     },
     "in_scope": true,
     "non_adversarial": false,
@@ -3977,9 +4009,12 @@
     "atlas_technique_primary": "AML.T0053",
     "atlas_techniques_supporting": [],
     "attck_techniques": [],
-    "owasp_llm_2026": [],
+    "owasp_llm_2026": [
+      "LLM03"
+    ],
     "framework_notes": {
-      "AML.T0053": "ATLAS AI Agent Tool Invocation: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied."
+      "AML.T0053": "ATLAS AI Agent Tool Invocation: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied.",
+      "LLM03": "OWASP Excessive Agency: added in the 2026-11-08 mapping review for the described mechanism, consistent with sibling alerts. A technique label does not certify a successful occurrence."
     },
     "in_scope": true,
     "non_adversarial": true,
@@ -4005,9 +4040,12 @@
     "atlas_technique_primary": "AML.T0086",
     "atlas_techniques_supporting": [],
     "attck_techniques": [],
-    "owasp_llm_2026": [],
+    "owasp_llm_2026": [
+      "LLM03"
+    ],
     "framework_notes": {
-      "AML.T0086": "ATLAS Exfiltration via AI Agent Tool Invocation: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied."
+      "AML.T0086": "ATLAS Exfiltration via AI Agent Tool Invocation: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied.",
+      "LLM03": "OWASP Excessive Agency: added in the 2026-11-08 mapping review for the described mechanism, consistent with sibling alerts. A technique label does not certify a successful occurrence."
     },
     "in_scope": true,
     "non_adversarial": true,
@@ -4033,9 +4071,12 @@
     "atlas_technique_primary": "AML.T0053",
     "atlas_techniques_supporting": [],
     "attck_techniques": [],
-    "owasp_llm_2026": [],
+    "owasp_llm_2026": [
+      "LLM03"
+    ],
     "framework_notes": {
-      "AML.T0053": "ATLAS AI Agent Tool Invocation: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied."
+      "AML.T0053": "ATLAS AI Agent Tool Invocation: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied.",
+      "LLM03": "OWASP Excessive Agency: added in the 2026-11-08 mapping review for the described mechanism, consistent with sibling alerts. A technique label does not certify a successful occurrence."
     },
     "in_scope": true,
     "non_adversarial": true,
