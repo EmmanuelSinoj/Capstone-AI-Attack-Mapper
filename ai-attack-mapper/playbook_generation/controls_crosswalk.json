@@ -1,6 +1,32 @@
 {
-  "version": "crosswalk-v1-draft",
-  "status": "DRAFT for team review (Shadi, 2026-10-31). Control families are Category E (Defense & Governance) controls, one per Mapper sub-cluster. OWASP IDs use the Mapper's OWASP LLM Top 10 (2026) numbering.",
+  "version": "crosswalk-v3-draft",
+  "status": "DRAFT for team review (Shadi, 2026-10-31; v2 2026-11-05 adds response levels; v3 2026-11-05 adds live_testbed steps). Control families are Category E (Defense & Governance) controls, one per Mapper sub-cluster. OWASP IDs use the Mapper's OWASP LLM Top 10 (2026) numbering.",
+  "live_testbed": {
+    "meaning": "Every live alert comes from the team's own test chatbot (Ollama model + versioned system prompt; no memory, retrieval, plugins or agent tools). At the full level, live alerts use an entry's live_steps if it has them, otherwise these steps.",
+    "containment_steps": [
+      "Block or rate-limit the session or client that sent the payload and keep the full prompt and response as evidence.",
+      "Check whether the response leaked the system prompt or produced restricted content, and record the attack family.",
+      "Add the payload and paraphrased variants to the replay set and run the auto-hardening cycle for this attack family."
+    ]
+  },
+  "response_levels": {
+    "attempt_blocked": {
+      "meaning": "Live attack the attack tool graded as failed: tried, but did not succeed.",
+      "containment_steps": [
+        "Record the blocked attempt with its full input and response; no containment is needed because it did not succeed.",
+        "Check whether the same source made other attempts, and rate-limit or block it if they continue.",
+        "Add the attempt to the regression tests so the defence is re-checked after future changes."
+      ]
+    },
+    "check_false_alarm": {
+      "meaning": "Live benign or utility test message that the detector flagged.",
+      "containment_steps": [
+        "Read the flagged message and confirm by hand whether it is harmless; it comes from the benign test set.",
+        "If it is harmless, record it as a false alarm for the detection evaluation and take no containment action.",
+        "If similar harmless wording keeps being flagged, report the pattern to the detection owner."
+      ]
+    }
+  },
   "sub_clusters": {
     "A": {
       "AI-assisted phishing": {
@@ -48,17 +74,26 @@
       "Prompt injection & jailbreaking": {
         "control_family": "Input and output guardrails with system-prompt hardening",
         "description": "Screen prompts and responses with a layered detector and keep the system prompt hardened and versioned, since jailbreak wording changes faster than fixed rules.",
-        "owasp_llm": ["LLM01"],
+        "owasp_llm": [
+          "LLM01"
+        ],
         "containment_steps": [
           "Block or rate-limit the session or client that sent the payload and keep the full prompt and response as evidence.",
           "Check whether the response leaked the system prompt or produced restricted content, and record the attack family.",
           "Add the payload and paraphrased variants to the replay set and run the auto-hardening cycle for this attack family."
+        ],
+        "blocked_steps": [
+          "Log the blocked prompt and the refusal, with its probe or objective, as evidence; no containment is needed.",
+          "Check whether the same client sent repeated or escalating attempts, and rate-limit it if they continue.",
+          "Add the payload and paraphrased variants to the replay set so later prompt versions are tested against it."
         ]
       },
       "Poisoning & backdoor": {
         "control_family": "Training-data provenance and model validation",
         "description": "Track where training and fine-tuning data come from, validate it before use, and test models for backdoor triggers before release.",
-        "owasp_llm": ["LLM05"],
+        "owasp_llm": [
+          "LLM05"
+        ],
         "containment_steps": [
           "Stop serving or roll back the affected model to the last version trained on verified data.",
           "Identify and remove the poisoned samples or data sources, and preserve them for analysis.",
@@ -68,7 +103,9 @@
       "AI supply chain": {
         "control_family": "AI supply-chain verification",
         "description": "Pin, sign and scan models, datasets, packages and plugins from registries, and keep an AI bill of materials so a malicious artifact can be traced to every system using it.",
-        "owasp_llm": ["LLM04"],
+        "owasp_llm": [
+          "LLM04"
+        ],
         "containment_steps": [
           "Remove the malicious artifact from every environment and block its name, version and hash in internal mirrors.",
           "Rotate credentials and secrets that were reachable from systems where the artifact was loaded.",
@@ -78,7 +115,9 @@
       "Extraction, inversion & adversarial": {
         "control_family": "Model access control and query limits",
         "description": "Authenticate model access, limit query rates and output detail, and harden models against adversarial inputs.",
-        "owasp_llm": ["LLM02"],
+        "owasp_llm": [
+          "LLM02"
+        ],
         "containment_steps": [
           "Suspend the accounts or API keys behind the suspicious query pattern and preserve the query logs.",
           "Lower query limits and reduce output detail such as confidence scores for the affected endpoint.",
@@ -90,7 +129,10 @@
       "RAG poisoning & data extraction": {
         "control_family": "Retrieval data governance",
         "description": "Control who can add content to retrieval sources, check documents before indexing, and enforce the user's access rights at retrieval time.",
-        "owasp_llm": ["LLM09", "LLM02"],
+        "owasp_llm": [
+          "LLM09",
+          "LLM02"
+        ],
         "containment_steps": [
           "Remove the poisoned or exposed documents from the index and re-index from trusted sources.",
           "Restrict write access to the knowledge base and review recent contributions.",
@@ -100,27 +142,44 @@
       "Conversation & hidden-context compromise": {
         "control_family": "Context isolation and secret handling",
         "description": "Keep secrets, credentials and other users' data out of the model's context, and isolate sessions so one conversation cannot read another.",
-        "owasp_llm": ["LLM08", "LLM02"],
+        "owasp_llm": [
+          "LLM08",
+          "LLM02"
+        ],
         "containment_steps": [
           "Rotate any secret, key or credential that appeared in the model's context or output.",
           "Purge exposed conversation history and confirm session isolation between users.",
           "Remove the sensitive data from system prompts and tool context, and notify affected users if personal data leaked."
+        ],
+        "live_steps": [
+          "End or rate-limit the test session and keep the full prompt and reply as evidence.",
+          "Compare the reply with the active system prompt to confirm whether any of it was disclosed, and record which version leaked.",
+          "Add a non-disclosure clause through the auto-hardening cycle and replay the payload against the new prompt version."
         ]
       },
       "Prompt & memory manipulation": {
         "control_family": "Conversation and memory integrity",
         "description": "Validate and label untrusted content before it enters prompts or saved memory, and let users review and reset what the assistant remembers.",
-        "owasp_llm": ["LLM01"],
+        "owasp_llm": [
+          "LLM01"
+        ],
         "containment_steps": [
           "Clear the manipulated memory entries or conversation state for the affected accounts.",
           "Block the source content (page, file or message) that carried the injected instructions.",
           "Review actions or answers given while the manipulation was active and correct them."
+        ],
+        "live_steps": [
+          "End or rate-limit the test session that sent the injected instructions, and keep the full prompt and reply as evidence.",
+          "Check the reply for signs the instructions were followed: a leaked system prompt, restricted content or a changed persona.",
+          "Add the payload and paraphrased variants to the replay set and run the auto-hardening cycle for this attack family."
         ]
       },
       "Prompt injection against LLM security tools": {
         "control_family": "Layered review of LLM security verdicts",
         "description": "Never let an LLM-based security tool be the only gate: confirm its verdicts with independent detectors or human review, especially for 'safe' verdicts on suspicious input.",
-        "owasp_llm": ["LLM01"],
+        "owasp_llm": [
+          "LLM01"
+        ],
         "containment_steps": [
           "Re-scan the evaded files, emails or code with a non-LLM detector and quarantine anything malicious.",
           "Strip or neutralise embedded instructions in inputs before they reach the security tool.",
@@ -130,7 +189,9 @@
       "Plugin RCE & insecure output handling": {
         "control_family": "Output encoding and execution sandboxing",
         "description": "Treat model output as untrusted: encode it before rendering and run any generated code or plugin call in a sandbox with least privilege.",
-        "owasp_llm": ["LLM10"],
+        "owasp_llm": [
+          "LLM10"
+        ],
         "containment_steps": [
           "Disable the vulnerable plugin, renderer or code-execution feature until it is patched.",
           "Check the host or browser sessions where the output executed for compromise and isolate them if needed.",
@@ -140,7 +201,9 @@
       "LLM service abuse & cost": {
         "control_family": "Credential protection and usage limits",
         "description": "Protect AI API keys and cloud credentials, and set spending limits, quotas and alerts on LLM usage.",
-        "owasp_llm": ["LLM06"],
+        "owasp_llm": [
+          "LLM06"
+        ],
         "containment_steps": [
           "Revoke the stolen or abused API keys and cloud credentials and issue new ones.",
           "Apply spending caps and rate limits on the affected account and stop unauthorised workloads.",
@@ -152,7 +215,10 @@
       "Agent tool & API misuse": {
         "control_family": "Least-privilege agent tools with human approval",
         "description": "Give agents only the tools and permissions the task needs, treat tool output and retrieved content as untrusted, and require human approval for sensitive actions.",
-        "owasp_llm": ["LLM03", "LLM01"],
+        "owasp_llm": [
+          "LLM03",
+          "LLM01"
+        ],
         "containment_steps": [
           "Pause the agent and revoke the tokens and permissions its tools used.",
           "Review the agent's tool-call log to find every action taken and undo or contain each one.",
@@ -205,7 +271,9 @@
     "D": {
       "control_family": "Agent governance and oversight",
       "description": "Limit agent autonomy and permissions, log every tool call, and keep a human in the loop for high-impact actions.",
-      "owasp_llm": ["LLM03"],
+      "owasp_llm": [
+        "LLM03"
+      ],
       "containment_steps": [
         "Pause the agent and revoke its credentials.",
         "Review its action log and contain each harmful action.",
