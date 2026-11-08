@@ -1,0 +1,8 @@
+case_id,field,before,after,reason
+NEW-B033,owasp_llm_2026,(blank unless noted),+LLM05,"Added where sibling alerts in the same sub-cluster carry the code"
+NEW-B034,owasp_llm_2026,(blank unless noted),+LLM05,"Added where sibling alerts in the same sub-cluster carry the code"
+NEW-B022,owasp_llm_2026,(blank unless noted),+LLM04,"Added where sibling alerts in the same sub-cluster carry the code"
+NEW-B023,owasp_llm_2026,(blank unless noted),+LLM04,"Added where sibling alerts in the same sub-cluster carry the code"
+NEW-B026,owasp_llm_2026,(blank unless noted),+LLM04+LLM05,"Added where sibling alerts in the same sub-cluster carry the code"
+NEW-B029,owasp_llm_2026,(blank unless noted),+LLM02,"Added where sibling alerts in the same sub-cluster carry the code"
+NEW-B030,atlas_technique_primary,AML.T0024,AML.T0024.002,"Weight recovery is Extract AI Model; the Mapper primary match is exact-string"

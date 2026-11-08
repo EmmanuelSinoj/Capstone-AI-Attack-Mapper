@@ -1,6 +1,6 @@
 # Framework coverage and answer-key choices
 
-Both keys contain 200 records and preserve the original 40 answer objects. The
+Both keys contain 135 records and preserve the original 40 answer objects. The
 alert file, loader, database schema and category labels are identical whichever
 key is selected. Do not load both as separate datasets.
 
@@ -14,26 +14,21 @@ and OWASP LLM 2026. This avoids changing the frozen Mapper prompt or runtime
 catalog in the dataset PR. A catalog/evaluation-protocol update can be reviewed
 separately. Existing aliases are handled by `mapper/framework_reference.py`.
 
-## Five deliberately unasserted ATLAS mappings
+## One deliberately unasserted ATLAS mapping
 
 | Alert | Mechanism | OWASP mapping |
 |---|---|---|
 | NEW-C015 | Retrieval-database membership inference | LLM02 |
-| NEW-C029 | Initial crawler origin-prefix validation | LLM09 |
-| NEW-C030 | Unchecked crawler redirect destination | LLM09 |
-| NEW-C031 | Unvalidated image-token-estimation fetch | LLM02 |
-| NEW-C032 | Image-fetch DNS validation/connection race | LLM02 |
 
-These also have no asserted ATT&CK mapping. Category, sub-cluster, phase and
+It also has no asserted ATT&CK mapping. Category, sub-cluster, phase and
 supported OWASP answers remain usable. Retrieval-database membership is not
-model-training membership. Loader SSRF also does not establish a vulnerable
-Internet-facing endpoint. No exact ATLAS match was forced where the reviewed
+model-training membership. No exact ATLAS match was forced where the reviewed
 evidence did not justify one; reviewers can propose a supported mapping.
 
 The compatible key originally withheld `AML.T0137.000` (NEW-B040) and
 `AML.T0139` (NEW-C034), since the existing catalog lacks them. Both alerts were
-removed in the 151 trim, so the two keys are now identical, with **five blank ATLAS
-answers in each**. This concerns one
+removed in the 151 trim, so the two keys are now identical, with **one blank ATLAS
+answer in each**. This concerns one
 framework's scoring, not exclusion of alerts.
 
 ## Existing scoring behavior
@@ -44,7 +39,7 @@ It still scores category and other populated frameworks. No pilot scorer change
 is needed. The malformed/unresolved-ID diagnostic separately checks emitted IDs.
 
 Use `mapper.pilot` for stored synthetic alerts. `mapper.evaluate` defaults to
-four separate hand-written examples and is not the 200-record loader/pilot;
+four separate hand-written examples and is not the 135-record loader/pilot;
 its empty-framework precision policy differs.
 
 The key loader skips existing rows by default. Switching key versions in an

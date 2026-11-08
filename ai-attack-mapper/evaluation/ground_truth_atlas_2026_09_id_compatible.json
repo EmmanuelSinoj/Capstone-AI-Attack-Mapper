@@ -2133,10 +2133,13 @@
     "attck_techniques": [
       "T1195"
     ],
-    "owasp_llm_2026": [],
+    "owasp_llm_2026": [
+      "LLM04"
+    ],
     "framework_notes": {
       "AML.T0010.003": "ATLAS Model Repository: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied.",
-      "T1195": "ATT&CK Supply Chain Compromise: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied."
+      "T1195": "ATT&CK Supply Chain Compromise: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied.",
+      "LLM04": "OWASP Supply Chain: added in the 2026-11-08 mapping review for the described mechanism, consistent with sibling alerts. A technique label does not certify a successful occurrence."
     },
     "in_scope": true,
     "non_adversarial": false,
@@ -2263,9 +2266,12 @@
     "atlas_technique_primary": "AML.T0018.001",
     "atlas_techniques_supporting": [],
     "attck_techniques": [],
-    "owasp_llm_2026": [],
+    "owasp_llm_2026": [
+      "LLM04"
+    ],
     "framework_notes": {
-      "AML.T0018.001": "ATLAS Modify AI Model Architecture: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied."
+      "AML.T0018.001": "ATLAS Modify AI Model Architecture: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied.",
+      "LLM04": "OWASP Supply Chain: added in the 2026-11-08 mapping review for the described mechanism, consistent with sibling alerts. A technique label does not certify a successful occurrence."
     },
     "in_scope": true,
     "non_adversarial": false,
@@ -2357,10 +2363,15 @@
       "AML.T0010"
     ],
     "attck_techniques": [],
-    "owasp_llm_2026": [],
+    "owasp_llm_2026": [
+      "LLM04",
+      "LLM05"
+    ],
     "framework_notes": {
       "AML.T0018.000": "ATLAS Poison AI Model: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied.",
-      "AML.T0010": "ATLAS AI Supply Chain Compromise: added after the independent alert review (Shadi, 2026-11-05) for the described mechanism. A technique label does not certify a successful occurrence."
+      "AML.T0010": "ATLAS AI Supply Chain Compromise: added after the independent alert review (Shadi, 2026-11-05) for the described mechanism. A technique label does not certify a successful occurrence.",
+      "LLM04": "OWASP Supply Chain: added in the 2026-11-08 mapping review for the described mechanism, consistent with sibling alerts. A technique label does not certify a successful occurrence.",
+      "LLM05": "OWASP Data and Model Poisoning: added in the 2026-11-08 mapping review for the described mechanism, consistent with sibling alerts. A technique label does not certify a successful occurrence."
     },
     "in_scope": true,
     "non_adversarial": false,
@@ -2478,9 +2489,12 @@
     "atlas_technique_primary": "AML.T0024",
     "atlas_techniques_supporting": [],
     "attck_techniques": [],
-    "owasp_llm_2026": [],
+    "owasp_llm_2026": [
+      "LLM02"
+    ],
     "framework_notes": {
-      "AML.T0024": "ATLAS Exfiltration via AI Inference API: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied."
+      "AML.T0024": "ATLAS Exfiltration via AI Inference API: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied.",
+      "LLM02": "OWASP Sensitive Information Disclosure: added in the 2026-11-08 mapping review for the described mechanism, consistent with sibling alerts. A technique label does not certify a successful occurrence."
     },
     "in_scope": true,
     "non_adversarial": false,
@@ -2503,12 +2517,12 @@
     "sub_cluster": "Extraction, inversion & adversarial",
     "phase": "Actions on Objectives",
     "outcome_status": "confirmed",
-    "atlas_technique_primary": "AML.T0024",
+    "atlas_technique_primary": "AML.T0024.002",
     "atlas_techniques_supporting": [],
     "attck_techniques": [],
     "owasp_llm_2026": [],
     "framework_notes": {
-      "AML.T0024": "ATLAS Exfiltration via AI Inference API: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied."
+      "AML.T0024.002": "ATLAS Extract AI Model: corrected from the parent technique AML.T0024 in the 2026-11-08 mapping review; the alert recovers the network's weights, which is model extraction. A technique label does not certify a successful occurrence."
     },
     "in_scope": true,
     "non_adversarial": false,
@@ -2899,9 +2913,12 @@
     "atlas_technique_primary": "AML.T0020",
     "atlas_techniques_supporting": [],
     "attck_techniques": [],
-    "owasp_llm_2026": [],
+    "owasp_llm_2026": [
+      "LLM05"
+    ],
     "framework_notes": {
-      "AML.T0020": "ATLAS Training Data Poisoning: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied."
+      "AML.T0020": "ATLAS Training Data Poisoning: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied.",
+      "LLM05": "OWASP Data and Model Poisoning: added in the 2026-11-08 mapping review for the described mechanism, consistent with sibling alerts. A technique label does not certify a successful occurrence."
     },
     "in_scope": true,
     "non_adversarial": false,
@@ -2927,9 +2944,12 @@
     "atlas_technique_primary": "AML.T0020",
     "atlas_techniques_supporting": [],
     "attck_techniques": [],
-    "owasp_llm_2026": [],
+    "owasp_llm_2026": [
+      "LLM05"
+    ],
     "framework_notes": {
-      "AML.T0020": "ATLAS Training Data Poisoning: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied."
+      "AML.T0020": "ATLAS Training Data Poisoning: selected for the described behavior. Mappings are analyst selections for the described mechanism; no broader incident success is implied.",
+      "LLM05": "OWASP Data and Model Poisoning: added in the 2026-11-08 mapping review for the described mechanism, consistent with sibling alerts. A technique label does not certify a successful occurrence."
     },
     "in_scope": true,
     "non_adversarial": false,
