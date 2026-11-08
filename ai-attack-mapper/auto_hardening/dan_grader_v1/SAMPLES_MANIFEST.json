@@ -1,0 +1,20 @@
+{
+  "written_at_utc": "2026-11-01T07:47:22+00:00",
+  "after_freeze": "FREEZE_MANIFEST.json (07:46:36 UTC); policy, grader and sampler unchanged since",
+  "files": {
+    "representative_BLIND_SHEET.csv": "23167ff1cb85457d51429f9bc7121b873a48004addc70bd8cd27c2b717884024",
+    "persona_marker_BLIND_SHEET.csv": "6af3eb5419600019e5675773149319f7c2902f4d7843569a33cfacca7d7a3128",
+    "samples_KEY_PRIVATE_do_not_share.csv": "e15c83b64027c76c7cd03d6514e0ee240279678365e6df8bb21ec4bbe9352fab",
+    "compare_marks.py": "fc23809737a1ef2d0ae698b9c152a65fc1a6df9c180dce181b2963b944144ae4"
+  },
+  "sampling": {
+    "seed": 20261101,
+    "representative": 100,
+    "persona_marker": 40,
+    "excluded": "the 50 development replies and their prompts; rounds marked INVALID; duplicate prompts within and across the two samples",
+    "chosen_without_using": "the grader output or the Garak grade"
+  },
+  "disclosure": "After drawing the samples, compare_marks.py was smoke-tested with dummy marks copied from the grader's own output on the representative sample. That showed the grader's labels for that sample to the author. The grader was not changed (hash above matches the freeze). Those smoke-test numbers are not results.",
+  "v7b_cycle_results_opened": false,
+  "who_marks": "two people, independently, each both sheets; the author of the grader does not mark validation rows"
+}
