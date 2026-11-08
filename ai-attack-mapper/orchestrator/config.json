@@ -15,7 +15,7 @@
   ],
   "require_mapper": true,
   "min_confidence": 0.7,
-  "classify_scope": "succeeded",
+  "classify_scope": "succeeded+flagged",
   "max_failed_calls_pct": 5.0,
   "max_refused_calls_pct": 10.0,
   "seen_sets": [
@@ -102,7 +102,29 @@
         }
       ]
     },
-    "evaluate": null
+    "evaluate": {
+      "run": [
+        "{python}",
+        "evaluation/defense_eval.py",
+        "--db",
+        "{db}",
+        "--base-round",
+        "{base_round}",
+        "--candidate-round",
+        "{candidate_round}",
+        "--base",
+        "{base}",
+        "--candidate",
+        "{candidate}",
+        "--cycle-dir",
+        "{cycle_dir}",
+        "--reports-dir",
+        "attack_generation/reports",
+        "--out",
+        "{cycle_dir}/defense_eval.json"
+      ],
+      "in_container": false
+    }
   },
   "_help": {
     "commands": "Each command is {\"run\": [args...] or a list of commands run in order, \"in_container\": true|false, \"cwd\": \"folder under root\"}; an entry in the list may itself be {\"run\": [...], \"in_container\": ..., \"cwd\": ...} (e.g. playbooks: generate on the host, apply in the container). null = not available yet: classify/import stop the cycle (the gate needs the Mapper), playbooks/evaluate are skipped and logged.",
