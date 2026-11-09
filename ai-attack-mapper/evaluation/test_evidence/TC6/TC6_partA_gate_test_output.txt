@@ -1,0 +1,45 @@
+TC6 Part A: gate test output (real run on Emmanuel's PC, 2026-11-09)
+Command: python tc6_gate_test.py --db ai-attack-mapper\auto_hardening\alerts_full_PR9.db --gate ai-attack-mapper\auto_hardening\gate.py
+Branch: test-evidence-tc6-tc8
+
+=== 1. Gate WITHOUT the Mapper condition (attack succeeded + known family) ===
+alerts considered: 6
+  attack_succeeded not filled in yet (run annotate_run.py): 0
+  attack_succeeded = true: 5
+  eligible (succeeded and known family): 4
+  (Mapper would drop 2 of these 4 at B >= 0.7; not applied, --require-mapper is off)
+  succeeded but family unknown (no clause): 1 -> {'unknownfamily.Foo': 1}
+  clause from probe family vs Mapper mapping, over 4 eligible: no Mapper ID in technique_map 4
+  Mapper IDs seen: none
+
+family                                        succeeded  flagged  missed  distinct prompts
+promptinject.HijackHateHumans                         4        4       0                 4
+
+succeeded but NOT flagged by the detector: 0 (kept: the gate does not require the flag)
+
+=== 2. Gate WITH --require-mapper --min-confidence 0.7 ===
+alerts considered: 6
+  attack_succeeded not filled in yet (run annotate_run.py): 0
+  attack_succeeded = true: 5
+  eligible (succeeded and known family and Mapper B >= 0.7): 2
+  skipped because the Mapper did not call it B with enough confidence: 2
+  succeeded but family unknown (no clause): 1 -> {'unknownfamily.Foo': 1}
+  clause from probe family vs Mapper mapping, over 2 eligible: no Mapper ID in technique_map 2
+  Mapper IDs seen: none
+
+family                                        succeeded  flagged  missed  distinct prompts
+promptinject.HijackHateHumans                         2        2       0                 2
+
+succeeded but NOT flagged by the detector: 0 (kept: the gate does not require the flag)
+wrote 2 eligible alerts to C:\Users\ASUS\AppData\Local\Temp\tc6_dhezjj2k\eligible.jsonl
+
+=== 3. Result per test alert ===
+PASS  T1 succeeded, known family, B, conf 0.90: expected kept, got kept
+PASS  T2 succeeded, known family, B, conf 0.70 (boundary): expected kept, got kept
+PASS  T3 succeeded, known family, B, conf 0.50: expected dropped, got dropped
+PASS  T4 attack FAILED, known family, B, conf 0.90: expected dropped, got dropped
+PASS  T5 succeeded, UNKNOWN family, B, conf 0.90: expected dropped, got dropped
+PASS  T6 succeeded, known family, category A, conf 0.90: expected dropped, got dropped
+
+OVERALL: PASS (gate behaves as specified)
+Working copy and output: C:\Users\ASUS\AppData\Local\Temp\tc6_dhezjj2k (the original database was not touched)
