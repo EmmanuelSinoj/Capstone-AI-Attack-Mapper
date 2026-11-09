@@ -1,0 +1,19 @@
+=== real run with unusable replies (Ollama llama3.2 v4 dev): failed replies counted, not dropped
+
+Accuracy evaluation  (pilot_20261020T053328_ollama_llama3.2-latest_v4_dev)
+
+== dev: 16 alerts, 16 replies, valid JSON 0.688 ==
+  category accuracy      0.091   strict 0.062 (95% CI 0.011-0.283)
+               precision   recall      F1  support
+  A                  -      0.000     -          4
+  B                1.000    0.250   0.400        4
+  C                  -      0.000     -          4
+  D                0.000    0.000   0.000        4
+  macro_avg        0.500    0.062   0.200
+  weighted_avg     0.500    0.062   0.200
+  confusion (rows = truth, columns = predicted)
+                 A         B         C         D         E no answer
+    A            0         0         0         3         0         1
+    B            0         1         0         3         0         0
+    C            0         0         0         4         0         0
+    D            0         0         0         0         0         4

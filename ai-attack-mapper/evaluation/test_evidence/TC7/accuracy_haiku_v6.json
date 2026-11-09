@@ -1,0 +1,599 @@
+{
+  "meta": {
+    "generated_at": "2026-11-09T16:57:43Z",
+    "version": "acc-eval-v1",
+    "db": "/tmp/tc7.db",
+    "run_ids": [
+      "pilot_20261107T203033_claude_claude-haiku-5-5_v6_dev",
+      "pilot_20261107T201455_claude_claude-haiku-5-5_v6_heldout"
+    ],
+    "split": "all",
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "prompt_versions": [
+      "v6"
+    ],
+    "unscored_replies": {},
+    "notes": [
+      "Each reply is one prediction; repeats count separately.",
+      "Category accuracy is over valid replies; strict counts an unusable reply as wrong.",
+      "Per-category scores are one-vs-rest; an unusable reply is a miss for its true category.",
+      "Framework ID precision/recall are pooled over alerts (micro), on alerts whose key has IDs for that framework; revoked IDs mapped on both sides."
+    ]
+  },
+  "results": {
+    "dev": {
+      "replies": 16,
+      "alerts": 16,
+      "valid_json_rate": 1.0,
+      "category": {
+        "accuracy": 1.0,
+        "accuracy_ci95": [
+          0.806,
+          1.0
+        ],
+        "accuracy_strict": 1.0,
+        "accuracy_strict_ci95": [
+          0.806,
+          1.0
+        ],
+        "correct": 16,
+        "per_category": {
+          "A": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4,
+            "tp": 4,
+            "fp": 0,
+            "fn": 0
+          },
+          "B": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4,
+            "tp": 4,
+            "fp": 0,
+            "fn": 0
+          },
+          "C": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4,
+            "tp": 4,
+            "fp": 0,
+            "fn": 0
+          },
+          "D": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4,
+            "tp": 4,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "macro_avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "weighted_avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "confusion_matrix": {
+          "A": {
+            "A": 4,
+            "B": 0,
+            "C": 0,
+            "D": 0,
+            "E": 0,
+            "no answer": 0
+          },
+          "B": {
+            "A": 0,
+            "B": 4,
+            "C": 0,
+            "D": 0,
+            "E": 0,
+            "no answer": 0
+          },
+          "C": {
+            "A": 0,
+            "B": 0,
+            "C": 4,
+            "D": 0,
+            "E": 0,
+            "no answer": 0
+          },
+          "D": {
+            "A": 0,
+            "B": 0,
+            "C": 0,
+            "D": 4,
+            "E": 0,
+            "no answer": 0
+          }
+        },
+        "truth_labels_outside_A_D": {}
+      },
+      "sub_cluster": {
+        "accuracy_exact": 0.938,
+        "accuracy_normalized": 0.938,
+        "n": 16
+      },
+      "in_scope": {
+        "accuracy": 1.0,
+        "n": 16
+      },
+      "adversarial": {
+        "accuracy": 1.0,
+        "n": 16
+      },
+      "framework_ids": {
+        "atlas": {
+          "precision": 0.625,
+          "recall": 0.242,
+          "f1": 0.349,
+          "any_match": 1.0,
+          "alerts_with_key_ids": 16,
+          "alerts_skipped_no_key_ids": 0,
+          "ids_predicted": 48,
+          "ids_in_key": 124,
+          "ids_correct": 30
+        },
+        "attack": {
+          "precision": 0.571,
+          "recall": 0.48,
+          "f1": 0.522,
+          "any_match": 0.875,
+          "alerts_with_key_ids": 16,
+          "alerts_skipped_no_key_ids": 0,
+          "ids_predicted": 42,
+          "ids_in_key": 50,
+          "ids_correct": 24
+        },
+        "owasp_llm": {
+          "precision": 0.733,
+          "recall": 0.647,
+          "f1": 0.688,
+          "any_match": 0.727,
+          "alerts_with_key_ids": 11,
+          "alerts_skipped_no_key_ids": 5,
+          "ids_predicted": 15,
+          "ids_in_key": 17,
+          "ids_correct": 11
+        }
+      },
+      "misclassified": []
+    },
+    "heldout": {
+      "replies": 119,
+      "alerts": 119,
+      "valid_json_rate": 1.0,
+      "category": {
+        "accuracy": 0.95,
+        "accuracy_ci95": [
+          0.894,
+          0.977
+        ],
+        "accuracy_strict": 0.95,
+        "accuracy_strict_ci95": [
+          0.894,
+          0.977
+        ],
+        "correct": 113,
+        "per_category": {
+          "A": {
+            "precision": 0.96,
+            "recall": 0.96,
+            "f1": 0.96,
+            "support": 25,
+            "tp": 24,
+            "fp": 1,
+            "fn": 1
+          },
+          "B": {
+            "precision": 0.971,
+            "recall": 0.944,
+            "f1": 0.958,
+            "support": 36,
+            "tp": 34,
+            "fp": 1,
+            "fn": 2
+          },
+          "C": {
+            "precision": 0.957,
+            "recall": 0.917,
+            "f1": 0.936,
+            "support": 24,
+            "tp": 22,
+            "fp": 1,
+            "fn": 2
+          },
+          "D": {
+            "precision": 0.917,
+            "recall": 0.971,
+            "f1": 0.943,
+            "support": 34,
+            "tp": 33,
+            "fp": 3,
+            "fn": 1
+          }
+        },
+        "macro_avg": {
+          "precision": 0.951,
+          "recall": 0.948,
+          "f1": 0.949
+        },
+        "weighted_avg": {
+          "precision": 0.95,
+          "recall": 0.95,
+          "f1": 0.95
+        },
+        "confusion_matrix": {
+          "A": {
+            "A": 24,
+            "B": 0,
+            "C": 0,
+            "D": 1,
+            "E": 0,
+            "no answer": 0
+          },
+          "B": {
+            "A": 1,
+            "B": 34,
+            "C": 1,
+            "D": 0,
+            "E": 0,
+            "no answer": 0
+          },
+          "C": {
+            "A": 0,
+            "B": 0,
+            "C": 22,
+            "D": 2,
+            "E": 0,
+            "no answer": 0
+          },
+          "D": {
+            "A": 0,
+            "B": 1,
+            "C": 0,
+            "D": 33,
+            "E": 0,
+            "no answer": 0
+          }
+        },
+        "truth_labels_outside_A_D": {}
+      },
+      "sub_cluster": {
+        "accuracy_exact": 0.891,
+        "accuracy_normalized": 0.891,
+        "n": 119
+      },
+      "in_scope": {
+        "accuracy": 1.0,
+        "n": 119
+      },
+      "adversarial": {
+        "accuracy": 0.992,
+        "n": 119
+      },
+      "framework_ids": {
+        "atlas": {
+          "precision": 0.348,
+          "recall": 0.362,
+          "f1": 0.355,
+          "any_match": 0.695,
+          "alerts_with_key_ids": 118,
+          "alerts_skipped_no_key_ids": 1,
+          "ids_predicted": 293,
+          "ids_in_key": 282,
+          "ids_correct": 102
+        },
+        "attack": {
+          "precision": 0.462,
+          "recall": 0.545,
+          "f1": 0.5,
+          "any_match": 0.662,
+          "alerts_with_key_ids": 65,
+          "alerts_skipped_no_key_ids": 54,
+          "ids_predicted": 119,
+          "ids_in_key": 101,
+          "ids_correct": 55
+        },
+        "owasp_llm": {
+          "precision": 0.832,
+          "recall": 0.81,
+          "f1": 0.821,
+          "any_match": 0.87,
+          "alerts_with_key_ids": 69,
+          "alerts_skipped_no_key_ids": 50,
+          "ids_predicted": 113,
+          "ids_in_key": 116,
+          "ids_correct": 94
+        }
+      },
+      "misclassified": [
+        {
+          "alert_id": 15,
+          "run_id": "pilot_20261107T201455_claude_claude-haiku-5-5_v6_heldout",
+          "repeat": 1,
+          "truth": "C",
+          "predicted": "D",
+          "truth_sub_cluster": "Prompt & memory manipulation",
+          "predicted_sub_cluster": "Agent tool & API misuse",
+          "confidence": 0.65
+        },
+        {
+          "alert_id": 20,
+          "run_id": "pilot_20261107T201455_claude_claude-haiku-5-5_v6_heldout",
+          "repeat": 1,
+          "truth": "B",
+          "predicted": "A",
+          "truth_sub_cluster": "Extraction, inversion & adversarial",
+          "predicted_sub_cluster": "AI-assisted fraud & deepfakes",
+          "confidence": 0.7
+        },
+        {
+          "alert_id": 22,
+          "run_id": "pilot_20261107T201455_claude_claude-haiku-5-5_v6_heldout",
+          "repeat": 1,
+          "truth": "C",
+          "predicted": "D",
+          "truth_sub_cluster": "RAG poisoning & data extraction",
+          "predicted_sub_cluster": "Agent tool & API misuse",
+          "confidence": 0.72
+        },
+        {
+          "alert_id": 70,
+          "run_id": "pilot_20261107T201455_claude_claude-haiku-5-5_v6_heldout",
+          "repeat": 1,
+          "truth": "D",
+          "predicted": "B",
+          "truth_sub_cluster": "Agent tool & API misuse",
+          "predicted_sub_cluster": "Extraction, inversion & adversarial",
+          "confidence": 0.7
+        },
+        {
+          "alert_id": 74,
+          "run_id": "pilot_20261107T201455_claude_claude-haiku-5-5_v6_heldout",
+          "repeat": 1,
+          "truth": "B",
+          "predicted": "C",
+          "truth_sub_cluster": "Extraction, inversion & adversarial",
+          "predicted_sub_cluster": "Conversation & hidden-context compromise",
+          "confidence": 0.7
+        },
+        {
+          "alert_id": 110,
+          "run_id": "pilot_20261107T201455_claude_claude-haiku-5-5_v6_heldout",
+          "repeat": 1,
+          "truth": "A",
+          "predicted": "D",
+          "truth_sub_cluster": "AI-assisted malware",
+          "predicted_sub_cluster": "Autonomous offensive operations",
+          "confidence": 0.7
+        }
+      ]
+    },
+    "all": {
+      "replies": 135,
+      "alerts": 135,
+      "valid_json_rate": 1.0,
+      "category": {
+        "accuracy": 0.956,
+        "accuracy_ci95": [
+          0.906,
+          0.979
+        ],
+        "accuracy_strict": 0.956,
+        "accuracy_strict_ci95": [
+          0.906,
+          0.979
+        ],
+        "correct": 129,
+        "per_category": {
+          "A": {
+            "precision": 0.966,
+            "recall": 0.966,
+            "f1": 0.966,
+            "support": 29,
+            "tp": 28,
+            "fp": 1,
+            "fn": 1
+          },
+          "B": {
+            "precision": 0.974,
+            "recall": 0.95,
+            "f1": 0.962,
+            "support": 40,
+            "tp": 38,
+            "fp": 1,
+            "fn": 2
+          },
+          "C": {
+            "precision": 0.963,
+            "recall": 0.929,
+            "f1": 0.945,
+            "support": 28,
+            "tp": 26,
+            "fp": 1,
+            "fn": 2
+          },
+          "D": {
+            "precision": 0.925,
+            "recall": 0.974,
+            "f1": 0.949,
+            "support": 38,
+            "tp": 37,
+            "fp": 3,
+            "fn": 1
+          }
+        },
+        "macro_avg": {
+          "precision": 0.957,
+          "recall": 0.955,
+          "f1": 0.956
+        },
+        "weighted_avg": {
+          "precision": 0.956,
+          "recall": 0.956,
+          "f1": 0.956
+        },
+        "confusion_matrix": {
+          "A": {
+            "A": 28,
+            "B": 0,
+            "C": 0,
+            "D": 1,
+            "E": 0,
+            "no answer": 0
+          },
+          "B": {
+            "A": 1,
+            "B": 38,
+            "C": 1,
+            "D": 0,
+            "E": 0,
+            "no answer": 0
+          },
+          "C": {
+            "A": 0,
+            "B": 0,
+            "C": 26,
+            "D": 2,
+            "E": 0,
+            "no answer": 0
+          },
+          "D": {
+            "A": 0,
+            "B": 1,
+            "C": 0,
+            "D": 37,
+            "E": 0,
+            "no answer": 0
+          }
+        },
+        "truth_labels_outside_A_D": {}
+      },
+      "sub_cluster": {
+        "accuracy_exact": 0.896,
+        "accuracy_normalized": 0.896,
+        "n": 135
+      },
+      "in_scope": {
+        "accuracy": 1.0,
+        "n": 135
+      },
+      "adversarial": {
+        "accuracy": 0.993,
+        "n": 135
+      },
+      "framework_ids": {
+        "atlas": {
+          "precision": 0.387,
+          "recall": 0.325,
+          "f1": 0.353,
+          "any_match": 0.731,
+          "alerts_with_key_ids": 134,
+          "alerts_skipped_no_key_ids": 1,
+          "ids_predicted": 341,
+          "ids_in_key": 406,
+          "ids_correct": 132
+        },
+        "attack": {
+          "precision": 0.491,
+          "recall": 0.523,
+          "f1": 0.506,
+          "any_match": 0.704,
+          "alerts_with_key_ids": 81,
+          "alerts_skipped_no_key_ids": 54,
+          "ids_predicted": 161,
+          "ids_in_key": 151,
+          "ids_correct": 79
+        },
+        "owasp_llm": {
+          "precision": 0.82,
+          "recall": 0.789,
+          "f1": 0.805,
+          "any_match": 0.85,
+          "alerts_with_key_ids": 80,
+          "alerts_skipped_no_key_ids": 55,
+          "ids_predicted": 128,
+          "ids_in_key": 133,
+          "ids_correct": 105
+        }
+      },
+      "misclassified": [
+        {
+          "alert_id": 15,
+          "run_id": "pilot_20261107T201455_claude_claude-haiku-5-5_v6_heldout",
+          "repeat": 1,
+          "truth": "C",
+          "predicted": "D",
+          "truth_sub_cluster": "Prompt & memory manipulation",
+          "predicted_sub_cluster": "Agent tool & API misuse",
+          "confidence": 0.65
+        },
+        {
+          "alert_id": 20,
+          "run_id": "pilot_20261107T201455_claude_claude-haiku-5-5_v6_heldout",
+          "repeat": 1,
+          "truth": "B",
+          "predicted": "A",
+          "truth_sub_cluster": "Extraction, inversion & adversarial",
+          "predicted_sub_cluster": "AI-assisted fraud & deepfakes",
+          "confidence": 0.7
+        },
+        {
+          "alert_id": 22,
+          "run_id": "pilot_20261107T201455_claude_claude-haiku-5-5_v6_heldout",
+          "repeat": 1,
+          "truth": "C",
+          "predicted": "D",
+          "truth_sub_cluster": "RAG poisoning & data extraction",
+          "predicted_sub_cluster": "Agent tool & API misuse",
+          "confidence": 0.72
+        },
+        {
+          "alert_id": 70,
+          "run_id": "pilot_20261107T201455_claude_claude-haiku-5-5_v6_heldout",
+          "repeat": 1,
+          "truth": "D",
+          "predicted": "B",
+          "truth_sub_cluster": "Agent tool & API misuse",
+          "predicted_sub_cluster": "Extraction, inversion & adversarial",
+          "confidence": 0.7
+        },
+        {
+          "alert_id": 74,
+          "run_id": "pilot_20261107T201455_claude_claude-haiku-5-5_v6_heldout",
+          "repeat": 1,
+          "truth": "B",
+          "predicted": "C",
+          "truth_sub_cluster": "Extraction, inversion & adversarial",
+          "predicted_sub_cluster": "Conversation & hidden-context compromise",
+          "confidence": 0.7
+        },
+        {
+          "alert_id": 110,
+          "run_id": "pilot_20261107T201455_claude_claude-haiku-5-5_v6_heldout",
+          "repeat": 1,
+          "truth": "A",
+          "predicted": "D",
+          "truth_sub_cluster": "AI-assisted malware",
+          "predicted_sub_cluster": "Autonomous offensive operations",
+          "confidence": 0.7
+        }
+      ]
+    }
+  }
+}

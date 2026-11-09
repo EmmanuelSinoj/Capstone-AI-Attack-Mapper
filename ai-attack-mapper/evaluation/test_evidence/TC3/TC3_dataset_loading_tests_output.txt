@@ -1,0 +1,12 @@
+# Run on a clean export of branch HEAD (git archive), python Python 3.10.12, 2026-11-09T17:05:03Z
+# Note: on the Windows working tree this suite fails 2 of 5 tests because git converts alerts_final.jsonl to CRLF and the byte-hash check sees different bytes. On the committed (LF) content all 5 pass.
+test_blank_atlas_still_scores_category_and_owasp (test_dataset_loading.DatasetLoadingTests) ... ok
+test_compatible_key_uses_existing_catalog (test_dataset_loading.DatasetLoadingTests) ... ok
+test_counts_and_original_records (test_dataset_loading.DatasetLoadingTests) ... ok
+test_fresh_load_and_repeat (test_dataset_loading.DatasetLoadingTests) ... ok
+test_incremental_load_preserves_existing_state (test_dataset_loading.DatasetLoadingTests) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.871s
+
+OK

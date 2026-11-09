@@ -1,0 +1,39 @@
+# python3 -m unittest discover -s playbook_generation -p test_generate_playbooks.py -v, clean export of branch HEAD, 2026-11-09T17:05:06Z
+test_alert_text_is_fenced_in_prompt (test_generate_playbooks.TestBuild) ... ok
+test_api_error_falls_back (test_generate_playbooks.TestBuild) ... ok
+test_llm_path_keeps_crosswalk_control (test_generate_playbooks.TestBuild) ... ok
+test_out_of_scope_skips_model (test_generate_playbooks.TestBuild) ... ok
+test_retry_succeeds (test_generate_playbooks.TestBuild) ... ok
+test_retry_then_fallback (test_generate_playbooks.TestBuild) ... ok
+test_haiku_cost (test_generate_playbooks.TestCost) ... ok
+test_every_sub_cluster_in_the_mapper_prompt_has_an_entry (test_generate_playbooks.TestCrosswalk) ... ok
+test_pick_entry (test_generate_playbooks.TestCrosswalk) ... ok
+test_apply_refuses_playbook_with_one_step (test_generate_playbooks.TestEndToEnd) ... ok
+test_apply_refuses_unknown_ids (test_generate_playbooks.TestEndToEnd) ... ok
+test_apply_writes_and_backs_up (test_generate_playbooks.TestEndToEnd) ... ok
+test_generate_all_valid_rows (test_generate_playbooks.TestEndToEnd) ... ok
+test_generate_does_not_write_db (test_generate_playbooks.TestEndToEnd) ... ok
+test_log_has_cost_and_length_fields (test_generate_playbooks.TestEndToEnd) ... ok
+test_resume_keeps_existing (test_generate_playbooks.TestEndToEnd) ... ok
+test_round_filter (test_generate_playbooks.TestEndToEnd) ... ok
+test_sample_spreads (test_generate_playbooks.TestEndToEnd) ... ok
+test_unknown_run_refused (test_generate_playbooks.TestEndToEnd) ... ok
+test_already_hardened_flag (test_generate_playbooks.TestLevelsAndFailures) ... ok
+test_blocked_attempt_gets_light_steps (test_generate_playbooks.TestLevelsAndFailures) ... ok
+test_blocked_level_reaches_the_model (test_generate_playbooks.TestLevelsAndFailures) ... ok
+test_every_live_full_alert_avoids_real_world_steps (test_generate_playbooks.TestLevelsAndFailures) ... ok
+test_false_alarm_steps (test_generate_playbooks.TestLevelsAndFailures) ... ok
+test_grade_is_passed_as_a_grade (test_generate_playbooks.TestLevelsAndFailures) ... ok
+test_levels (test_generate_playbooks.TestLevelsAndFailures) ... ok
+test_live_c_memory_alert_gets_testbed_steps (test_generate_playbooks.TestLevelsAndFailures) ... ok
+test_one_bad_alert_does_not_stop_the_run (test_generate_playbooks.TestLevelsAndFailures) ... ok
+test_template_summary_names_the_grader (test_generate_playbooks.TestLevelsAndFailures) ... ok
+test_html_markdown_and_links_removed (test_generate_playbooks.TestParse) ... ok
+test_length_limits (test_generate_playbooks.TestParse) ... ok
+test_parse (test_generate_playbooks.TestParse) ... ok
+test_step_count_must_be_3_to_5 (test_generate_playbooks.TestParse) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.552s
+
+OK

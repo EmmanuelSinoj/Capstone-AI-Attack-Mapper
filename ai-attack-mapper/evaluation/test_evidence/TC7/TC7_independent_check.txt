@@ -1,0 +1,15 @@
+TC7 independent check (plain SQL, not accuracy_eval.py)
+Database: alerts_v7.db (copy), answer_key.split, mapper_results.run_id
+
+mapper_results columns: ['alert_id', 'run_id', 'repeat_no', 'valid_json', 'predicted_category']
+answer_key columns: ['alert_id', 'category', 'owasp_categories', 'split']
+
+dev: 16 alerts, 16 valid replies, 16 correct -> 1.000  (Wilson 95% 0.806-1.000)
+  wrong (alert id, truth -> predicted): none
+
+heldout: 119 alerts, 119 valid replies, 113 correct -> 0.950  (Wilson 95% 0.894-0.977)
+  wrong (alert id, truth -> predicted): 15: C->D, 20: B->A, 22: C->D, 70: D->B, 74: B->C, 110: A->D
+
+all: 135 alerts, 129 correct -> 0.956
+
+Failed/unusable replies in these runs (valid_json != 1): 0

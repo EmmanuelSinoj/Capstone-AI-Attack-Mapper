@@ -1,0 +1,63 @@
+=== A. backend none, 8-alert sample
+alerts with a valid Mapper result: 8 (0 already done), backend none
+playbooks written: 8 (llm 0, template 8, fallback 0, failed 0) -> /tmp/tmp7njghqpk/A/playbooks.jsonl
+
+=== B. simulated unusable model replies (garbage text, 2 of 3 broken forms)
+alerts with a valid Mapper result: 8 (0 already done), backend claude / fake-bad-model
+  alert 1: used crosswalk steps (containment_steps not a list; no JSON object)
+  alert 2: used crosswalk steps (containment_steps not a list; no JSON object)
+  alert 4: used crosswalk steps (containment_steps not a list; no JSON object)
+  alert 5: used crosswalk steps (containment_steps not a list; no JSON object)
+  alert 13: used crosswalk steps (containment_steps not a list; no JSON object)
+  alert 15: used crosswalk steps (containment_steps not a list; no JSON object)
+  alert 17: used crosswalk steps (containment_steps not a list; no JSON object)
+  alert 24: used crosswalk steps (containment_steps not a list; no JSON object)
+playbooks written: 8 (llm 0, template 0, fallback 8, failed 0) -> /tmp/tmp7njghqpk/B/playbooks.jsonl
+alert 1 method: template-fallback | steps: 3 | control: Identity verification and fraud controls
+alert 2 method: template-fallback | steps: 3 | control: Network egress control for AI services
+alert 4 method: template-fallback | steps: 3 | control: AI supply-chain verification
+log method_counts: {'llm': 0, 'template': 0, 'template-fallback': 8, 'failed': 0} | failed: []
+
+=== C. apply B into the copy
+backup: /tmp/tmp7njghqpk/bk/copy.before_playbooks_20261109T210448.db
+playbooks written: 8
+alerts with playbook: 8
+alert 1 stored playbook:
+{
+ "summary": "Medium severity category A alert: AI-assisted fraud & deepfakes (AML.T0088, AML.T0073). Recommended control: Identity verification and fraud controls.",
+ "containment_steps": [
+  "Freeze the requested transaction, account change or onboarding until identity is confirmed through a separate, known channel.",
+  "Preserve the audio, video or documents used, and flag the identity data as compromised.",
+  "Review other requests from the same identity, device or session for the same pattern."
+ ],
+ "recommended_control": "Identity verification and fraud controls",
+ "control_description": "Require out-of-band confirmation and liveness or document checks for high-value requests, because voice, video and documents can be synthesized.",
+ "response_level": "full",
+ "severity": "Medium",
+ "category": "A",
+ "sub_cluster": "AI-assisted fraud & deepfakes",
+ "lifecycle_phase": "Actions on Objectives",
+ "framework_ids": {
+  "atlas": [
+   "AML.T0088",
+   "AML.T0073",
+   "AML.T0021",
+   "AML.T0015"
+  ],
+  "attck": [
+   "T1684.001",
+   "T1585"
+  ],
+  "owasp_llm": []
+ },
+ "source": "synthetic",
+ "already_hardened": false,
+ "mapper_run": "pilot_20261107T201455_claude_claude-haiku-5-5_v6_heldout",
+ "generator": {
+  "version": "pbgen-v3",
+  "method": "template-fallback",
+  "model": null,
+  "crosswalk": "crosswalk-v3-draft"
+ },
+ "generated_at": "2026-11-09T17:04:48Z"
+}
