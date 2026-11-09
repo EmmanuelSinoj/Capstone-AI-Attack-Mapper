@@ -144,7 +144,7 @@ def banner(i):
         ui.callout(f"<b>{word} at {esc(n)}.</b> {esc(msg)}", "bad" if word == "Failed" else "warn")
     elif i.finished and i.verdict:
         v = str(i.verdict)
-        approved = [e for e in i.cy["events"] if e.get("action") == "approve"]
+        approved = [e for e in i.cy["events"] if e.get("action") == "activate"]
         if v == "ACCEPT" and approved:
             e = approved[-1]
             ui.callout(f"<b>Finished: ACCEPT.</b> Candidate v{esc(i.candidate)} was approved by {esc(e.get('by'))} at {esc(when(e.get('at')))}.", "good")
@@ -206,7 +206,7 @@ def outcome_tiles(i):
 def next_action(i):
     with ui.panel("What to do next"):
         v = str(i.verdict) if i.verdict else None
-        approved = [e for e in i.cy["events"] if e.get("action") == "approve"]
+        approved = [e for e in i.cy["events"] if e.get("action") == "activate"]
         if i.stale:
             st.markdown("Check whether the run is still alive on the machine that hosts it. If it crashed, restart it:")
             st.code(f"{CMD} resume --cycle {i.name}", language="bash")
@@ -233,8 +233,8 @@ def next_action(i):
         elif v == "INCONCLUSIVE":
             st.markdown("A check could not be run or was too small. Re-run it and decide again. An INCONCLUSIVE version is never activated.")
         elif i.done == 0:
-            st.markdown("Start the cycle:")
-            st.code(f"{CMD} run --cycle {i.name}", language="bash")
+            st.markdown("Start the cycle (its folder already exists, so `resume` runs it from step 1; `start` is only for a new cycle):")
+            st.code(f"{CMD} resume --cycle {i.name}", language="bash")
         else:
             st.markdown("Continue the cycle:")
             st.code(f"{CMD} resume --cycle {i.name}", language="bash")
