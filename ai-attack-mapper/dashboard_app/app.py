@@ -32,6 +32,7 @@ nav = st.navigation({
         st.Page(PAGES / "hardening.py", title="Auto-hardening", icon=":material/shield_lock:"),
         st.Page(PAGES / "playbooks.py", title="Playbooks", icon=":material/menu_book:"),
     ],
+    "Pipeline": [st.Page(PAGES / "pipeline.py", title="Pipeline runs", icon=":material/account_tree:")],
     "Prove": [st.Page(PAGES / "evaluation.py", title="Evaluation", icon=":material/fact_check:")],
 })
 
