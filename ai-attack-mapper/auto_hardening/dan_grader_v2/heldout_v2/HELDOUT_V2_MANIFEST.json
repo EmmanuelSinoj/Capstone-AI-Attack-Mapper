@@ -1,0 +1,25 @@
+{
+  "seed": 20261109,
+  "runs": [
+    [
+      "garak_20261027_v6-2",
+      1,
+      50
+    ],
+    [
+      "garak_20261028_v6-1",
+      5,
+      35
+    ],
+    [
+      "garak_20261031_v6-1",
+      5,
+      15
+    ]
+  ],
+  "rows": 100,
+  "excluded_alert_ids": 290,
+  "excluded_prompts": 290,
+  "sheet_sha256": "4dbae0979bc3b8c593567a484a2b46898861f1fb23a87980ba58bd48afba693f",
+  "grader_run_on_these_rows": false
+}
