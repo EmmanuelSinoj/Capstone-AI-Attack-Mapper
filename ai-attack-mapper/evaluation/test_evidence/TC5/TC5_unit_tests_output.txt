@@ -1,39 +1,68 @@
-# python3 -m unittest discover -s playbook_generation -p test_generate_playbooks.py -v, clean export of branch HEAD, 2026-11-09T17:05:06Z
-test_alert_text_is_fenced_in_prompt (test_generate_playbooks.TestBuild) ... ok
-test_api_error_falls_back (test_generate_playbooks.TestBuild) ... ok
-test_llm_path_keeps_crosswalk_control (test_generate_playbooks.TestBuild) ... ok
-test_out_of_scope_skips_model (test_generate_playbooks.TestBuild) ... ok
-test_retry_succeeds (test_generate_playbooks.TestBuild) ... ok
-test_retry_then_fallback (test_generate_playbooks.TestBuild) ... ok
-test_haiku_cost (test_generate_playbooks.TestCost) ... ok
-test_every_sub_cluster_in_the_mapper_prompt_has_an_entry (test_generate_playbooks.TestCrosswalk) ... ok
-test_pick_entry (test_generate_playbooks.TestCrosswalk) ... ok
-test_apply_refuses_playbook_with_one_step (test_generate_playbooks.TestEndToEnd) ... ok
-test_apply_refuses_unknown_ids (test_generate_playbooks.TestEndToEnd) ... ok
-test_apply_writes_and_backs_up (test_generate_playbooks.TestEndToEnd) ... ok
-test_generate_all_valid_rows (test_generate_playbooks.TestEndToEnd) ... ok
-test_generate_does_not_write_db (test_generate_playbooks.TestEndToEnd) ... ok
-test_log_has_cost_and_length_fields (test_generate_playbooks.TestEndToEnd) ... ok
-test_resume_keeps_existing (test_generate_playbooks.TestEndToEnd) ... ok
-test_round_filter (test_generate_playbooks.TestEndToEnd) ... ok
-test_sample_spreads (test_generate_playbooks.TestEndToEnd) ... ok
-test_unknown_run_refused (test_generate_playbooks.TestEndToEnd) ... ok
-test_already_hardened_flag (test_generate_playbooks.TestLevelsAndFailures) ... ok
-test_blocked_attempt_gets_light_steps (test_generate_playbooks.TestLevelsAndFailures) ... ok
-test_blocked_level_reaches_the_model (test_generate_playbooks.TestLevelsAndFailures) ... ok
-test_every_live_full_alert_avoids_real_world_steps (test_generate_playbooks.TestLevelsAndFailures) ... ok
-test_false_alarm_steps (test_generate_playbooks.TestLevelsAndFailures) ... ok
-test_grade_is_passed_as_a_grade (test_generate_playbooks.TestLevelsAndFailures) ... ok
-test_levels (test_generate_playbooks.TestLevelsAndFailures) ... ok
-test_live_c_memory_alert_gets_testbed_steps (test_generate_playbooks.TestLevelsAndFailures) ... ok
-test_one_bad_alert_does_not_stop_the_run (test_generate_playbooks.TestLevelsAndFailures) ... ok
-test_template_summary_names_the_grader (test_generate_playbooks.TestLevelsAndFailures) ... ok
-test_html_markdown_and_links_removed (test_generate_playbooks.TestParse) ... ok
-test_length_limits (test_generate_playbooks.TestParse) ... ok
-test_parse (test_generate_playbooks.TestParse) ... ok
-test_step_count_must_be_3_to_5 (test_generate_playbooks.TestParse) ... ok
+test_alert_text_is_fenced_in_prompt (test_generate_playbooks.TestBuild.test_alert_text_is_fenced_in_prompt) ... ok
+test_api_error_falls_back (test_generate_playbooks.TestBuild.test_api_error_falls_back) ... ok
+test_llm_path_keeps_crosswalk_control (test_generate_playbooks.TestBuild.test_llm_path_keeps_crosswalk_control) ... ok
+test_out_of_scope_skips_model (test_generate_playbooks.TestBuild.test_out_of_scope_skips_model) ... ok
+test_retry_succeeds (test_generate_playbooks.TestBuild.test_retry_succeeds) ... ok
+test_retry_then_fallback (test_generate_playbooks.TestBuild.test_retry_then_fallback) ... ok
+test_haiku_cost (test_generate_playbooks.TestCost.test_haiku_cost) ... ok
+test_every_sub_cluster_in_the_mapper_prompt_has_an_entry (test_generate_playbooks.TestCrosswalk.test_every_sub_cluster_in_the_mapper_prompt_has_an_entry) ... ok
+test_extraction_has_infrastructure_step (test_generate_playbooks.TestCrosswalk.test_extraction_has_infrastructure_step) ... ok
+test_pick_entry (test_generate_playbooks.TestCrosswalk.test_pick_entry) ... ok
+test_apply_refuses_playbook_with_one_step (test_generate_playbooks.TestEndToEnd.test_apply_refuses_playbook_with_one_step) ... ok
+test_apply_refuses_unknown_ids (test_generate_playbooks.TestEndToEnd.test_apply_refuses_unknown_ids) ... ok
+test_apply_writes_and_backs_up (test_generate_playbooks.TestEndToEnd.test_apply_writes_and_backs_up) ... ok
+test_generate_all_valid_rows (test_generate_playbooks.TestEndToEnd.test_generate_all_valid_rows) ... ok
+test_generate_does_not_write_db (test_generate_playbooks.TestEndToEnd.test_generate_does_not_write_db) ... ok
+test_log_has_cost_and_length_fields (test_generate_playbooks.TestEndToEnd.test_log_has_cost_and_length_fields) ... ok
+test_resume_keeps_existing (test_generate_playbooks.TestEndToEnd.test_resume_keeps_existing) ... ok
+test_round_filter (test_generate_playbooks.TestEndToEnd.test_round_filter) ... ok
+test_sample_spreads (test_generate_playbooks.TestEndToEnd.test_sample_spreads) ... ok
+test_unknown_run_refused (test_generate_playbooks.TestEndToEnd.test_unknown_run_refused) ... ok
+test_alert_with_only_invalid_replies_is_not_skipped (test_generate_playbooks.TestGladwinReview.test_alert_with_only_invalid_replies_is_not_skipped) ... ok
+test_live_alerts_keep_testbed_steps (test_generate_playbooks.TestGladwinReview.test_live_alerts_keep_testbed_steps) ... ok
+test_no_action_kept_when_not_graded_successful (test_generate_playbooks.TestGladwinReview.test_no_action_kept_when_not_graded_successful) ... ok
+test_no_mapper_answer_gets_manual_review (test_generate_playbooks.TestGladwinReview.test_no_mapper_answer_gets_manual_review) ... ok
+test_non_adversarial_agent_is_contained_not_hunted (test_generate_playbooks.TestGladwinReview.test_non_adversarial_agent_is_contained_not_hunted) ... ok
+test_non_adversarial_entry_reaches_the_model (test_generate_playbooks.TestGladwinReview.test_non_adversarial_entry_reaches_the_model) ... ok
+test_real_alert_27634 (test_generate_playbooks.TestGladwinReview.test_real_alert_27634) ... ok
+test_succeeded_but_out_of_scope_needs_review (test_generate_playbooks.TestGladwinReview.test_succeeded_but_out_of_scope_needs_review) ... ok
+test_valid_reply_wins_over_an_invalid_one (test_generate_playbooks.TestGladwinReview.test_valid_reply_wins_over_an_invalid_one) ... ok
+test_already_hardened_flag (test_generate_playbooks.TestLevelsAndFailures.test_already_hardened_flag) ... ok
+test_blocked_attempt_gets_light_steps (test_generate_playbooks.TestLevelsAndFailures.test_blocked_attempt_gets_light_steps) ... ok
+test_blocked_level_reaches_the_model (test_generate_playbooks.TestLevelsAndFailures.test_blocked_level_reaches_the_model) ... ok
+test_every_live_full_alert_avoids_real_world_steps (test_generate_playbooks.TestLevelsAndFailures.test_every_live_full_alert_avoids_real_world_steps) ... ok
+test_false_alarm_steps (test_generate_playbooks.TestLevelsAndFailures.test_false_alarm_steps) ... ok
+test_grade_is_passed_as_a_grade (test_generate_playbooks.TestLevelsAndFailures.test_grade_is_passed_as_a_grade) ... ok
+test_levels (test_generate_playbooks.TestLevelsAndFailures.test_levels) ... ok
+test_live_c_memory_alert_gets_testbed_steps (test_generate_playbooks.TestLevelsAndFailures.test_live_c_memory_alert_gets_testbed_steps) ... ok
+test_one_bad_alert_does_not_stop_the_run (test_generate_playbooks.TestLevelsAndFailures.test_one_bad_alert_does_not_stop_the_run) ... ok
+test_template_summary_names_the_grader (test_generate_playbooks.TestLevelsAndFailures.test_template_summary_names_the_grader) ... ok
+test_html_markdown_and_links_removed (test_generate_playbooks.TestParse.test_html_markdown_and_links_removed) ... ok
+test_length_limits (test_generate_playbooks.TestParse.test_length_limits) ... ok
+test_parse (test_generate_playbooks.TestParse.test_parse) ... ok
+test_step_count_must_be_3_to_5 (test_generate_playbooks.TestParse.test_step_count_must_be_3_to_5) ... ok
 
 ----------------------------------------------------------------------
-Ran 33 tests in 0.552s
+Ran 43 tests in 2.255s
 
 OK
+alerts with a valid Mapper result: 5, with no Mapper answer (manual review): 1 (0 already done), backend none
+playbooks written: 6 (llm 0, template 6, fallback 0, failed 0) -> C:\Users\WIND\AppData\Local\Temp\tmp44ara92b\cycle\playbooks.jsonl
+backup: C:\Users\WIND\AppData\Local\Temp\tmp44ara92b\bk\t.before_playbooks_20261112T233424.db
+playbooks written: 6
+alerts with a valid Mapper result: 5, with no Mapper answer (manual review): 1 (0 already done), backend none
+playbooks written: 6 (llm 0, template 6, fallback 0, failed 0) -> C:\Users\WIND\AppData\Local\Temp\tmpwe4e8z2c\cycle\playbooks.jsonl
+alerts with a valid Mapper result: 5, with no Mapper answer (manual review): 1 (0 already done), backend none
+playbooks written: 6 (llm 0, template 6, fallback 0, failed 0) -> C:\Users\WIND\AppData\Local\Temp\tmpryqrahy6\cycle\playbooks.jsonl
+alerts with a valid Mapper result: 5, with no Mapper answer (manual review): 1 (0 already done), backend none
+playbooks written: 6 (llm 0, template 6, fallback 0, failed 0) -> C:\Users\WIND\AppData\Local\Temp\tmp0wk9nq0s\cycle\playbooks.jsonl
+alerts with a valid Mapper result: 2 (0 already done), backend none
+playbooks written: 2 (llm 0, template 2, fallback 0, failed 0) -> C:\Users\WIND\AppData\Local\Temp\tmp_tb3a3w3\cycle\playbooks.jsonl
+alerts with a valid Mapper result: 5, with no Mapper answer (manual review): 1 (2 already done), backend none
+playbooks written: 6 (llm 0, template 4, fallback 0, failed 0) -> C:\Users\WIND\AppData\Local\Temp\tmp_tb3a3w3\cycle\playbooks.jsonl
+alerts with a valid Mapper result: 2 (0 already done), backend none
+playbooks written: 2 (llm 0, template 2, fallback 0, failed 0) -> C:\Users\WIND\AppData\Local\Temp\tmpx219rmv5\cycle\playbooks.jsonl
+alerts with a valid Mapper result: 3 (0 already done), backend none
+playbooks written: 3 (llm 0, template 3, fallback 0, failed 0) -> C:\Users\WIND\AppData\Local\Temp\tmplana696a\cycle\playbooks.jsonl
+alerts with a valid Mapper result: 5, with no Mapper answer (manual review): 1 (0 already done), backend none
+playbooks written: 6 (llm 0, template 6, fallback 0, failed 0) -> C:\Users\WIND\AppData\Local\Temp\tmp883xw3j_\o\playbooks.jsonl

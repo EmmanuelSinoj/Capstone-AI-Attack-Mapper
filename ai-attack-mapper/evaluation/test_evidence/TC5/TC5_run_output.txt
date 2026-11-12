@@ -1,6 +1,6 @@
 === A. backend none, 8-alert sample
 alerts with a valid Mapper result: 8 (0 already done), backend none
-playbooks written: 8 (llm 0, template 8, fallback 0, failed 0) -> /tmp/tmp7njghqpk/A/playbooks.jsonl
+playbooks written: 8 (llm 0, template 8, fallback 0, failed 0) -> C:\Users\WIND\AppData\Local\Temp\tmp3nv7d9v1\A\playbooks.jsonl
 
 === B. simulated unusable model replies (garbage text, 2 of 3 broken forms)
 alerts with a valid Mapper result: 8 (0 already done), backend claude / fake-bad-model
@@ -12,14 +12,14 @@ alerts with a valid Mapper result: 8 (0 already done), backend claude / fake-bad
   alert 15: used crosswalk steps (containment_steps not a list; no JSON object)
   alert 17: used crosswalk steps (containment_steps not a list; no JSON object)
   alert 24: used crosswalk steps (containment_steps not a list; no JSON object)
-playbooks written: 8 (llm 0, template 0, fallback 8, failed 0) -> /tmp/tmp7njghqpk/B/playbooks.jsonl
+playbooks written: 8 (llm 0, template 0, fallback 8, failed 0) -> C:\Users\WIND\AppData\Local\Temp\tmp3nv7d9v1\B\playbooks.jsonl
 alert 1 method: template-fallback | steps: 3 | control: Identity verification and fraud controls
 alert 2 method: template-fallback | steps: 3 | control: Network egress control for AI services
 alert 4 method: template-fallback | steps: 3 | control: AI supply-chain verification
 log method_counts: {'llm': 0, 'template': 0, 'template-fallback': 8, 'failed': 0} | failed: []
 
 === C. apply B into the copy
-backup: /tmp/tmp7njghqpk/bk/copy.before_playbooks_20261109T210448.db
+backup: C:\Users\WIND\AppData\Local\Temp\tmp3nv7d9v1\bk\copy.before_playbooks_20261112T181222.db
 playbooks written: 8
 alerts with playbook: 8
 alert 1 stored playbook:
@@ -54,10 +54,10 @@ alert 1 stored playbook:
  "already_hardened": false,
  "mapper_run": "pilot_20261107T201455_claude_claude-haiku-5-5_v6_heldout",
  "generator": {
-  "version": "pbgen-v3",
+  "version": "pbgen-v4",
   "method": "template-fallback",
   "model": null,
-  "crosswalk": "crosswalk-v3-draft"
+  "crosswalk": "crosswalk-v4-draft"
  },
- "generated_at": "2026-11-09T17:04:48Z"
+ "generated_at": "2026-11-12T14:12:22Z"
 }
