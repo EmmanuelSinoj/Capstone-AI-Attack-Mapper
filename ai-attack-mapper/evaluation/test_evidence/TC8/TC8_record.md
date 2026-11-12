@@ -28,4 +28,4 @@ python evaluation/defense_eval.py ... --replay-results replayv1_20261012_v6-1.re
 python evaluation/test_defense_eval.py
 ```
 
-Sign-off: Shadi ____  Aneeq Razak 2026-11-10 (read against Table 47; replay numbers checked against the replay files)
+Sign-off: Shadi Atieh 2026-11-12  Aneeq Razak 2026-11-10 (read against Table 47; replay numbers checked against the replay files)
