@@ -30,4 +30,4 @@ python evaluation/test_accuracy_eval.py
 ```
 Always run on a COPY of the database (the harness is read-only, but keep the original untouched).
 
-Sign-off: Shadi ____  Gladwin ____  (date)
+Sign-off: Shadi Atieh 2026-11-12  Gladwin ____  (date)
