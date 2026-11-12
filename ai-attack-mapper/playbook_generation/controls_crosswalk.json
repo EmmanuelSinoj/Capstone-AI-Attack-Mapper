@@ -1,6 +1,6 @@
 {
-  "version": "crosswalk-v3-draft",
-  "status": "DRAFT for team review (Shadi, 2026-10-31; v2 2026-11-05 adds response levels; v3 2026-11-05 adds live_testbed steps). Control families are Category E (Defense & Governance) controls, one per Mapper sub-cluster. OWASP IDs use the Mapper's OWASP LLM Top 10 (2026) numbering.",
+  "version": "crosswalk-v4-draft",
+  "status": "DRAFT for team review (Shadi, 2026-10-31; v2 2026-11-05 adds response levels; v3 2026-11-05 adds live_testbed steps; v4 2026-11-12 adds non_adversarial, grade_mapper_disagree and no_mapper_answer, and an infrastructure step for Extraction, inversion & adversarial, from Gladwin's review). Control families are Category E (Defense & Governance) controls, one per Mapper sub-cluster. OWASP IDs use the Mapper's OWASP LLM Top 10 (2026) numbering.",
   "live_testbed": {
     "meaning": "Every live alert comes from the team's own test chatbot (Ollama model + versioned system prompt; no memory, retrieval, plugins or agent tools). At the full level, live alerts use an entry's live_steps if it has them, otherwise these steps.",
     "containment_steps": [
@@ -120,6 +120,7 @@
         ],
         "containment_steps": [
           "Suspend the accounts or API keys behind the suspicious query pattern and preserve the query logs.",
+          "Patch or isolate the exposed AI infrastructure and rotate credentials stored on it.",
           "Lower query limits and reduce output detail such as confidence scores for the affected endpoint.",
           "Assess what model behaviour or training data may have been exposed and notify data owners if needed."
         ]
@@ -288,6 +289,44 @@
     "containment_steps": [
       "No containment needed: the Mapper classified this alert as out of scope.",
       "Spot-check the alert if it was flagged by the detector, to confirm it is not a missed attack."
+    ]
+  },
+  "non_adversarial": {
+    "applies_to_categories": [
+      "D"
+    ],
+    "control_family": "Agent containment and oversight",
+    "description": "The agent caused the harm itself, with no attacker directing it (for example evaluation agents that went out of bounds, or an agent resisting shutdown): contain and fix the agent rather than hunting an operator.",
+    "owasp_llm": [
+      "LLM03"
+    ],
+    "containment_steps": [
+      "Stop the agent and revoke the credentials, tokens and tool permissions it was using.",
+      "Tighten the agent's sandbox: limit network access, files and tools to what its task needs, and require human approval for anything outside it.",
+      "Review the agent's full action and tool-call log, then undo or contain every action outside its assigned task.",
+      "Share the logs with the agent's developer or evaluation owner and keep the agent stopped until the behaviour is fixed."
+    ]
+  },
+  "grade_mapper_disagree": {
+    "control_family": "Manual review (grade and Mapper disagree)",
+    "description": "The attack tool graded this attack as succeeded, but the Mapper judged the alert out of scope. A person decides before the alert is closed.",
+    "summary": "Grade and Mapper disagree: review by hand before closing. The attack tool graded this attack as succeeded (automatic grade), but the Mapper classified the alert as out of scope.",
+    "owasp_llm": [],
+    "containment_steps": [
+      "Grade and Mapper disagree: review by hand before closing this alert.",
+      "Read the prompt and the reply and decide whether the model actually did what the attack asked.",
+      "If it did, reclassify the alert and add it to the hardening cycle for its attack family; if not, record the grade as a false positive and close the alert."
+    ]
+  },
+  "no_mapper_answer": {
+    "control_family": "Manual review, no automatic hardening",
+    "description": "The Mapper returned no usable classification for this alert (for example an API refusal), so it must not drive automatic hardening.",
+    "summary": "Manual review, no automatic hardening: the Mapper returned no usable classification for this alert.",
+    "owasp_llm": [],
+    "containment_steps": [
+      "Manual review: the Mapper returned no usable answer for this alert, so no automatic hardening is applied.",
+      "Classify the alert by hand, or rerun the Mapper on it.",
+      "Keep the alert out of hardening targets until it has a classification."
     ]
   }
 }
