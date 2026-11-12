@@ -362,7 +362,9 @@ class TestGladwinReview(unittest.TestCase):
                          "VALUES (2, 'run1', 'm', 0, 0)")         # failed repeat before the valid one
             conn.commit()
             conn.close()
-            rows = {r["alert_id"]: r for r in gp.fetch_rows(gp.connect_ro(db), ["run1"], None)}
+            ro = gp.connect_ro(db)
+            rows = {r["alert_id"]: r for r in gp.fetch_rows(ro, ["run1"], None)}
+            ro.close()
         self.assertTrue(rows[2]["mapper_answer"])
         self.assertEqual(rows[2]["predicted_category"], "B")
 
@@ -449,7 +451,9 @@ class TestEndToEnd(unittest.TestCase):
     def test_generate_does_not_write_db(self):
         self.gen()
         conn = sqlite3.connect(self.db)
-        self.assertEqual(conn.execute("SELECT COUNT(*) FROM alerts WHERE playbook IS NOT NULL").fetchone()[0], 0)
+        n = conn.execute("SELECT COUNT(*) FROM alerts WHERE playbook IS NOT NULL").fetchone()[0]
+        conn.close()                                  # Windows cannot delete the temp folder while it is open
+        self.assertEqual(n, 0)
 
     def test_apply_writes_and_backs_up(self):
         self.gen()
@@ -458,6 +462,7 @@ class TestEndToEnd(unittest.TestCase):
         self.assertEqual(len(list(bk.glob("*.db"))), 1)
         conn = sqlite3.connect(self.db)
         pb = json.loads(conn.execute("SELECT playbook FROM alerts WHERE id = 2").fetchone()[0])
+        conn.close()
         self.assertEqual(set(["summary", "containment_steps", "recommended_control"]) - set(pb), set())
         # dashboard parse rule
         self.assertTrue(isinstance(pb, dict) and pb.get("recommended_control"))
@@ -469,7 +474,9 @@ class TestEndToEnd(unittest.TestCase):
         with self.assertRaises(SystemExit):
             gp.main(["apply", "--db", self.db, "--in", str(f)])
         conn = sqlite3.connect(self.db)
-        self.assertIsNone(conn.execute("SELECT playbook FROM alerts WHERE id = 2").fetchone()[0])
+        stored = conn.execute("SELECT playbook FROM alerts WHERE id = 2").fetchone()[0]
+        conn.close()
+        self.assertIsNone(stored)
 
     def test_apply_refuses_playbook_with_one_step(self):
         f = Path(self.tmp.name) / "bad.jsonl"
