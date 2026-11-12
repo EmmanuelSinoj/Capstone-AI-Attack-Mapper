@@ -24,4 +24,4 @@ python -m unittest discover -s synthetic_alerts -p test_dataset_loading.py -v
 cd alert_store && python test_alert_store.py
 python evaluation/test_evidence/TC3/tc3_check.py . <copy of alerts_v7.db> synthetic_alerts/alerts_final.jsonl evaluation/review_log.csv evaluation/ground_truth_final.json
 ```
-Sign-off: Shadi Atieh 2026-11-12  Emmanuel ____  (date)
+Sign-off: Shadi Atieh 2026-11-12  Emmanuel 2026-11-12

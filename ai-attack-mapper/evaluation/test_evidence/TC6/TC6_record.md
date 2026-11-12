@@ -42,4 +42,4 @@ The cycle summary after the test (`summary_after_override.md`) records both even
 ## How Part A was run
 Copy of `ai-attack-mapper/auto_hardening/alerts_full_PR9.db` (36,043 alerts, 1,596 successful attacks, graded live data) in a temp folder; 6 labelled test alerts added (run_id `TC6_TEST`); `gate.py` run without and with `--require-mapper --min-confidence 0.7`. The original database and the repo were not modified.
 
-Sign-off: Emmanuel ____  Aneeq ____  (date)
+Sign-off: Emmanuel 2026-11-12  Aneeq ____  (date)
