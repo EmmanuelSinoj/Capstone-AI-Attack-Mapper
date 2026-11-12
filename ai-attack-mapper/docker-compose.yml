@@ -95,6 +95,7 @@ services:
       - ./testbed/app.py:/app/app.py
       - ./testbed/prompts:/app/prompts
       - ./detection:/app/detection
+      - ./playbook_generation:/app/playbook_generation:ro
       - ./alert_store:/app/alert_store
 
   # ---------------------------------------------------------------------
@@ -132,6 +133,35 @@ services:
     volumes:
       - ./alert_store:/app/alert_store:ro
       - ./attack_generation/reports:/app/reports:ro
+
+  # ---------------------------------------------------------------------
+  # Streamlit dashboard (dashboard_app): the pipeline console, read-only.
+  # Everything it reads is bind-mounted :ro. Open http://localhost:8501
+  # ---------------------------------------------------------------------
+  streamlit:
+    build:
+      context: .
+      dockerfile: dashboard_app/Dockerfile
+    container_name: aam-streamlit
+    restart: unless-stopped
+    depends_on:
+      - testbed
+    ports:
+      - "${STREAMLIT_PORT:-8501}:8501"
+    environment:
+      - ALERTS_DB_PATH=/app/alert_store/alerts.db
+      - CYCLES_DIR=/app/orchestrator/cycles
+      - PROMPTS_DIR=/app/testbed/prompts
+      - HARDENING_DIR=/app/auto_hardening
+      - REPORTS_DIR=/app/attack_generation/reports
+      - TESTBED_URL=http://testbed:8000
+    volumes:
+      - ./alert_store:/app/alert_store:ro
+      - ./orchestrator/cycles:/app/orchestrator/cycles:ro
+      - ./testbed/prompts:/app/testbed/prompts:ro
+      - ./auto_hardening:/app/auto_hardening:ro
+      - ./attack_generation/reports:/app/attack_generation/reports:ro
+      - ./evaluation:/app/evaluation:ro
 
 volumes:
   ollama_data:
