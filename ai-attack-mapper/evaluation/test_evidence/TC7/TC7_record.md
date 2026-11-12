@@ -29,3 +29,5 @@ python evaluation/accuracy_eval.py --db <copy of alerts_v7.db> \
 python evaluation/test_accuracy_eval.py
 ```
 Always run on a COPY of the database (the harness is read-only, but keep the original untouched).
+
+Sign-off: Shadi ____  Gladwin ____  (date)
