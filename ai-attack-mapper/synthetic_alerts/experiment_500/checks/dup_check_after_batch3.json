@@ -1,0 +1,488 @@
+{
+ "counts": {
+  "A": 24,
+  "B": 25,
+  "C": 15,
+  "D": 14
+ },
+ "issues": [],
+ "warnings": [
+  "source shared with the 135 (check it is a different operation): EXP500-D007 ~ ['RPT-A06']"
+ ],
+ "thresholds": {
+  "tfidf_cosine": 0.3,
+  "jaccard_5gram": 0.1
+ },
+ "flagged_pairs": [],
+ "closest_per_alert": [
+  {
+   "new": "EXP500-A006",
+   "closest": "EXP500-A022",
+   "tfidf_cosine": 0.102,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A007",
+   "closest": "EXP500-B009",
+   "tfidf_cosine": 0.125,
+   "jaccard_5gram": 0.012
+  },
+  {
+   "new": "EXP500-A008",
+   "closest": "AML.CS0043",
+   "tfidf_cosine": 0.055,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A009",
+   "closest": "AML.CS0044",
+   "tfidf_cosine": 0.047,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B006",
+   "closest": "AML.CS0031",
+   "tfidf_cosine": 0.114,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B007",
+   "closest": "EXP500-D001",
+   "tfidf_cosine": 0.07,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B008",
+   "closest": "EXP500-B012",
+   "tfidf_cosine": 0.081,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B009",
+   "closest": "EXP500-A021",
+   "tfidf_cosine": 0.07,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C006",
+   "closest": "AML.CS0016",
+   "tfidf_cosine": 0.057,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C007",
+   "closest": "EXP500-D008",
+   "tfidf_cosine": 0.075,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C008",
+   "closest": "EXP500-D008",
+   "tfidf_cosine": 0.055,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C009",
+   "closest": "AML.CS0031",
+   "tfidf_cosine": 0.064,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C010",
+   "closest": "EXP500-D008",
+   "tfidf_cosine": 0.07,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D006",
+   "closest": "EXP500-B025",
+   "tfidf_cosine": 0.116,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D007",
+   "closest": "EXP500-A017",
+   "tfidf_cosine": 0.061,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D008",
+   "closest": "EXP500-D009",
+   "tfidf_cosine": 0.091,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D009",
+   "closest": "AML.CS0063",
+   "tfidf_cosine": 0.059,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D010",
+   "closest": "AML.CS0060",
+   "tfidf_cosine": 0.071,
+   "jaccard_5gram": 0.005
+  },
+  {
+   "new": "EXP500-A010",
+   "closest": "RPT-A01",
+   "tfidf_cosine": 0.049,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A011",
+   "closest": "EXP500-A013",
+   "tfidf_cosine": 0.08,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A012",
+   "closest": "EXP500-A004",
+   "tfidf_cosine": 0.094,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A013",
+   "closest": "EXP500-A014",
+   "tfidf_cosine": 0.059,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A014",
+   "closest": "EXP500-B012",
+   "tfidf_cosine": 0.052,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A015",
+   "closest": "EXP500-A003",
+   "tfidf_cosine": 0.058,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A016",
+   "closest": "AML.CS0035",
+   "tfidf_cosine": 0.041,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A017",
+   "closest": "EXP500-A022",
+   "tfidf_cosine": 0.042,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A018",
+   "closest": "EXP500-A019",
+   "tfidf_cosine": 0.059,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A019",
+   "closest": "EXP500-A002",
+   "tfidf_cosine": 0.047,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A020",
+   "closest": "AML.CS0034",
+   "tfidf_cosine": 0.068,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A021",
+   "closest": "EXP500-A001",
+   "tfidf_cosine": 0.114,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A022",
+   "closest": "EXP500-A001",
+   "tfidf_cosine": 0.103,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A023",
+   "closest": "EXP500-A002",
+   "tfidf_cosine": 0.049,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A024",
+   "closest": "AML.CS0032",
+   "tfidf_cosine": 0.051,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B010",
+   "closest": "AML.CS0031",
+   "tfidf_cosine": 0.047,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B011",
+   "closest": "AML.CS0031",
+   "tfidf_cosine": 0.107,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B012",
+   "closest": "AML.CS0023",
+   "tfidf_cosine": 0.065,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B013",
+   "closest": "AML.CS0068",
+   "tfidf_cosine": 0.089,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B014",
+   "closest": "EXP500-B005",
+   "tfidf_cosine": 0.077,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B015",
+   "closest": "EXP500-B024",
+   "tfidf_cosine": 0.051,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B016",
+   "closest": "NEW-B023",
+   "tfidf_cosine": 0.038,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B017",
+   "closest": "NEW-B030",
+   "tfidf_cosine": 0.065,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B018",
+   "closest": "EXP500-C002",
+   "tfidf_cosine": 0.042,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B019",
+   "closest": "EXP500-B001",
+   "tfidf_cosine": 0.079,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B020",
+   "closest": "NEW-B008",
+   "tfidf_cosine": 0.037,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B021",
+   "closest": "NEW-A041",
+   "tfidf_cosine": 0.045,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B022",
+   "closest": "AML.CS0047",
+   "tfidf_cosine": 0.056,
+   "jaccard_5gram": 0.003
+  },
+  {
+   "new": "EXP500-B023",
+   "closest": "EXP500-C013",
+   "tfidf_cosine": 0.062,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B024",
+   "closest": "EXP500-B002",
+   "tfidf_cosine": 0.078,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B025",
+   "closest": "AML.CS0045",
+   "tfidf_cosine": 0.072,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C011",
+   "closest": "EXP500-C013",
+   "tfidf_cosine": 0.031,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C012",
+   "closest": "EXP500-C001",
+   "tfidf_cosine": 0.046,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C013",
+   "closest": "NEW-D003",
+   "tfidf_cosine": 0.049,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C014",
+   "closest": "AML.CS0059",
+   "tfidf_cosine": 0.093,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C015",
+   "closest": "EXP500-C005",
+   "tfidf_cosine": 0.086,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D011",
+   "closest": "AML.CS0035",
+   "tfidf_cosine": 0.069,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D012",
+   "closest": "NEW-D013",
+   "tfidf_cosine": 0.092,
+   "jaccard_5gram": 0.004
+  },
+  {
+   "new": "EXP500-D013",
+   "closest": "NEW-D046",
+   "tfidf_cosine": 0.077,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D014",
+   "closest": "NEW-A013",
+   "tfidf_cosine": 0.073,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A001",
+   "closest": "AML.CS0057",
+   "tfidf_cosine": 0.035,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A002",
+   "closest": "EXP500-C004",
+   "tfidf_cosine": 0.038,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A003",
+   "closest": "RPT-A03",
+   "tfidf_cosine": 0.06,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A004",
+   "closest": "RPT-A01",
+   "tfidf_cosine": 0.057,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A005",
+   "closest": "RPT-A01",
+   "tfidf_cosine": 0.103,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B001",
+   "closest": "EXP500-B005",
+   "tfidf_cosine": 0.062,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B002",
+   "closest": "NEW-B006",
+   "tfidf_cosine": 0.054,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B003",
+   "closest": "NEW-B034",
+   "tfidf_cosine": 0.074,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B004",
+   "closest": "AML.CS0015",
+   "tfidf_cosine": 0.073,
+   "jaccard_5gram": 0.003
+  },
+  {
+   "new": "EXP500-B005",
+   "closest": "NEW-B033",
+   "tfidf_cosine": 0.078,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C001",
+   "closest": "AML.CS0020",
+   "tfidf_cosine": 0.045,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C002",
+   "closest": "NEW-C015",
+   "tfidf_cosine": 0.057,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C003",
+   "closest": "NEW-B024",
+   "tfidf_cosine": 0.05,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C004",
+   "closest": "NEW-A009",
+   "tfidf_cosine": 0.045,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C005",
+   "closest": "AML.CS0016",
+   "tfidf_cosine": 0.051,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D001",
+   "closest": "AML.CS0067",
+   "tfidf_cosine": 0.061,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D002",
+   "closest": "NEW-B030",
+   "tfidf_cosine": 0.047,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D003",
+   "closest": "EXP500-D004",
+   "tfidf_cosine": 0.064,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D004",
+   "closest": "AML.CS0055",
+   "tfidf_cosine": 0.072,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D005",
+   "closest": "NEW-B041",
+   "tfidf_cosine": 0.057,
+   "jaccard_5gram": 0.0
+  }
+ ],
+ "hint_word_hits": {}
+}

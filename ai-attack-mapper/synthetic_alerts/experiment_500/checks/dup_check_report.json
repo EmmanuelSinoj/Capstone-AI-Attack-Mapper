@@ -1,0 +1,138 @@
+{
+ "counts": {
+  "A": 5,
+  "B": 5,
+  "C": 5,
+  "D": 5
+ },
+ "issues": [],
+ "warnings": [],
+ "thresholds": {
+  "tfidf_cosine": 0.3,
+  "jaccard_5gram": 0.1
+ },
+ "flagged_pairs": [],
+ "closest_per_alert": [
+  {
+   "new": "EXP500-A001",
+   "closest": "AML.CS0057",
+   "tfidf_cosine": 0.04,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A002",
+   "closest": "EXP500-C004",
+   "tfidf_cosine": 0.04,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A003",
+   "closest": "RPT-A03",
+   "tfidf_cosine": 0.061,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A004",
+   "closest": "RPT-A01",
+   "tfidf_cosine": 0.057,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A005",
+   "closest": "RPT-A01",
+   "tfidf_cosine": 0.102,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B001",
+   "closest": "EXP500-B005",
+   "tfidf_cosine": 0.064,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B002",
+   "closest": "NEW-B006",
+   "tfidf_cosine": 0.053,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B003",
+   "closest": "NEW-B034",
+   "tfidf_cosine": 0.076,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B004",
+   "closest": "AML.CS0015",
+   "tfidf_cosine": 0.077,
+   "jaccard_5gram": 0.003
+  },
+  {
+   "new": "EXP500-B005",
+   "closest": "NEW-B033",
+   "tfidf_cosine": 0.08,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C001",
+   "closest": "AML.CS0020",
+   "tfidf_cosine": 0.047,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C002",
+   "closest": "NEW-C015",
+   "tfidf_cosine": 0.059,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C003",
+   "closest": "NEW-B024",
+   "tfidf_cosine": 0.052,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C004",
+   "closest": "AML.CS0063",
+   "tfidf_cosine": 0.051,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C005",
+   "closest": "AML.CS0023",
+   "tfidf_cosine": 0.054,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D001",
+   "closest": "AML.CS0067",
+   "tfidf_cosine": 0.064,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D002",
+   "closest": "NEW-B030",
+   "tfidf_cosine": 0.053,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D003",
+   "closest": "EXP500-D004",
+   "tfidf_cosine": 0.066,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D004",
+   "closest": "AML.CS0055",
+   "tfidf_cosine": 0.074,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D005",
+   "closest": "NEW-B041",
+   "tfidf_cosine": 0.06,
+   "jaccard_5gram": 0.0
+  }
+ ],
+ "hint_word_hits": {}
+}

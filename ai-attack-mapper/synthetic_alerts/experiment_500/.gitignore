@@ -1,0 +1,7 @@
+# exp500 reporting experiment: never commit answer keys, review sheets or databases
+answer_key_exp500.json
+answer_key*.json
+Alert_Review_*.xlsx
+*.xlsx
+*.db
+_to_delete/

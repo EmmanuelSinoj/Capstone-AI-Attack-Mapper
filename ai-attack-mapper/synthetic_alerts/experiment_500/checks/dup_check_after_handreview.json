@@ -1,0 +1,1820 @@
+{
+ "counts": {
+  "A": 76,
+  "B": 75,
+  "C": 75,
+  "D": 74
+ },
+ "issues": [],
+ "warnings": [
+  "source shared with the 135 (check it is a different operation): EXP500-D007 ~ ['RPT-A06']"
+ ],
+ "thresholds": {
+  "tfidf_cosine": 0.3,
+  "jaccard_5gram": 0.1
+ },
+ "flagged_pairs": [],
+ "closest_per_alert": [
+  {
+   "new": "EXP500-A006",
+   "closest": "EXP500-A022",
+   "tfidf_cosine": 0.092,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A007",
+   "closest": "EXP500-B009",
+   "tfidf_cosine": 0.122,
+   "jaccard_5gram": 0.012
+  },
+  {
+   "new": "EXP500-A008",
+   "closest": "EXP500-A049",
+   "tfidf_cosine": 0.085,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A009",
+   "closest": "EXP500-D041",
+   "tfidf_cosine": 0.061,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B006",
+   "closest": "AML.CS0031",
+   "tfidf_cosine": 0.115,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B007",
+   "closest": "EXP500-D001",
+   "tfidf_cosine": 0.066,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B008",
+   "closest": "EXP500-B012",
+   "tfidf_cosine": 0.079,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B009",
+   "closest": "EXP500-A021",
+   "tfidf_cosine": 0.066,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C006",
+   "closest": "AML.CS0016",
+   "tfidf_cosine": 0.057,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C007",
+   "closest": "EXP500-D008",
+   "tfidf_cosine": 0.07,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C008",
+   "closest": "EXP500-C020",
+   "tfidf_cosine": 0.065,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C009",
+   "closest": "EXP500-D073",
+   "tfidf_cosine": 0.068,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C010",
+   "closest": "EXP500-C065",
+   "tfidf_cosine": 0.089,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D006",
+   "closest": "EXP500-B025",
+   "tfidf_cosine": 0.105,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D007",
+   "closest": "EXP500-A017",
+   "tfidf_cosine": 0.057,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D008",
+   "closest": "EXP500-D009",
+   "tfidf_cosine": 0.091,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D009",
+   "closest": "EXP500-D075",
+   "tfidf_cosine": 0.06,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D010",
+   "closest": "EXP500-D037",
+   "tfidf_cosine": 0.082,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A010",
+   "closest": "RPT-A01",
+   "tfidf_cosine": 0.041,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A011",
+   "closest": "EXP500-A027",
+   "tfidf_cosine": 0.079,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A012",
+   "closest": "EXP500-A004",
+   "tfidf_cosine": 0.09,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A013",
+   "closest": "EXP500-A014",
+   "tfidf_cosine": 0.051,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A014",
+   "closest": "EXP500-B012",
+   "tfidf_cosine": 0.048,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A015",
+   "closest": "EXP500-A025",
+   "tfidf_cosine": 0.064,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A016",
+   "closest": "EXP500-A035",
+   "tfidf_cosine": 0.041,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A017",
+   "closest": "EXP500-D070",
+   "tfidf_cosine": 0.054,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A018",
+   "closest": "EXP500-C031",
+   "tfidf_cosine": 0.071,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A019",
+   "closest": "EXP500-A064",
+   "tfidf_cosine": 0.06,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A020",
+   "closest": "AML.CS0034",
+   "tfidf_cosine": 0.07,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A021",
+   "closest": "EXP500-A001",
+   "tfidf_cosine": 0.111,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A022",
+   "closest": "EXP500-A001",
+   "tfidf_cosine": 0.096,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A023",
+   "closest": "EXP500-A043",
+   "tfidf_cosine": 0.074,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A024",
+   "closest": "AML.CS0032",
+   "tfidf_cosine": 0.046,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B010",
+   "closest": "EXP500-B072",
+   "tfidf_cosine": 0.086,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B011",
+   "closest": "AML.CS0031",
+   "tfidf_cosine": 0.105,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B012",
+   "closest": "EXP500-B051",
+   "tfidf_cosine": 0.076,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B013",
+   "closest": "EXP500-C037",
+   "tfidf_cosine": 0.109,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B014",
+   "closest": "EXP500-B005",
+   "tfidf_cosine": 0.072,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B015",
+   "closest": "EXP500-B024",
+   "tfidf_cosine": 0.049,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B016",
+   "closest": "EXP500-B036",
+   "tfidf_cosine": 0.053,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B017",
+   "closest": "EXP500-B036",
+   "tfidf_cosine": 0.06,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B018",
+   "closest": "EXP500-B036",
+   "tfidf_cosine": 0.124,
+   "jaccard_5gram": 0.007
+  },
+  {
+   "new": "EXP500-B019",
+   "closest": "EXP500-B001",
+   "tfidf_cosine": 0.076,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B020",
+   "closest": "EXP500-B055",
+   "tfidf_cosine": 0.077,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B021",
+   "closest": "EXP500-B053",
+   "tfidf_cosine": 0.045,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B022",
+   "closest": "EXP500-B050",
+   "tfidf_cosine": 0.069,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B023",
+   "closest": "EXP500-B029",
+   "tfidf_cosine": 0.101,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B024",
+   "closest": "EXP500-B002",
+   "tfidf_cosine": 0.076,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B025",
+   "closest": "EXP500-A049",
+   "tfidf_cosine": 0.071,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C011",
+   "closest": "EXP500-C053",
+   "tfidf_cosine": 0.062,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C012",
+   "closest": "EXP500-C001",
+   "tfidf_cosine": 0.042,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C013",
+   "closest": "EXP500-C072",
+   "tfidf_cosine": 0.049,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C014",
+   "closest": "EXP500-C065",
+   "tfidf_cosine": 0.117,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C015",
+   "closest": "EXP500-C005",
+   "tfidf_cosine": 0.082,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D011",
+   "closest": "EXP500-D068",
+   "tfidf_cosine": 0.154,
+   "jaccard_5gram": 0.006
+  },
+  {
+   "new": "EXP500-D012",
+   "closest": "EXP500-B004",
+   "tfidf_cosine": 0.056,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D013",
+   "closest": "EXP500-D040",
+   "tfidf_cosine": 0.138,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D014",
+   "closest": "NEW-A013",
+   "tfidf_cosine": 0.074,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A025",
+   "closest": "EXP500-A052",
+   "tfidf_cosine": 0.077,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B026",
+   "closest": "EXP500-B004",
+   "tfidf_cosine": 0.083,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C016",
+   "closest": "EXP500-C038",
+   "tfidf_cosine": 0.136,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C017",
+   "closest": "EXP500-D068",
+   "tfidf_cosine": 0.059,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C018",
+   "closest": "EXP500-A030",
+   "tfidf_cosine": 0.067,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C019",
+   "closest": "EXP500-C030",
+   "tfidf_cosine": 0.042,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C020",
+   "closest": "EXP500-C021",
+   "tfidf_cosine": 0.114,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C021",
+   "closest": "EXP500-D003",
+   "tfidf_cosine": 0.062,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C022",
+   "closest": "EXP500-B036",
+   "tfidf_cosine": 0.048,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C023",
+   "closest": "EXP500-D018",
+   "tfidf_cosine": 0.079,
+   "jaccard_5gram": 0.007
+  },
+  {
+   "new": "EXP500-C024",
+   "closest": "EXP500-D038",
+   "tfidf_cosine": 0.05,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C025",
+   "closest": "NEW-B003",
+   "tfidf_cosine": 0.062,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C026",
+   "closest": "EXP500-D056",
+   "tfidf_cosine": 0.104,
+   "jaccard_5gram": 0.056
+  },
+  {
+   "new": "EXP500-C027",
+   "closest": "EXP500-C069",
+   "tfidf_cosine": 0.091,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C028",
+   "closest": "EXP500-C073",
+   "tfidf_cosine": 0.046,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C029",
+   "closest": "AML.CS0059",
+   "tfidf_cosine": 0.104,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C030",
+   "closest": "EXP500-A067",
+   "tfidf_cosine": 0.052,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C031",
+   "closest": "EXP500-A036",
+   "tfidf_cosine": 0.064,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C032",
+   "closest": "NEW-B033",
+   "tfidf_cosine": 0.05,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D015",
+   "closest": "EXP500-D035",
+   "tfidf_cosine": 0.114,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D016",
+   "closest": "EXP500-D061",
+   "tfidf_cosine": 0.087,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D017",
+   "closest": "EXP500-D001",
+   "tfidf_cosine": 0.103,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D018",
+   "closest": "EXP500-D004",
+   "tfidf_cosine": 0.078,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D019",
+   "closest": "EXP500-D042",
+   "tfidf_cosine": 0.113,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D020",
+   "closest": "EXP500-D001",
+   "tfidf_cosine": 0.08,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D021",
+   "closest": "EXP500-B032",
+   "tfidf_cosine": 0.082,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D022",
+   "closest": "EXP500-C058",
+   "tfidf_cosine": 0.045,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D023",
+   "closest": "EXP500-D003",
+   "tfidf_cosine": 0.05,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D024",
+   "closest": "EXP500-D051",
+   "tfidf_cosine": 0.051,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D025",
+   "closest": "EXP500-A049",
+   "tfidf_cosine": 0.077,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D026",
+   "closest": "EXP500-C040",
+   "tfidf_cosine": 0.05,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D027",
+   "closest": "EXP500-D029",
+   "tfidf_cosine": 0.05,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D028",
+   "closest": "EXP500-D034",
+   "tfidf_cosine": 0.075,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D029",
+   "closest": "EXP500-D001",
+   "tfidf_cosine": 0.051,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D030",
+   "closest": "EXP500-A064",
+   "tfidf_cosine": 0.056,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D031",
+   "closest": "NEW-D010",
+   "tfidf_cosine": 0.058,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D032",
+   "closest": "EXP500-D047",
+   "tfidf_cosine": 0.049,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A026",
+   "closest": "EXP500-A031",
+   "tfidf_cosine": 0.069,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A027",
+   "closest": "EXP500-A005",
+   "tfidf_cosine": 0.096,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A028",
+   "closest": "EXP500-A045",
+   "tfidf_cosine": 0.04,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A029",
+   "closest": "EXP500-A045",
+   "tfidf_cosine": 0.087,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A030",
+   "closest": "EXP500-A060",
+   "tfidf_cosine": 0.083,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A031",
+   "closest": "EXP500-A001",
+   "tfidf_cosine": 0.077,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A032",
+   "closest": "EXP500-C070",
+   "tfidf_cosine": 0.071,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A033",
+   "closest": "EXP500-D049",
+   "tfidf_cosine": 0.041,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A034",
+   "closest": "EXP500-A050",
+   "tfidf_cosine": 0.053,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A035",
+   "closest": "EXP500-C041",
+   "tfidf_cosine": 0.066,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A036",
+   "closest": "EXP500-A043",
+   "tfidf_cosine": 0.044,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A037",
+   "closest": "EXP500-A058",
+   "tfidf_cosine": 0.105,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A038",
+   "closest": "EXP500-A047",
+   "tfidf_cosine": 0.035,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A039",
+   "closest": "EXP500-A061",
+   "tfidf_cosine": 0.07,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A040",
+   "closest": "EXP500-A065",
+   "tfidf_cosine": 0.061,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A041",
+   "closest": "EXP500-A060",
+   "tfidf_cosine": 0.08,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A042",
+   "closest": "EXP500-B003",
+   "tfidf_cosine": 0.069,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A043",
+   "closest": "EXP500-A048",
+   "tfidf_cosine": 0.086,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A044",
+   "closest": "EXP500-A051",
+   "tfidf_cosine": 0.072,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B027",
+   "closest": "EXP500-D041",
+   "tfidf_cosine": 0.064,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B028",
+   "closest": "EXP500-B039",
+   "tfidf_cosine": 0.053,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B029",
+   "closest": "EXP500-B060",
+   "tfidf_cosine": 0.085,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B030",
+   "closest": "EXP500-B032",
+   "tfidf_cosine": 0.093,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B031",
+   "closest": "EXP500-B032",
+   "tfidf_cosine": 0.133,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B032",
+   "closest": "EXP500-D048",
+   "tfidf_cosine": 0.058,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B033",
+   "closest": "EXP500-B005",
+   "tfidf_cosine": 0.078,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B034",
+   "closest": "EXP500-B035",
+   "tfidf_cosine": 0.114,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B035",
+   "closest": "EXP500-B055",
+   "tfidf_cosine": 0.094,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B036",
+   "closest": "NEW-B033",
+   "tfidf_cosine": 0.044,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B037",
+   "closest": "AML.CS0035",
+   "tfidf_cosine": 0.057,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B038",
+   "closest": "NEW-B005",
+   "tfidf_cosine": 0.078,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B039",
+   "closest": "EXP500-C045",
+   "tfidf_cosine": 0.081,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B040",
+   "closest": "EXP500-B001",
+   "tfidf_cosine": 0.075,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B041",
+   "closest": "EXP500-B053",
+   "tfidf_cosine": 0.059,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B042",
+   "closest": "EXP500-B074",
+   "tfidf_cosine": 0.04,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B043",
+   "closest": "EXP500-B005",
+   "tfidf_cosine": 0.091,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B044",
+   "closest": "EXP500-B002",
+   "tfidf_cosine": 0.13,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C033",
+   "closest": "EXP500-C072",
+   "tfidf_cosine": 0.062,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C034",
+   "closest": "EXP500-C052",
+   "tfidf_cosine": 0.081,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C035",
+   "closest": "EXP500-B046",
+   "tfidf_cosine": 0.053,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C036",
+   "closest": "EXP500-C059",
+   "tfidf_cosine": 0.062,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C037",
+   "closest": "EXP500-D001",
+   "tfidf_cosine": 0.072,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C038",
+   "closest": "EXP500-C057",
+   "tfidf_cosine": 0.11,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C039",
+   "closest": "EXP500-D067",
+   "tfidf_cosine": 0.068,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C040",
+   "closest": "EXP500-D046",
+   "tfidf_cosine": 0.088,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C041",
+   "closest": "EXP500-A074",
+   "tfidf_cosine": 0.04,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C042",
+   "closest": "EXP500-B051",
+   "tfidf_cosine": 0.091,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C043",
+   "closest": "EXP500-D048",
+   "tfidf_cosine": 0.038,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C044",
+   "closest": "EXP500-C004",
+   "tfidf_cosine": 0.055,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C045",
+   "closest": "AML.CS0030",
+   "tfidf_cosine": 0.096,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C046",
+   "closest": "EXP500-C075",
+   "tfidf_cosine": 0.079,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C047",
+   "closest": "NEW-A013",
+   "tfidf_cosine": 0.061,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C048",
+   "closest": "EXP500-A065",
+   "tfidf_cosine": 0.05,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C049",
+   "closest": "AML.CS0068",
+   "tfidf_cosine": 0.059,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C050",
+   "closest": "EXP500-A074",
+   "tfidf_cosine": 0.052,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C051",
+   "closest": "EXP500-D054",
+   "tfidf_cosine": 0.038,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C052",
+   "closest": "EXP500-C060",
+   "tfidf_cosine": 0.065,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D033",
+   "closest": "EXP500-D034",
+   "tfidf_cosine": 0.061,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D034",
+   "closest": "EXP500-D004",
+   "tfidf_cosine": 0.067,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D035",
+   "closest": "EXP500-D067",
+   "tfidf_cosine": 0.049,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D036",
+   "closest": "NEW-C009",
+   "tfidf_cosine": 0.034,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D037",
+   "closest": "AML.CS0059",
+   "tfidf_cosine": 0.075,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D038",
+   "closest": "EXP500-C073",
+   "tfidf_cosine": 0.076,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D039",
+   "closest": "EXP500-D001",
+   "tfidf_cosine": 0.06,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D040",
+   "closest": "EXP500-D041",
+   "tfidf_cosine": 0.104,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D041",
+   "closest": "EXP500-A051",
+   "tfidf_cosine": 0.062,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D042",
+   "closest": "AML.CS0053",
+   "tfidf_cosine": 0.045,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D043",
+   "closest": "NEW-B014",
+   "tfidf_cosine": 0.055,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D044",
+   "closest": "EXP500-D049",
+   "tfidf_cosine": 0.088,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D045",
+   "closest": "AML.CS0059",
+   "tfidf_cosine": 0.086,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D046",
+   "closest": "EXP500-D075",
+   "tfidf_cosine": 0.074,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D047",
+   "closest": "EXP500-C003",
+   "tfidf_cosine": 0.048,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D048",
+   "closest": "EXP500-D001",
+   "tfidf_cosine": 0.081,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D049",
+   "closest": "NEW-A010",
+   "tfidf_cosine": 0.032,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D050",
+   "closest": "EXP500-D002",
+   "tfidf_cosine": 0.054,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D051",
+   "closest": "EXP500-C063",
+   "tfidf_cosine": 0.036,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D052",
+   "closest": "NEW-D042",
+   "tfidf_cosine": 0.066,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A045",
+   "closest": "RPT-A02",
+   "tfidf_cosine": 0.045,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A046",
+   "closest": "EXP500-A075",
+   "tfidf_cosine": 0.043,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A047",
+   "closest": "EXP500-B049",
+   "tfidf_cosine": 0.054,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A048",
+   "closest": "EXP500-A002",
+   "tfidf_cosine": 0.059,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A049",
+   "closest": "AML.CS0043",
+   "tfidf_cosine": 0.074,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A050",
+   "closest": "EXP500-B049",
+   "tfidf_cosine": 0.039,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A051",
+   "closest": "EXP500-A055",
+   "tfidf_cosine": 0.054,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A052",
+   "closest": "EXP500-A054",
+   "tfidf_cosine": 0.053,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A053",
+   "closest": "EXP500-C071",
+   "tfidf_cosine": 0.058,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A054",
+   "closest": "EXP500-C062",
+   "tfidf_cosine": 0.051,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A055",
+   "closest": "EXP500-A068",
+   "tfidf_cosine": 0.073,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A056",
+   "closest": "EXP500-B003",
+   "tfidf_cosine": 0.051,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A057",
+   "closest": "EXP500-A073",
+   "tfidf_cosine": 0.067,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A058",
+   "closest": "NEW-A003",
+   "tfidf_cosine": 0.044,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A059",
+   "closest": "EXP500-A065",
+   "tfidf_cosine": 0.039,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A060",
+   "closest": "RPT-A06",
+   "tfidf_cosine": 0.058,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A061",
+   "closest": "EXP500-A005",
+   "tfidf_cosine": 0.05,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A062",
+   "closest": "EXP500-B060",
+   "tfidf_cosine": 0.048,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A063",
+   "closest": "EXP500-A066",
+   "tfidf_cosine": 0.075,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A064",
+   "closest": "AML.CS0037",
+   "tfidf_cosine": 0.042,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B045",
+   "closest": "EXP500-D053",
+   "tfidf_cosine": 0.033,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B046",
+   "closest": "EXP500-D067",
+   "tfidf_cosine": 0.067,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B047",
+   "closest": "EXP500-B048",
+   "tfidf_cosine": 0.062,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B048",
+   "closest": "EXP500-D066",
+   "tfidf_cosine": 0.061,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B049",
+   "closest": "EXP500-B004",
+   "tfidf_cosine": 0.062,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B050",
+   "closest": "EXP500-B073",
+   "tfidf_cosine": 0.055,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B051",
+   "closest": "EXP500-C058",
+   "tfidf_cosine": 0.035,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B052",
+   "closest": "EXP500-C072",
+   "tfidf_cosine": 0.046,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B053",
+   "closest": "AML.CS0031",
+   "tfidf_cosine": 0.051,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B054",
+   "closest": "EXP500-B055",
+   "tfidf_cosine": 0.071,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B055",
+   "closest": "NEW-D011",
+   "tfidf_cosine": 0.034,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B056",
+   "closest": "EXP500-D054",
+   "tfidf_cosine": 0.041,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B057",
+   "closest": "EXP500-B066",
+   "tfidf_cosine": 0.059,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B058",
+   "closest": "EXP500-B067",
+   "tfidf_cosine": 0.232,
+   "jaccard_5gram": 0.042
+  },
+  {
+   "new": "EXP500-B059",
+   "closest": "NEW-A010",
+   "tfidf_cosine": 0.042,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B060",
+   "closest": "EXP500-B070",
+   "tfidf_cosine": 0.037,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B061",
+   "closest": "NEW-B030",
+   "tfidf_cosine": 0.035,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B062",
+   "closest": "EXP500-B064",
+   "tfidf_cosine": 0.078,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B063",
+   "closest": "EXP500-B064",
+   "tfidf_cosine": 0.07,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B064",
+   "closest": "EXP500-D002",
+   "tfidf_cosine": 0.057,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C053",
+   "closest": "EXP500-C059",
+   "tfidf_cosine": 0.05,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C054",
+   "closest": "NEW-D007",
+   "tfidf_cosine": 0.029,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C055",
+   "closest": "AML.CS0037",
+   "tfidf_cosine": 0.039,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C056",
+   "closest": "NEW-D015",
+   "tfidf_cosine": 0.043,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C057",
+   "closest": "EXP500-D001",
+   "tfidf_cosine": 0.074,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C058",
+   "closest": "AML.CS0061",
+   "tfidf_cosine": 0.03,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C059",
+   "closest": "EXP500-C073",
+   "tfidf_cosine": 0.026,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C060",
+   "closest": "EXP500-C072",
+   "tfidf_cosine": 0.048,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C061",
+   "closest": "EXP500-C074",
+   "tfidf_cosine": 0.03,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C062",
+   "closest": "EXP500-D059",
+   "tfidf_cosine": 0.05,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C063",
+   "closest": "EXP500-C070",
+   "tfidf_cosine": 0.034,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C064",
+   "closest": "NEW-C004",
+   "tfidf_cosine": 0.053,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C065",
+   "closest": "EXP500-C073",
+   "tfidf_cosine": 0.124,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C066",
+   "closest": "EXP500-B067",
+   "tfidf_cosine": 0.031,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C067",
+   "closest": "EXP500-C071",
+   "tfidf_cosine": 0.044,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C068",
+   "closest": "EXP500-B075",
+   "tfidf_cosine": 0.055,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C069",
+   "closest": "AML.CS0047",
+   "tfidf_cosine": 0.029,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C070",
+   "closest": "EXP500-B065",
+   "tfidf_cosine": 0.034,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C071",
+   "closest": "AML.CS0055",
+   "tfidf_cosine": 0.057,
+   "jaccard_5gram": 0.004
+  },
+  {
+   "new": "EXP500-C072",
+   "closest": "EXP500-A074",
+   "tfidf_cosine": 0.059,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C073",
+   "closest": "EXP500-D061",
+   "tfidf_cosine": 0.071,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C074",
+   "closest": "EXP500-C004",
+   "tfidf_cosine": 0.047,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C075",
+   "closest": "EXP500-B075",
+   "tfidf_cosine": 0.059,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D053",
+   "closest": "NEW-D032",
+   "tfidf_cosine": 0.052,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D054",
+   "closest": "AML.CS0046",
+   "tfidf_cosine": 0.043,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D055",
+   "closest": "EXP500-D061",
+   "tfidf_cosine": 0.063,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D056",
+   "closest": "AML.CS0023",
+   "tfidf_cosine": 0.043,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D057",
+   "closest": "EXP500-B002",
+   "tfidf_cosine": 0.018,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D058",
+   "closest": "EXP500-D068",
+   "tfidf_cosine": 0.031,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D059",
+   "closest": "EXP500-D004",
+   "tfidf_cosine": 0.034,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D060",
+   "closest": "EXP500-A071",
+   "tfidf_cosine": 0.037,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D061",
+   "closest": "AML.CS0046",
+   "tfidf_cosine": 0.048,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D062",
+   "closest": "NEW-D034",
+   "tfidf_cosine": 0.034,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D063",
+   "closest": "EXP500-D064",
+   "tfidf_cosine": 0.06,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D064",
+   "closest": "AML.CS0053",
+   "tfidf_cosine": 0.031,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A065",
+   "closest": "EXP500-A005",
+   "tfidf_cosine": 0.044,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A066",
+   "closest": "EXP500-A074",
+   "tfidf_cosine": 0.073,
+   "jaccard_5gram": 0.008
+  },
+  {
+   "new": "EXP500-A067",
+   "closest": "EXP500-A072",
+   "tfidf_cosine": 0.049,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A068",
+   "closest": "EXP500-A072",
+   "tfidf_cosine": 0.054,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A069",
+   "closest": "AML.CS0043",
+   "tfidf_cosine": 0.04,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A070",
+   "closest": "RPT-A01",
+   "tfidf_cosine": 0.03,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A071",
+   "closest": "EXP500-D069",
+   "tfidf_cosine": 0.029,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A072",
+   "closest": "RPT-A01",
+   "tfidf_cosine": 0.034,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A073",
+   "closest": "EXP500-A005",
+   "tfidf_cosine": 0.139,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A074",
+   "closest": "EXP500-A005",
+   "tfidf_cosine": 0.03,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A075",
+   "closest": "EXP500-A004",
+   "tfidf_cosine": 0.061,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B065",
+   "closest": "NEW-B039",
+   "tfidf_cosine": 0.028,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B066",
+   "closest": "EXP500-B067",
+   "tfidf_cosine": 0.066,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B067",
+   "closest": "NEW-C014",
+   "tfidf_cosine": 0.048,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B068",
+   "closest": "AML.CS0032",
+   "tfidf_cosine": 0.027,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B069",
+   "closest": "AML.CS0023",
+   "tfidf_cosine": 0.062,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B070",
+   "closest": "EXP500-B004",
+   "tfidf_cosine": 0.053,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B071",
+   "closest": "EXP500-B073",
+   "tfidf_cosine": 0.143,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B072",
+   "closest": "EXP500-B073",
+   "tfidf_cosine": 0.057,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B073",
+   "closest": "EXP500-C005",
+   "tfidf_cosine": 0.057,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B074",
+   "closest": "NEW-B021",
+   "tfidf_cosine": 0.053,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B075",
+   "closest": "EXP500-A001",
+   "tfidf_cosine": 0.024,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D065",
+   "closest": "AML.CS0067",
+   "tfidf_cosine": 0.058,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D066",
+   "closest": "EXP500-D069",
+   "tfidf_cosine": 0.057,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D067",
+   "closest": "EXP500-D068",
+   "tfidf_cosine": 0.072,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D068",
+   "closest": "AML.CS0035",
+   "tfidf_cosine": 0.041,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D069",
+   "closest": "NEW-B021",
+   "tfidf_cosine": 0.04,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D070",
+   "closest": "AML.CS0070",
+   "tfidf_cosine": 0.042,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D071",
+   "closest": "EXP500-D072",
+   "tfidf_cosine": 0.032,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D072",
+   "closest": "EXP500-D075",
+   "tfidf_cosine": 0.048,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D073",
+   "closest": "EXP500-D075",
+   "tfidf_cosine": 0.069,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D074",
+   "closest": "AML.CS0035",
+   "tfidf_cosine": 0.035,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D075",
+   "closest": "AML.CS0063",
+   "tfidf_cosine": 0.07,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A001",
+   "closest": "NEW-A011",
+   "tfidf_cosine": 0.034,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A002",
+   "closest": "NEW-D006",
+   "tfidf_cosine": 0.035,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A003",
+   "closest": "RPT-A03",
+   "tfidf_cosine": 0.059,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A004",
+   "closest": "NEW-A036",
+   "tfidf_cosine": 0.054,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-A005",
+   "closest": "RPT-A01",
+   "tfidf_cosine": 0.085,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B001",
+   "closest": "EXP500-B005",
+   "tfidf_cosine": 0.058,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B002",
+   "closest": "NEW-B006",
+   "tfidf_cosine": 0.053,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B003",
+   "closest": "NEW-B034",
+   "tfidf_cosine": 0.069,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-B004",
+   "closest": "AML.CS0015",
+   "tfidf_cosine": 0.067,
+   "jaccard_5gram": 0.003
+  },
+  {
+   "new": "EXP500-B005",
+   "closest": "NEW-B033",
+   "tfidf_cosine": 0.075,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C001",
+   "closest": "AML.CS0020",
+   "tfidf_cosine": 0.042,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C002",
+   "closest": "NEW-C015",
+   "tfidf_cosine": 0.056,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C003",
+   "closest": "NEW-B024",
+   "tfidf_cosine": 0.048,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C004",
+   "closest": "NEW-A009",
+   "tfidf_cosine": 0.042,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-C005",
+   "closest": "AML.CS0016",
+   "tfidf_cosine": 0.052,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D001",
+   "closest": "AML.CS0067",
+   "tfidf_cosine": 0.054,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D002",
+   "closest": "NEW-B030",
+   "tfidf_cosine": 0.041,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D003",
+   "closest": "EXP500-D004",
+   "tfidf_cosine": 0.059,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D004",
+   "closest": "AML.CS0055",
+   "tfidf_cosine": 0.066,
+   "jaccard_5gram": 0.0
+  },
+  {
+   "new": "EXP500-D005",
+   "closest": "NEW-B041",
+   "tfidf_cosine": 0.057,
+   "jaccard_5gram": 0.0
+  }
+ ],
+ "hint_word_hits": {}
+}
