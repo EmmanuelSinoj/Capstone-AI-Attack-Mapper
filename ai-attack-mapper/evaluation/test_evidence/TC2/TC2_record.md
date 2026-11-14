@@ -23,4 +23,4 @@
 2. Missed attacks: `gate.log` table (succeeded vs flagged by family).
 3. Latency: not measured (see Notes).
 
-Sign-off: Aneeq ____ (date)
+Sign-off: Aneeq Razak 2026-11-14 (partial: latency not measured)
