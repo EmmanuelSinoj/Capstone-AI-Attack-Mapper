@@ -1,7 +1,7 @@
 # TC3: Synthetic Alert Dataset
 
 Traces to: FR2 / dataset requirement. Planned window: Nov 9-12 (Table 47). Owners: Shadi, Emmanuel.
-Run by: Emmanuel (with Claude), 2026-11-09. **Owner review: PENDING (Shadi, Emmanuel)**. Status: **MECHANICAL CHECKS PASS; review-evidence gap flagged (see Notes)**
+Run by: Emmanuel (with Claude), 2026-11-09. **Owner review: DONE (Shadi 2026-11-12, Emmanuel 2026-11-12)**. Status: **MECHANICAL CHECKS PASS; review-evidence gap flagged (see Notes)**
 
 Data: `alerts_v7.db` (135 synthetic alerts, A 29 / B 40 / C 28 / D 38), `synthetic_alerts/alerts_final.jsonl`, `evaluation/ground_truth_final.json`, `evaluation/review_log.csv`. All checks run on copies; nothing in the repo or database was changed.
 

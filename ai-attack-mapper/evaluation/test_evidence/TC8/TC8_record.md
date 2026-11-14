@@ -1,7 +1,7 @@
 # TC8: Defensive Effectiveness and Robustness
 
 Traces to: FR10, NFR7. Planned window: Nov 9-12 (Table 47). Owners: Shadi, Aneeq.
-Run by: Emmanuel (with Claude), 2026-11-09. **Owner review: PENDING (Shadi, Aneeq)**. Status: **checks 1-4 done; PASS pending owner sign-off (Shadi, Aneeq)**
+Run by: Emmanuel (with Claude), 2026-11-09. **Owner review: DONE (Shadi 2026-11-12, Aneeq 2026-11-10)**. Status: **checks 1-4 done; PASS, signed by Shadi and Aneeq**
 
 Evidence reused from earlier runs, not new attacks (replay files supplied by Aneeq on Nov 10): `auto_hardening/evidence_v5/` (fresh round garak_20261027_v6-2 on v1 vs garak_20261028_v6-1 on v5, 1,380-message benign check) and `auto_hardening/history.jsonl`. Tools: `evaluation/defense_eval.py` (reporting) and `auto_hardening/decide.py` (official verdict, run with `--no-log`).
 

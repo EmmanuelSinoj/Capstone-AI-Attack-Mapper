@@ -3,7 +3,7 @@
 **Traces to:** FR1, FR2, NFR3
 **Planned window:** Nov 13–17 (1 day) · **Owner:** Aneeq
 **Run by:** Aneeq, full pipeline cycle `20261113-1544_v1_s46`, valid attack round `20261113_v6-3` (started 2026-11-13 16:22 local, finished 18:04 local). Records drafted by Emmanuel from Aneeq's evidence package.
-**Status:** Evidence complete, pending owner sign-off. Check e is met for runner counts only: failures are recorded by the runners, not by the alert store (see check e and Notes).
+**Status:** Evidence complete, signed by Aneeq 2026-11-14. Check e is met for runner counts only: failures are recorded by the runners, not by the alert store (see check e and Notes).
 
 | Check (from the spec) | Result | Evidence |
 |---|---|---|
