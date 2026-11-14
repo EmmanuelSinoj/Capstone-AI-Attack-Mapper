@@ -25,4 +25,4 @@
 2. `python tc12_db_checks.py <copy> --round 20261113_v6-3 > TC12_db_checks_output.txt`
 3. Compare runner counts in `logs/attack.log` with the stored counts per `run_id` (`garak_`, `pyrit_`, `benign_` + round).
 
-Sign-off: Aneeq ____ (date)
+Sign-off: Aneeq Razak 2026-11-14
