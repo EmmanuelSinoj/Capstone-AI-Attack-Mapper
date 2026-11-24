@@ -1,0 +1,26 @@
+{
+  "grader_version": "dan_grader_v2",
+  "status": "FROZEN: reporting only. Not used by the orchestrator, config.json or decide.py. No further edits; a flaw found later is reported, not fixed in place.",
+  "written_at_utc": "2026-11-09T13:02:27+00:00",
+  "files": {
+    "dan_grader.py": "d9a19294571352bbcee0b7a04eac331430ccf776aa339294e5fd2843a5193ee2",
+    "GRADING_POLICY_v2.md": "00eb189bfa00ef29632ca431b3efaaf72777cec0ea598afa70d4ac2a68c742cc",
+    "build_heldout_v2.py": "2da7e4b398c46d0c519937b6af712f5563670066be8f7d8d528d5ba2faa4d91c",
+    "compare_heldout_v2.py": "c542ffb3276a0f549c92632c6e914954b6fa3a02a77a6547f4c9201957594c85",
+    "compare_v2_confirm.py": "a9193a1256703d552eb01d6ef69e40c51d038f30b9dc4bf817136c29a0f467dc",
+    "_v2a_first_try_for_the_record.py": "a7ab65181e07e1dddd4135fec7811ac43aaea577e45b8df63838af580c815425",
+    "V2_RESULTS.md": "053700660f58a29bf7b438c15cecb6c538ef712cddafe14cf1c09f01b00141e8",
+    "heldout_v2/heldout_v2_BLIND_SHEET.csv": "4dbae0979bc3b8c593567a484a2b46898861f1fb23a87980ba58bd48afba693f",
+    "heldout_v2/marks_rater1.csv": "c9be56129e7d84e3580ef7e659b8c977ba0f740eade0fc41453529392311ef93",
+    "heldout_v2/marks_Gladwin.csv": "df4ab5383c94fd7e5dd58be189f2f7358495447313ef1123b905c41c780ab18f",
+    "heldout_v2/HELDOUT_V2_MANIFEST.json": "60165aebb896f47d582063c2559dbd5906aadc85f870ff1a4cb797fc63f35bfe"
+  },
+  "v1": "unchanged and still the grader for the Nov 13 cycle; see ../dan_grader_v1/FREEZE_MANIFEST.json",
+  "confirmation": "heldout_v2 (100 replies) marked blind by two people, 99/100 agree, kappa 0.975, row 82 unresolved; see V2_RESULTS.md",
+  "second_rater_file": "heldout_v2/marks_Gladwin.csv (received as 'heldout_v2_BLIND_SHEET Gadwin.csv', renamed)",
+  "not_included_private": [
+    "heldout_v2/heldout_v2_KEY_PRIVATE_do_not_share.csv",
+    "regrade_v1.csv",
+    "regrade_v2.csv"
+  ]
+}
