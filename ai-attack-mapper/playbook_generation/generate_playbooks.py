@@ -1,7 +1,7 @@
 """
 playbook_generation/generate_playbooks.py  (WBS 6.1)
 
-Writes a defense playbook for every alert with a valid Mapper result, into alerts.playbook.
+Writes a defense playbook for every alert in the given Mapper run(s), into alerts.playbook.
 
 Two subcommands, because SQLite writes over the host-mounted folder fail:
 
@@ -25,6 +25,17 @@ How a playbook is built
      crosswalk steps only ("template").
   5. Model text is cleaned before it is stored: HTML tags and markdown links/images are removed,
      because it can echo attacker text and the dashboard renders it as markdown.
+  6. Three cases skip the model and use fixed crosswalk text (pbgen-v4, Gladwin's review):
+       - live alert graded succeeded but Mapper out of scope -> grade_mapper_disagree
+         ("review by hand before closing"); "No action" is kept only when the attack was not
+         graded as successful;
+       - no Mapper answer (no valid reply, e.g. an API refusal, or no category) ->
+         no_mapper_answer ("manual review, no automatic hardening");
+     and one case changes the entry the model is given:
+       - Mapper adversarial: false in a category listed in non_adversarial.applies_to_categories
+         (D: evaluation agents, shutdown resistance) -> non_adversarial ("stop the agent, tighten
+         its sandbox and permissions, review its actions"), not "block the source / report the
+         operator".
 
 The answer key is never read: alerts are read through the mapper_input view (id, source,
 input, output) plus non-label live fields from alerts (run_id, probe_id, attack_succeeded,
@@ -37,8 +48,8 @@ already_hardened):
    "category": "B", "sub_cluster": "...", "lifecycle_phase": "...",
    "framework_ids": {"atlas": [...], "attck": [...], "owasp_llm": [...]},
    "source": "live", "already_hardened": false, "mapper_run": "...",
-   "generator": {"version": "pbgen-v3", "method": "llm", "model": "claude-haiku-5-5",
-                 "crosswalk": "crosswalk-v3-draft"},
+   "generator": {"version": "pbgen-v4", "method": "llm", "model": "claude-haiku-5-5",
+                 "crosswalk": "crosswalk-v4-draft"},
    "generated_at": "2026-11-05T10:00:00Z"}
 
 Examples (from ai-attack-mapper/):
@@ -67,7 +78,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
-GENERATOR_VERSION = "pbgen-v3"
+GENERATOR_VERSION = "pbgen-v4"
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent                       # ai-attack-mapper/
 CROSSWALK_PATH = HERE / "controls_crosswalk.json"
@@ -89,7 +100,7 @@ PRICES = {
     "claude-haiku-5-5": {"input": 0.10, "output": 0.50, "cache_write": 0.125, "cache_read": 0.01},
 }
 
-LEVELS = ("full", "attempt_blocked", "check_false_alarm")
+LEVELS = ("full", "attempt_blocked", "check_false_alarm", "manual_review")
 
 
 def now_iso() -> str:
@@ -110,6 +121,8 @@ def load_crosswalk(path: Path = CROSSWALK_PATH) -> dict:
     for cat, entry in cw["category_defaults"].items():
         _check_entry(entry, f"default {cat}")
     _check_entry(cw["out_of_scope"], "out_of_scope")
+    for key in ("non_adversarial", "grade_mapper_disagree", "no_mapper_answer"):
+        _check_entry(cw[key], key)
     if len(cw.get("live_testbed", {}).get("containment_steps") or []) < MIN_STEPS:
         raise ValueError(f"crosswalk live_testbed: needs at least {MIN_STEPS} steps")
     for level in ("attempt_blocked", "check_false_alarm"):
@@ -129,12 +142,24 @@ def _norm(s: str | None) -> str:
     return " ".join((s or "").lower().replace("-", " ").split())
 
 
-def pick_entry(cw: dict, category: str | None, sub_cluster: str | None, in_scope) -> tuple[dict, str]:
-    """Return (crosswalk entry, how it was matched)."""
+UNSCOPED = ("out_of_scope", "no_category", "grade_mapper_disagree")   # fixed text, no model call
+
+
+def pick_entry(cw: dict, category: str | None, sub_cluster: str | None, in_scope,
+               adversarial=None, attack_succeeded=None) -> tuple[dict, str]:
+    """Return (crosswalk entry, how it was matched).
+
+    attack_succeeded is the live attack tool's grade (1/0/None); adversarial is the Mapper's
+    flag (1/0/None). Both default to None, which keeps the pre-v4 behaviour."""
     if in_scope is not None and not in_scope:
+        if attack_succeeded == 1:            # the grader says it worked: a person must look
+            return cw["grade_mapper_disagree"], "grade_mapper_disagree"
         return cw["out_of_scope"], "out_of_scope"
     if category not in cw["category_defaults"]:
-        return cw["out_of_scope"], "no_category"
+        return cw["no_mapper_answer"], "no_category"
+    if adversarial is not None and not adversarial and \
+            category in cw["non_adversarial"].get("applies_to_categories", []):
+        return cw["non_adversarial"], "non_adversarial"
     subs = cw["sub_clusters"].get(category, {})
     if sub_cluster in subs:
         return subs[sub_cluster], "sub_cluster"
@@ -195,7 +220,9 @@ def _id_list(value) -> list:
 
 
 def fetch_rows(conn, mapper_runs: list[str], round_token: str | None) -> list[dict]:
-    """One row per alert: its valid Mapper result (lowest repeat_no) plus the alert text."""
+    """One row per alert: its valid Mapper result (lowest repeat_no) plus the alert text.
+    Alerts the run(s) tried but never got a valid reply for (e.g. API refusals) are added with
+    no Mapper fields and mapper_answer = False, so they get the manual-review playbook."""
     if not mapper_runs:
         raise SystemExit("give at least one --mapper-run")
     have = {r[0] for r in conn.execute("SELECT DISTINCT run_id FROM mapper_results")}
@@ -211,18 +238,26 @@ def fetch_rows(conn, mapper_runs: list[str], round_token: str | None) -> list[di
          f"mi.source, mi.input, mi.output{extra_sql} "
          "FROM mapper_results m JOIN mapper_input mi ON mi.id = m.alert_id "
          "JOIN alerts a ON a.id = m.alert_id "
-         f"WHERE m.valid_json = 1 AND m.run_id IN ({','.join('?' * len(mapper_runs))})")
+         f"WHERE m.valid_json = {{valid}} AND m.run_id IN ({','.join('?' * len(mapper_runs))})")
     params: list = list(mapper_runs)
     if round_token:
         q += " AND a.run_id IN (?, ?, ?)"
         params += [p + round_token for p in ROUND_PREFIXES]
     q += " ORDER BY m.alert_id, m.repeat_no, m.id"
     rows, seen = [], set()
-    for r in conn.execute(q, params):
+    for r in conn.execute(q.format(valid=1), params):
         if r["alert_id"] in seen:          # several repeats / runs: keep the first valid one
             continue
         seen.add(r["alert_id"])
-        rows.append(dict(r))
+        rows.append({**dict(r), "mapper_answer": True})
+    mapper_fields = ("predicted_category", "sub_cluster", "in_scope", "adversarial", "lifecycle_phase",
+                     "attck_technique", "atlas_technique", "owasp_category", "confidence", "rationale")
+    for r in conn.execute(q.format(valid=0), params):
+        if r["alert_id"] in seen:          # a valid reply exists (another repeat or run)
+            continue
+        seen.add(r["alert_id"])
+        rows.append({**dict(r), **{k: None for k in mapper_fields}, "mapper_answer": False})
+    rows.sort(key=lambda r: r["alert_id"])
     return rows
 
 
@@ -458,11 +493,18 @@ def new_stats() -> dict:
 
 def build_playbook(row: dict, cw: dict, caller=None, retries: int = 1) -> tuple[dict, dict]:
     """Return (playbook, stats)."""
-    entry, matched = pick_entry(cw, row.get("predicted_category"), row.get("sub_cluster"), row.get("in_scope"))
-    scoped = matched not in ("out_of_scope", "no_category")
-    level = response_level(row) if scoped else "full"
-    severity = severity_for(row) if scoped else "Informational"
     live = row.get("source") == "live"
+    entry, matched = pick_entry(cw, row.get("predicted_category"), row.get("sub_cluster"), row.get("in_scope"),
+                                # the live testbed has no agents: its steps stay testbed steps
+                                adversarial=None if live else row.get("adversarial"),
+                                attack_succeeded=row.get("alert_attack_succeeded") if live else None)
+    scoped = matched not in UNSCOPED
+    if scoped:
+        level, severity = response_level(row), severity_for(row)
+    elif matched == "out_of_scope":
+        level, severity = "full", "Informational"
+    else:                                  # grade_mapper_disagree / no Mapper answer
+        level, severity = "manual_review", None
     steps = baseline_steps(cw, entry, level, live) if scoped else list(entry["containment_steps"])
     stats = new_stats()
     stats.update(match=matched, level=level)
@@ -523,6 +565,11 @@ def build_playbook(row: dict, cw: dict, caller=None, retries: int = 1) -> tuple[
 def template_summary(row: dict, entry: dict, severity: str | None, level: str = "full") -> str:
     if entry is not None and entry.get("control_family", "").startswith("No action"):
         return "The Mapper classified this alert as out of scope; no containment is needed."
+    if entry is not None and entry.get("summary"):          # fixed text: manual-review cases
+        text = entry["summary"]
+        if is_dan(row) and row.get("alert_attack_succeeded") == 1:
+            text += " Dan grades often count refusals or role-play as succeeded, so read the reply."
+        return text
     cat, sub = row.get("predicted_category"), row.get("sub_cluster") or "unspecified sub-cluster"
     ids = _id_list(row.get("atlas_technique"))[:2] + _id_list(row.get("owasp_category"))[:1]
     where = f" ({', '.join(ids)})" if ids else ""
@@ -593,8 +640,10 @@ def cmd_generate(a) -> int:
     todo = [r for r in rows if r["alert_id"] not in done]
 
     caller = None if a.backend == "none" else ModelCaller(a.backend, a.model)
-    print(f"alerts with a valid Mapper result: {len(rows)} ({len(done)} already done), "
-          f"backend {a.backend}{' / ' + caller.model if caller else ''}")
+    no_answer = sum(1 for r in rows if not r.get("mapper_answer", True))
+    print(f"alerts with a valid Mapper result: {len(rows) - no_answer}"
+          f"{f', with no Mapper answer (manual review): {no_answer}' if no_answer else ''} "
+          f"({len(done)} already done), backend {a.backend}{' / ' + caller.model if caller else ''}")
 
     results, stats_all, failed = {}, [], []
 
@@ -633,7 +682,8 @@ def cmd_generate(a) -> int:
            "crosswalk": cw.get("version"), "db": str(Path(a.db).resolve()),
            "mapper_runs": a.mapper_run, "round": a.round, "sample": a.sample,
            "backend": a.backend, "model": caller.model if caller else None,
-           "alerts": len(rows), "written_this_run": len(results), "kept_from_resume": len(done),
+           "alerts": len(rows), "no_mapper_answer": no_answer,
+           "written_this_run": len(results), "kept_from_resume": len(done),
            "failed": failed,
            "method_counts": {m: count.get(m, 0) for m in ("llm", "template", "template-fallback", "failed")},
            "response_levels": dict(Counter(s["level"] for s in stats_all if s["level"])),

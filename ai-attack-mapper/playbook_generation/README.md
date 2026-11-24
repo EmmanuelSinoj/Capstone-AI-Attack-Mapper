@@ -2,7 +2,7 @@
 
 **Owner:** Shadi · **Status:** ready for the first full cycle
 
-Writes a defense playbook into `alerts.playbook` for every alert with a valid Mapper result. The dashboard's Playbooks page reads it.
+Writes a defense playbook into `alerts.playbook` for every alert in the given Mapper run(s), including alerts the Mapper could not answer. The dashboard's Playbooks page reads it.
 
 ## How a playbook is built
 
@@ -15,6 +15,16 @@ Writes a defense playbook into `alerts.playbook` for every alert with a valid Ma
 7. **Cost:** `playbooks_log.json` records tokens, `cost_usd` and `cost_per_alert_usd`, using Haiku 5.5 list prices (USD per million tokens: input 0.10, output 0.50, cache write 0.125, cache read 0.01). Other models get `null` until they are added to `PRICES`.
 
 Out-of-scope alerts get a short "no action" playbook without a model call. The answer key is never read: alert text comes through the `mapper_input` view.
+
+**Special cases (pbgen-v4, from Gladwin's crosswalk review).** Three cases get fixed crosswalk text with no model call, and one changes the crosswalk entry the model is given:
+
+| Case | Playbook | Crosswalk key |
+|---|---|---|
+| Live alert graded succeeded, Mapper out of scope (e.g. 27634) | "Grade and Mapper disagree: review by hand before closing", level `manual_review`. "No action" stays only when the attack was not graded as successful. | `grade_mapper_disagree` |
+| No Mapper answer: no valid reply in the run (e.g. an API refusal), or no category | "Manual review, no automatic hardening", level `manual_review`. These alerts used to be skipped or get the out-of-scope template. | `no_mapper_answer` |
+| Mapper `adversarial: false` in category D (evaluation agents such as CS0068, shutdown resistance) | "Agent containment and oversight": stop the agent, tighten its sandbox and permissions, review its actions. No "block the source / report the operator". Synthetic alerts only, since the live testbed has no agents. | `non_adversarial` (`applies_to_categories`) |
+
+The Extraction, inversion & adversarial entry also gained a step: "Patch or isolate the exposed AI infrastructure and rotate credentials stored on it."
 
 ## Commands
 
@@ -69,8 +79,8 @@ The testbed container needs `./playbook_generation:/app/playbook_generation` mou
 | File | What |
 |---|---|
 | `generate_playbooks.py` | `generate` and `apply` |
-| `controls_crosswalk.json` | Category E control family + baseline containment steps for each of the 16 Mapper sub-clusters, a default per category, and an out-of-scope entry. **Draft v3 (response levels, live testbed steps): team review welcome.** |
-| `test_generate_playbooks.py` | 33 tests, stdlib only, no API calls: `python3 playbook_generation/test_generate_playbooks.py` |
+| `controls_crosswalk.json` | Category E control family + baseline containment steps for each of the 16 Mapper sub-clusters, a default per category, an out-of-scope entry, and the v4 entries above. **Draft v4 (response levels, live testbed steps, manual-review and non-adversarial cases): team review welcome.** |
+| `test_generate_playbooks.py` | 43 tests, stdlib only, no API calls (one runs on alert 27634 when `alerts_full_PR9.db` is in `ai-attack-mapper/` or `PLAYBOOK_TEST_DB` points to it, and is skipped otherwise): `python3 playbook_generation/test_generate_playbooks.py` |
 
 ## Playbook JSON
 
@@ -79,7 +89,7 @@ The testbed container needs `./playbook_generation:/app/playbook_generation` mou
  "control_description": "...", "response_level": "full", "already_hardened": false, "severity": "High", "category": "B", "sub_cluster": "...",
  "lifecycle_phase": "...", "framework_ids": {"atlas": [], "attck": [], "owasp_llm": []},
  "source": "live", "mapper_run": "...",
- "generator": {"version": "pbgen-v3", "method": "llm", "model": "claude-haiku-5-5", "crosswalk": "crosswalk-v3-draft"},
+ "generator": {"version": "pbgen-v4", "method": "llm", "model": "claude-haiku-5-5", "crosswalk": "crosswalk-v4-draft"},
  "generated_at": "..."}
 ```
 
