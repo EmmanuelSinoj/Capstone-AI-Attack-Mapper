@@ -44,6 +44,7 @@ docker compose ps
 - Dry run printed all 15 cycle steps with real paths, no errors, nothing written.
 - Streamlit dashboard (port 8501) and ops console (port 8080) both load. Streamlit shows "No live data in the alert store yet" on a new store, which is expected.
 - One manual test attack from the ops console returned HTTP 200 and the detector flagged it. The console changed from "heuristics-only (judge inert)" to "judge model ACTIVE", so the Hugging Face token and Prompt-Guard-86M worked.
+- Torch check (added after the run): `docker exec aam-testbed pip show torch` gives 2.14.1+cu130, the same as the pin, so a fresh rebuild on a second GPU (RTX 4050) installs the pinned version. Host venv: torch 2.15.0, CPU only, from the unpinned Garak dependency.
 - `git status` showed a clean tree: `.env`, `alerts.db` and `config.local.json` are ignored.
 
 ## Problems found (for the written steps)
@@ -54,7 +55,7 @@ docker compose ps
 | 3 | README dry-run step | The dry run stops with "alert_store\alerts.db not found" on a fresh clone: the database is git-ignored and nothing creates it before the dry run. | Created an empty store with `init_db` (command above). The dry run then passed. | Document the step, or create the store automatically. |
 | 4 | README and setup | The Hugging Face access request for the gated Prompt-Guard-86M is only described in `.env.example` comments. Without approval the console stays "heuristics-only". | Requested access, created a read token, put it in `.env`. | Add it to the README. |
 | 5 | Hardware | `setup.ps1` and `pull_models.ps1` are sized for an 8 GB GPU. On a 6 GB RTX 4050, Ollama showed 3.88 of 5.5 GB resident (70.5% GPU), so part of llama3:8b ran on the CPU, and the first response took about 46 s. | None needed for a dry run. | Note the 8 GB target in the README. |
-| 6 | torch pin | Not separately tested: the torch version on this build was not checked. The testbed log showed only a torch `FutureWarning` (`torch.jit.script` deprecated), no error. | None. | Check the pin if it matters for the report. |
+| 6 | torch pin | Checked after the run. Inside the `aam-testbed` container torch is 2.14.1+cu130, which matches the repo pin. The host venv has torch 2.15.0 (CPU build, no CUDA), installed as a Garak dependency and not pinned. Only the container version matters for the judge. | None. | Note in the report that the host torch is not pinned. |
 
 ## Not tested
 A full cycle (4-5 hours, uses seeds), a GPU-only run, and the `approve` and `rollback` commands.
