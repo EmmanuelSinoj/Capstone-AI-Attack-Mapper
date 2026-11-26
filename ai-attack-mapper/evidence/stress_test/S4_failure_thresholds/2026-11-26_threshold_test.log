@@ -1,0 +1,22 @@
+S4 failure thresholds | 2026-11-26 14:03 | Windows-10-10.0.26300-SP0 | Python 3.11.9
+limits from config.json: errors 5.0%, API refusals 10.0%
+
+PASS  A  4% errors (below limit): expected continues, got continues (errors 4, refused 0)
+PASS  B  5% errors (exactly at limit): expected continues, got continues (errors 5, refused 0)
+PASS  C  6% errors (above limit): expected STOPS, got STOPS (errors 6, refused 0)
+      message: 6 of 100 Mapper calls ended in an error (6.0%, limit 5.0%). Check logs/classify.log (API key, rate limits), then `resume --only classify`. (0 more were refused 
+PASS  D  10% refusals (exactly at limit): expected continues, got continues (errors 0, refused 10)
+PASS  E  11% refusals (above limit): expected STOPS, got STOPS (errors 0, refused 11)
+      message: 11 of 100 Mapper calls were refused by the API (11.0%, limit 10.0%): the gate would work from an incomplete set. Look at refused_calls.txt before going on. (0 e
+PASS  F  3% errors + 9% refusals (both below): expected continues, got continues (errors 3, refused 9)
+PASS  G  invalid key: every call fails (401): expected STOPS, got STOPS (errors 100, refused 0)
+      message: 100 of 100 Mapper calls ended in an error (100.0%, limit 5.0%). Check logs/classify.log (API key, rate limits), then `resume --only classify`. (0 more were refu
+PASS  H  rate limit on 20% of calls (429): expected STOPS, got STOPS (errors 20, refused 0)
+      message: 20 of 100 Mapper calls ended in an error (20.0%, limit 5.0%). Check logs/classify.log (API key, rate limits), then `resume --only classify`. (0 more were refuse
+PASS  I  broken JSON on 4% of calls: expected continues, got continues (errors 4, refused 0)
+PASS  J  small run: 1 refusal in 5 calls (20%): expected STOPS, got STOPS (errors 0, refused 1)
+      message: 1 of 5 Mapper calls were refused by the API (20.0%, limit 10.0%): the gate would work from an incomplete set. Look at refused_calls.txt before going on. (0 ende
+
+classification check: refusal text -> refused, 401 text -> ERROR
+
+RESULT: ALL PASS (10 cases)
