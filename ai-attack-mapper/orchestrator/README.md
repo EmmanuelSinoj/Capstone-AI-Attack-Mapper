@@ -16,11 +16,10 @@ Steps: attack, grade, classify, import, playbooks, gate, harden, verify_candidat
 
 ## Before the first real run
 
-1. **Machine settings** go in `orchestrator/config.local.json` (git-ignored; copy `config.local.example.json`). Its keys override `config.json`, so pulls never conflict:
-   - `root`: folder with `attack_generation/`, `auto_hardening/`, `testbed/` of the LIVE stack (e.g. `live_attack_path`); `compose_dir`: where `docker-compose.yml` is;
-   - `alert_store`: the folder docker-compose mounts at `/app/alert_store` (default `root/alert_store`); `mapper_dir`: the `mapper` package (default `root/mapper`);
-   - `python`: the venv Python that has Garak and PyRIT (`run_round.py` starts them with it).
-   They must point at the tree the running testbed writes to, or rounds and annotate use different databases. A wrong path stops the script at once.
+1. **Machine settings** (optional) go in `orchestrator/config.local.json` (git-ignored; copy `config.local.example.json`). Its keys override `config.json`, so pulls never conflict. In a normal clone you need only one key:
+   - `python`: the venv Python that has Garak and PyRIT (`run_round.py` starts them with it). Not needed if you run `run_cycle.py` with that venv's Python.
+   The folder keys default to the clone itself and should stay unset unless your layout differs: `root` (folder with `attack_generation/`, `auto_hardening/`, `testbed/`), `compose_dir` (where `docker-compose.yml` is), `alert_store` (the folder docker-compose mounts at `/app/alert_store`), `mapper_dir` (the `mapper` package). They must point at the tree the running testbed writes to, or rounds and annotate use different databases. A wrong path stops the script at once.
+   Before the first run, create the empty store once: `python -c "import sys; sys.path.insert(0,'alert_store'); from alert_store import init_db; init_db('alert_store/alerts.db')"` (run from `ai-attack-mapper`). `alerts.db` is git-ignored, so a fresh clone has none.
 2. `commands.classify` is set: Gladwin's live runner (`python -m mapper.pilot --db {mapper_db} run --backend claude --model claude-haiku-5-5 --split live --ids-file {ids_file}`). Just before it runs, the script makes `{mapper_db}` (`<cycle folder>/mapper_results.db`) as a backup-API copy of the alert store with `mapper_results` emptied, so the runner finds the alerts and the file holds exactly one run for the import. The runner prints `MAPPER_RUN_ID <id>`. Needs `ANTHROPIC_API_KEY` in `.env`.
 3. `commands.import` is already set: Aneeq's `import_mapper_results.py --expect-round <round> --apply` in the container (it checks the ids and backs up the alert store first).
 4. `commands.playbooks` and `commands.evaluate` can stay `null`; those steps are skipped and noted in the summary.

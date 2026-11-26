@@ -1,3 +1,5 @@
+> **Outdated.** This file describes the early scaffold (folders such as `live_attack_path/`, Sonnet 5 as the only Claude model). It does not match the current layout. For setup and how to run the system, use the root `README.md`; for the design, `docs/architecture.md`.
+
 # AI Attack Mapper
 
 Classifies AI-enabled cyberattacks against MITRE ATT&CK, MITRE ATLAS, and
