@@ -48,3 +48,6 @@ Output: `2026-11-26_invalid_key.log`. The real client raised `BackendError: Anth
 ## Notes
 - No code was changed. The test script is `s4_threshold_test.py` in this folder and can be re-run at any time.
 - A full cycle with a deliberately bad key was not run; the stop is shown by the real client error plus the threshold test.
+
+## Sign-off
+Run by and signed: Emmanuel, Date: 2026-11-26

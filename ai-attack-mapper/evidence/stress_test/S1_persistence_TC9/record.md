@@ -1,7 +1,7 @@
 # TC9: Persistence and recovery (stress scenario S1)
 
 Traces to: NFR (data is kept across restarts). Date run: 2026-11-24. Run by: Aneeq Razak.
-Status: DRAFT, all checks filled in. Not signed.
+Status: PASS, signed by Aneeq and Emmanuel 2026-11-26.
 
 ## What was tested
 Whether alerts, prompt versions and the stored models survive stopping and restarting the containers, with no re-download of models.
