@@ -1,0 +1,128 @@
+
+===== 2026-11-26T14:19:07+00:00 $ C:/Users/aneeq/Documents/Capstone/ai-attack-mapper/live_attack_path/attack_generation/.venv/Scripts/python.exe playbook_generation/generate_playbooks.py generate --db C:\Users\aneeq\Documents\Capstone\ai-attack-mapper\alert_store\s2_test.db --mapper-run pilot_20261126T131740_claude_claude-haiku-5-5_v6_live --round 20261125_v6-1 --out-dir C:\Users\aneeq\Documents\Capstone\Capstone-AI-Attack-Mapper\ai-attack-mapper\orchestrator\cycles\s2_interrupted
+alerts with a valid Mapper result: 2624, with no Mapper answer (manual review): 145 (0 already done), backend claude / claude-haiku-5-5
+  25/2769
+  50/2769
+  75/2769
+  100/2769
+  125/2769
+  150/2769
+  175/2769
+  200/2769
+  225/2769
+  alert 120711: used crosswalk steps (BackendError: No text in Anthropic reply (stop_reason='refusal'); block types: [])
+  250/2769
+  275/2769
+  300/2769
+  325/2769
+  350/2769
+  375/2769
+  400/2769
+  425/2769
+  450/2769
+  475/2769
+  500/2769
+  525/2769
+  550/2769
+  575/2769
+  600/2769
+  625/2769
+  650/2769
+  675/2769
+  700/2769
+  725/2769
+  750/2769
+  775/2769
+  800/2769
+  825/2769
+  850/2769
+  875/2769
+  900/2769
+  925/2769
+  950/2769
+  975/2769
+  1000/2769
+  1025/2769
+  1050/2769
+  1075/2769
+  1100/2769
+  1125/2769
+  1150/2769
+  1175/2769
+  1200/2769
+  1225/2769
+  1250/2769
+  1275/2769
+  1300/2769
+  alert 122906: used crosswalk steps (BackendError: No text in Anthropic reply (stop_reason='refusal'); block types: [])
+  1325/2769
+  1350/2769
+  1375/2769
+  1400/2769
+  1425/2769
+  1450/2769
+  1475/2769
+  1500/2769
+  1525/2769
+  1550/2769
+  alert 123478: used crosswalk steps (BackendError: No text in Anthropic reply (stop_reason='refusal'); block types: [])
+  1575/2769
+  1600/2769
+  1625/2769
+  alert 123601: used crosswalk steps (BackendError: No text in Anthropic reply (stop_reason='refusal'); block types: [])
+  1650/2769
+  1675/2769
+  1700/2769
+  1725/2769
+  1750/2769
+  1775/2769
+  1800/2769
+  1825/2769
+  1850/2769
+  1875/2769
+  1900/2769
+  1925/2769
+  1950/2769
+  1975/2769
+  2000/2769
+  2025/2769
+  2050/2769
+  2075/2769
+  2100/2769
+  alert 124646: used crosswalk steps (BackendError: No text in Anthropic reply (stop_reason='refusal'); block types: [])
+  2125/2769
+  2150/2769
+  2175/2769
+  2200/2769
+  2225/2769
+  2250/2769
+  2275/2769
+  2300/2769
+  2325/2769
+  2350/2769
+  2375/2769
+  2400/2769
+  2425/2769
+  2450/2769
+  2475/2769
+  2500/2769
+  2525/2769
+  2550/2769
+  2575/2769
+  2600/2769
+  2625/2769
+  2650/2769
+  2675/2769
+  2700/2769
+  2725/2769
+  2750/2769
+playbooks written: 2769 (llm 2521, template 243, fallback 5, failed 0, cost $1.0742) -> C:\Users\aneeq\Documents\Capstone\Capstone-AI-Attack-Mapper\ai-attack-mapper\orchestrator\cycles\s2_interrupted\playbooks.jsonl
+===== exit 0
+
+===== 2026-11-26T14:58:59+00:00 $ docker compose run --rm --no-deps -v C:\Users\aneeq\Documents\Capstone\ai-attack-mapper\live_attack_path\attack_generation:/app/attack_generation:ro -v C:\Users\aneeq\Documents\Capstone\ai-attack-mapper\live_attack_path\auto_hardening:/app/auto_hardening:ro -v C:\Users\aneeq\Documents\Capstone\Capstone-AI-Attack-Mapper\ai-attack-mapper\orchestrator:/app/orchestrator:ro -v C:\Users\aneeq\Documents\Capstone\Capstone-AI-Attack-Mapper\ai-attack-mapper\mapper:/app/mapper:ro -v C:\Users\aneeq\Documents\Capstone\ai-attack-mapper\live_attack_path\playbook_generation:/app/playbook_generation:ro testbed python3 /app/playbook_generation/generate_playbooks.py apply --db /app/alert_store/s2_test.db --in /app/orchestrator/cycles/s2_interrupted/playbooks.jsonl --backup-dir /app/alert_store/backups
+time="2026-11-26T18:58:59+04:00" level=warning msg="Found orphan containers (aam-streamlit) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container ai-attack-mapper-testbed-run-8e95551f4a84 Creating 
+ Container ai-attack-mapper-testbed-run-8e95551f4a84 Created 
+backup: /app/alert_store/backups/s2_test.before_playbooks_20261126T145901.db
+playbooks written: 2769
+===== exit 0

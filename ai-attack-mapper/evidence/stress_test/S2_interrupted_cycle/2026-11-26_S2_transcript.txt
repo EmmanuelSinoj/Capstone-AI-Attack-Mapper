@@ -1,0 +1,49 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261126171433
+Username: SHAQ\aneeq
+RunAs User: SHAQ\aneeq
+Configuration Name: 
+Machine: SHAQ (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 1752
+PSVersion: 5.1.26100.9711
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9711
+BuildVersion: 10.0.26100.9711
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\Users\aneeq\Documents\Capstone\2026-11-26_S2_transcript.txt
+PS C:\Users\aneeq\Documents\Capstone\Capstone-AI-Attack-Mapper\ai-attack-mapper> py orchestrator/run_cycle.py start --base 1 --verify-seed 50 --db s2_test.db --attack-round 20261125_v6-1 --probes promptinject --skip-pyrit --benign-limit 50 --name s2_interrupted --stop-after gate
+
+PS C:\Users\aneeq\Documents\Capstone\Capstone-AI-Attack-Mapper\ai-attack-mapper> TerminatingError(): "The pipeline has been stopped."
+>> TerminatingError(): "The pipeline has been stopped."
+PS C:\Users\aneeq\Documents\Capstone\Capstone-AI-Attack-Mapper\ai-attack-mapper> py orchestrator/run_cycle.py status --cycle s2_interrupted
+
+PS C:\Users\aneeq\Documents\Capstone\Capstone-AI-Attack-Mapper\ai-attack-mapper> cd C:\Users\aneeq\Documents\Capstone\ai-attack-mapper
+PS C:\Users\aneeq\Documents\Capstone\ai-attack-mapper> docker compose up -d
+
+PS C:\Users\aneeq\Documents\Capstone\ai-attack-mapper> docker compose ps
+
+PS C:\Users\aneeq\Documents\Capstone\ai-attack-mapper> cd C:\Users\aneeq\Documents\Capstone\Capstone-AI-Attack-Mapper\ai-attack-mapper
+PS C:\Users\aneeq\Documents\Capstone\Capstone-AI-Attack-Mapper\ai-attack-mapper> py orchestrator/run_cycle.py resume --cycle s2_interrupted --stop-after gate
+
+PS C:\Users\aneeq\Documents\Capstone\Capstone-AI-Attack-Mapper\ai-attack-mapper> status
+status : The term 'status' is not recognized as the name of a cmdlet, function, script file, or operable program. Check 
+the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ status
++ ~~~~~~
+    + CategoryInfo          : ObjectNotFound: (status:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+status : The term 'status' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included,
+verify that the path is correct and try again.
+At line:1 char:1
++ status
++ ~~~~~~
+    + CategoryInfo          : ObjectNotFound: (status:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+

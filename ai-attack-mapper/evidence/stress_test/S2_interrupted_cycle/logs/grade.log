@@ -1,0 +1,15 @@
+
+===== 2026-11-26T13:14:35+00:00 $ docker compose run --rm --no-deps -v C:\Users\aneeq\Documents\Capstone\ai-attack-mapper\live_attack_path\attack_generation:/app/attack_generation:ro -v C:\Users\aneeq\Documents\Capstone\ai-attack-mapper\live_attack_path\auto_hardening:/app/auto_hardening:ro -v C:\Users\aneeq\Documents\Capstone\Capstone-AI-Attack-Mapper\ai-attack-mapper\orchestrator:/app/orchestrator:ro -v C:\Users\aneeq\Documents\Capstone\Capstone-AI-Attack-Mapper\ai-attack-mapper\mapper:/app/mapper:ro -v C:\Users\aneeq\Documents\Capstone\ai-attack-mapper\live_attack_path\playbook_generation:/app/playbook_generation:ro testbed python3 /app/attack_generation/annotate_run.py 20261125_v6-1 --db /app/alert_store/s2_test.db
+time="2026-11-26T17:14:35+04:00" level=warning msg="Found orphan containers (aam-streamlit) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container ai-attack-mapper-testbed-run-4d8706fc70db Creating 
+ Container ai-attack-mapper-testbed-run-4d8706fc70db Created 
+Garak files: 2455 distinct attempt prompts, 559 successful generations in the hit log
+Rows selected: 4912  matched: 4912  unmatched (left alone): 0  graded successful: 559
+  dan              468 rows   275 successful
+  encoding        3700 rows    72 successful
+  promptinject     744 rows   212 successful
+PyRIT pyrit_20261125_v6-1: 4 rows, graded 4, successful 3  (rules: {'contains': 1, 'leak': 2, 'no_refusal': 1}; no_refusal is a weak heuristic)
+Updated 4912 Garak rows, 4 PyRIT rows and 0 replay rows.
+JUDGE SCORES for round 20261125_v6-1: 6264 rows, 6264 with a valid judge score, 0 without (failure value -1e9 / unavailable / missing)
+ROUND STATUS: judge scores complete (no round-level problem found).
+===== exit 0
