@@ -1,0 +1,5 @@
+﻿NAME            IMAGE                        COMMAND                  SERVICE     CREATED             STATUS                       PORTS
+aam-dashboard   ai-attack-mapper-dashboard   "uvicorn app:app --hΓÇª"   dashboard   40 minutes ago      Up 40 minutes                0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+aam-ollama      ollama/ollama:latest         "/bin/ollama serve"      ollama      About an hour ago   Up About an hour (healthy)   0.0.0.0:11434->11434/tcp, [::]:11434->11434/tcp
+aam-streamlit   ai-attack-mapper-streamlit   "streamlit run dashbΓÇª"   streamlit   40 minutes ago      Up 40 minutes                0.0.0.0:8501->8501/tcp, [::]:8501->8501/tcp
+aam-testbed     ai-attack-mapper-testbed     "uvicorn app:app --hΓÇª"   testbed     41 minutes ago      Up 40 minutes                0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
