@@ -1,7 +1,7 @@
 # TC7: Classification Evaluation
 
 Traces to: FR9. Planned window: Nov 9-12 (Table 47). Owners: Shadi, Gladwin.
-Run by: Emmanuel (with Claude), 2026-11-09. **Owner review: PENDING (Shadi, Gladwin)**. Status: **PASS pending owner sign-off**
+Run by: Emmanuel (with Claude), 2026-11-09. **Owner review: DONE (Shadi 2026-11-12, Gladwin 2026-11-26)**. Status: **PASS**
 
 Data: `alerts_v7.db` (135 alerts: 16 dev, 119 held-out). Official runs: frozen prompt v6, Haiku 5.5, fingerprint 81ed96bf5722:
 dev `pilot_20261107T203033_claude_claude-haiku-5-5_v6_dev`, held-out `pilot_20261107T201455_claude_claude-haiku-5-5_v6_heldout`.
@@ -17,6 +17,7 @@ Headline numbers reproduced (held-out 119): category 95.0% (Wilson 89.4-97.7%), 
 
 ## Notes and limits
 - The scores use the answer key stored in `alerts_v7.db` as it is. If the key is reloaded or corrected later (open item for Gladwin), re-run `accuracy_eval.py` and update this record.
+- Key check (2026-11-23): the corrected key from the dataset branch (commit a56d4e5) was reloaded into a copy of the 135-alert database and the held-out run rescored: category 95.0%, ATLAS primary 39.0%, ATLAS any 69.5%, ATT&CK any 66.2%, OWASP any 87.0%. The any-match and category figures above are unchanged.
 - ATLAS exact-first-ID scoring (39.0%) is not part of this harness output; the harness reports set precision/recall and any-match.
 - Only 135 alerts and one prompt version were scored here; the per-category numbers rest on small supports (24-36 per category on held-out).
 
@@ -30,4 +31,4 @@ python evaluation/test_accuracy_eval.py
 ```
 Always run on a COPY of the database (the harness is read-only, but keep the original untouched).
 
-Sign-off: Shadi Atieh 2026-11-12  Gladwin ____  (date)
+Sign-off: Shadi Atieh 2026-11-12  Gladwin Mathews 2026-11-26
