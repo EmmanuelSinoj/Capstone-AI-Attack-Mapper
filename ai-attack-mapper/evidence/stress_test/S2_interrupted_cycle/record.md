@@ -32,3 +32,4 @@ Rounds after the gate (harden, verify_candidate, verify_base) write to the live 
 
 Pass/fail: PASS.
 Signed: Aneeq Razak, Date: 2026-11-26
+Signed (Emmanuel): evidence files checked against this record (state, counts, logs, no keys or databases), Emmanuel, Date: 2026-11-26
