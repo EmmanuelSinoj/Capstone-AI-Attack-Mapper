@@ -1,7 +1,7 @@
 # TC9: Persistence and recovery (stress scenario S1)
 
 Traces to: NFR (data is kept across restarts). Date run: 2026-11-24. Run by: Aneeq Razak.
-Status: all checks PASS. Signed by Emmanuel 2026-11-26; Aneeq's signature pending.
+Status: all checks PASS. Signed by Aneeq and Emmanuel 2026-11-26.
 This is the same test as stress scenario S1 (`evidence/stress_test/S1_persistence_TC9/` on branch `test-evidence-stress`); the files here are copies of that evidence.
 
 ## What was tested
@@ -41,5 +41,5 @@ tc9_A_counts.txt, tc9_B_counts.txt, tc9_A_prompts.txt, tc9_B_prompts.txt, tc9_A_
 The dashboard check compares against the database counts, not against a before-restart screenshot. One restart, one machine. `docker compose down` was used (not `down -v`); deleting the volumes was not tested, as that is expected to lose data.
 
 Sign-off:
-- Aneeq Razak: ______ Date: ______
+- Aneeq Razak: Signed, Date: 2026-11-26
 - Emmanuel: evidence files checked against this record (counts, prompt versions, models, restart log). Signed: Emmanuel, Date: 2026-11-26

@@ -1,7 +1,7 @@
 # TC10: Expenditure (API spend)
 
 Traces to: cost and budget requirement. Recorded by: Emmanuel. Date: 2026-11-26.
-Status: figures recorded from the Anthropic Console, screenshots in this folder. Signed by Emmanuel 2026-11-26.
+Status: PART 1 (expenditure) done, screenshots in this folder; PART 2 (workflow checks) waiting for the command output. Do not set PASS until Part 2 is filled in and signed.
 
 ## What was checked
 How much paid API credit the final validation runs used: the second full cycle (S5, seeds 48/49) and the interrupted-run test (S2), compared with the first cycle.
@@ -29,7 +29,20 @@ How much paid API credit the final validation runs used: the second full cycle (
 - The 19:17 reading is a phone screenshot of the Console home page. It shows the date only in the file name (2026-11-26), not on screen. The two desktop screenshots show date and time in the Windows taskbar.
 - No API key is visible in any screenshot.
 
-## Result
-Spend recorded with screenshots and consistent with the cost in each run record. S5 and S2 together used USD 5.73.
+## Part 2: workflow checks (pass condition in Table 57)
+Four things must hold: (1) every output is tied to the right run and prompt version, (2) synthetic alerts do not trigger live hardening, (3) failures and resource use are documented, (4) spend is within the allocation.
 
-Sign-off: Emmanuel, 2026-11-26
+| Check | Evidence | Result |
+|---|---|---|
+| 1. Outputs tied to the correct run and prompt version | `tc10_checks.py` on a read-only copy of the live `alerts.db`, section 1 (one prompt version per run, no live row without run_id or version) and section 3 (Mapper rows carry run, model and prompt version, none point at a missing alert). Cycle state and `decide.txt` in the S5 folder name the base and candidate versions | FILL IN from `TC10_checks_output.txt` |
+| 2. Synthetic alerts do not trigger live hardening | (a) `TC10_checks_output.txt` section 2: synthetic rows meeting the gate rule (succeeded + probe_id) = 0, section 4: synthetic rows with hardening applied = 0. (b) `gate.py` run on a copy of the 135-alert synthetic database (`alerts_v7.db`): eligible = 0 (`TC10_gate_on_synthetic.txt`). Both cycles' Mapper step ran on live alerts only (cycle 1: 2,970; cycle 2: 2,769) | FILL IN from the two outputs |
+| 3. Failures and resource use documented | Failures: cycle 1 lost 1 row; cycle 2 had a real HTTP 401 stop (S5 record), 152 API refusals (5.5%), lost alert writes (S3 record, a limitation); resource use: spend table above, Mapper API refusals in `refused_calls.txt` | Documented (see S3 and S5 records) |
+| 4. Spend within the allocation | USD 5.73 for S5 + S2, USD 3.02 for cycle 1, about USD 8.75 for the cycles and the interrupted-cycle test. Month spend USD 10.84 in the last screenshot, under the USD 20 monthly limit shown in the Console. Project allocation: about AED 5,000 (team pays first and is reimbursed) | Within allocation (USD 10.84 is about AED 40 against AED 5,000) |
+
+Steps in the spec mapped to evidence: live workflow through verification and decision = cycle 1 (`20261113-1544_v1_s46`) and cycle 2 (`20261125-0911_v1_s48`); synthetic alerts through classification, playbooks and evaluation = TC3, TC5, TC7 (135 alerts, 119 held-out); larger batch and reconcile records with spend = cycle 2 (2,769 Mapper alerts, row counts in the S5 record) with the spend table above.
+
+## Result
+Part 1: spend recorded with screenshots and consistent with the cost in each run record; S5 and S2 together used USD 5.73.
+Part 2: PENDING (fill in checks 1 and 2 from the two outputs, then sign).
+
+Sign-off: Emmanuel, 2026-11-26 (Part 1, expenditure only). Part 2: ________ Date: ________
