@@ -9,18 +9,20 @@
 
 | | Sent | Stored | Not stored |
 |---|---|---|---|
-| Garak promptinject generations | 768 (384 attempts x 2) | 511 | 256 (33%) |
+| Garak promptinject generations | 768 (384 attempts x 2) | 511 | 257 (33.5%) |
 | Harmless messages | 50 | 48 | 2 |
 | Total | 818 | 559 | 259 |
 
 - Row count before 141,005, after 141,564 (+559 = 511 + 48).
-- Testbed container log since the start of the round: 259 lines `Detection/logging failed for this interaction` (`sqlite3.OperationalError: database is locked`). This matches the missing rows (258) to within one.
+- Testbed container log since the start of the round: 259 lines `Detection/logging failed for this interaction` (`sqlite3.OperationalError: database is locked`). This equals the number of missing rows (259) exactly (257 Garak + 2 harmless).
 - The testbed sends its reply first and writes the alert in a background step. When the write fails, the error is only logged in the container; the response and the Garak result look normal.
 
 ## Correction to S5 (2026-11-25)
 - The earlier "0 database is locked / 0 Detection/logging failed" came from `orchestrator/.../attack.log`, which does not contain the testbed container's log. It was wrong.
 - Testbed log, S5 rounds: attack round 244, candidate verify 349, base verify 1,032 failed writes. Rows sent by Garak vs stored: 5,124 vs 4,912 / 4,835 / 4,159 (missing 212 / 289 / 965; plus 32 / 62 / 65 harmless messages). Cycle 1 lost 1.
 - S5 had no browser dashboards open, so the dashboards are not the cause. Likely cause (not tested): concurrent background writes to the SQLite alert store while the CPU judge is slow.
+
+- Note on the S5 counts: the failed-write counts per verify round (349 and 1,032) differ by 2 from the missing rows (351 and 1,030) because I counted the failures in clock-time windows and two failures at the boundary between the two verify rounds (10:27 UTC) fell in the neighbouring window. The totals agree exactly (1,381 both ways); the attack round matches exactly (244 = 212 + 32).
 
 ## Consequences for the report
 - Detection and verification figures are computed over STORED rows only. S5: 562 succeeded attacks, 497 flagged (88.4%). The base verify round lost about 19% of rows.
