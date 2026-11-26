@@ -31,4 +31,4 @@ Rounds after the gate (harden, verify_candidate, verify_base) write to the live 
 - Duration: about 1 h 45 min including the playbooks step (about 40 min).
 
 Pass/fail: PASS.
-Signed: ______ Date: ______
+Signed: Aneeq Razak, Date: 2026-11-26

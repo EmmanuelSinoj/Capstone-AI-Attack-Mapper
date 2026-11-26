@@ -30,4 +30,4 @@
 - `2026-11-26_S3_transcript.txt` (terminal), `2026-11-26_dashboards_during_round.png`, `2026-11-26_dashboards_after_round.png`.
 
 Pass/fail: row counts not right afterwards -> FAIL for "no lost alerts under load"; the dashboards stayed up (8080 showed "ALL SYSTEMS NOMINAL" at the end).
-Signed: ______ Date: ______
+Signed: Aneeq Razak, Date: 2026-11-26

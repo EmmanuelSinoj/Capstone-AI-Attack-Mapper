@@ -17,5 +17,5 @@
 
 ## Pass/fail
 Pass (cycle completed, verdict ACCEPT, nothing activated).
-Signed (Aneeq): ______ Date: ______
+Signed (Aneeq): Aneeq Razak, Date: 2026-11-26
 Signed (Emmanuel): evidence files checked against this record (verdict, counts, logs, no keys or databases), Emmanuel, Date: 2026-11-26
