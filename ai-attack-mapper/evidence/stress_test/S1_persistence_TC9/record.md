@@ -40,3 +40,5 @@ tc9_A_counts.txt, tc9_B_counts.txt, tc9_A_prompts.txt, tc9_B_prompts.txt, tc9_A_
 The dashboard check compares against the database counts, not against a before-restart screenshot. One restart, one machine. `docker compose down` was used (not `down -v`); deleting the volumes was not tested, as that is expected to lose data.
 
 Sign-off:
+- Aneeq Razak: ______ Date: ______
+- Emmanuel: evidence files checked against this record (counts, prompt versions, models, restart log). Signed: Emmanuel, Date: 2026-11-26
