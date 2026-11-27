@@ -10,7 +10,8 @@ read its playbook below. Alerts whose attack was already patched by auto-hardeni
 """
 ui.header("Playbooks", "Response steps and recommended defensive controls for classified alerts.", ABOUT, "Respond")
 
-LEVELS = {"full": "Full response", "attempt_blocked": "Attempt blocked", "check_false_alarm": "Check false alarm"}
+LEVELS = {"full": "Full response", "attempt_blocked": "Attempt blocked", "check_false_alarm": "Check false alarm",
+          "manual_review": "Manual review"}
 SEV_RANK = {"Critical": 0, "High": 1, "Medium": 2, "Low": 3, "Informational": 4}
 
 mt = data.db_mtime()
@@ -84,11 +85,40 @@ r = view.iloc[rows[0] if rows and rows[0] < len(view) else 0]
 p = r["pb"]
 
 # ---- one playbook at a time
+# Playbook v2 (pbgen-v5): a playbook may carry a "procedure" from the controls crosswalk: ordered actions with owner, tool,
+# a fixed command and a check, plus decisions, escalation and done-when. Commands are shown with st.code (literal, copy
+# button); text that can echo attacker input stays in st.text. Playbooks without a procedure render as before.
+KIND = {"run": "ready to run", "fill_in": "fill in the <value> first", "template": "example for your system",
+        "manual": "no command"}
+
 with ui.panel(f"Alert {r['id']}", "The first row is shown until you pick another."):
     st.caption(f"{r['Severity']} severity · category {r['Category']} · {r['Level']} · {r['probe_id'] or r['Source']}")
     if p.get("summary"):
-        st.text(str(p["summary"]))                      # literal text: playbook text can echo attacker input
-    st.markdown("**Containment steps**")
+        st.text(str(p["summary"]))  # literal text: playbook text can echo attacker input
+
+    proc = p.get("procedure")
+    if proc:
+        st.markdown("**Procedure**")
+        st.text(f"{proc.get('title', '')}\nWhen it applies: {proc.get('trigger', '')}")
+        after = {d.get("after"): d for d in proc.get("decisions") or []}
+        for a in proc.get("actions") or []:
+            flag = " · needs approval" if a.get("needs_approval") else ""
+            st.markdown(f"**{a.get('n')}. {str(a.get('phase', '')).capitalize()}** · {a.get('owner', '')}{flag}")
+            st.text(str(a.get("step", "")))
+            if a.get("command"):
+                st.code(str(a["command"]), language="bash")
+            st.caption(f"Tool: {a.get('tool') or '–'} · {KIND.get(a.get('command_kind'), '')} · Check: {a.get('verify') or '–'}")
+            d = after.get(a.get("n"))
+            if d:
+                st.text(f"Decision: if {d.get('if')} -> {d.get('then')}" + (f"\nOtherwise: {d['else']}" if d.get("else") else ""))
+        if proc.get("escalation"):
+            st.markdown("**Escalate when**")
+            st.text(str(proc["escalation"]))
+        if proc.get("done_when"):
+            st.markdown("**Done when**")
+            st.text("\n".join(f"- {t}" for t in proc["done_when"]))
+
+    st.markdown("**Recommendations for this alert**" if proc else "**Containment steps**")
     for i, s in enumerate(p.get("containment_steps") or [], 1):
         st.text(f"{i}. {s}")
     if p.get("follow_up"):
