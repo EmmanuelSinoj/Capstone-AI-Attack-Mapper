@@ -10,7 +10,7 @@ Branch: `test-evidence-stress`. Everything for the stress tests goes in this fol
 | S4_failure_thresholds | Invalid key, simulated refusals, error and refusal stops | Emmanuel |
 | S5_second_cycle_seeds_48_49 | Second full cycle, base v1 | Aneeq |
 | S6_clean_rebuild | Rebuild from the written steps only | Gladwin |
-| TC10_expenditure | Starting and ending API balance | Emmanuel |
+| (TC10, expenditure) | Kept with the test cases: `evaluation/test_evidence/TC10/` | Emmanuel |
 
 ## What to put in each folder
 - `record.md`: who ran it, date, machine (OS, GPU, RAM), commands run, result (pass/fail), and anything unexpected.
