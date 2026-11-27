@@ -87,7 +87,8 @@ p = r["pb"]
 # ---- one playbook at a time
 # Playbook v2 (pbgen-v5): a playbook may carry a "procedure" from the controls crosswalk: ordered actions with owner, tool,
 # a fixed command and a check, plus decisions, escalation and done-when. Commands are shown with st.code (literal, copy
-# button); text that can echo attacker input stays in st.text. Playbooks without a procedure render as before.
+# button); every value from the playbook goes through st.text or st.code, st.markdown only shows fixed labels.
+# check_playbook (generate and apply) also enforces the procedure's fixed vocabulary. Old playbooks render as before.
 KIND = {"run": "ready to run", "fill_in": "fill in the <value> first", "template": "example for your system",
         "manual": "no command"}
 
@@ -102,9 +103,9 @@ with ui.panel(f"Alert {r['id']}", "The first row is shown until you pick another
         st.text(f"{proc.get('title', '')}\nWhen it applies: {proc.get('trigger', '')}")
         after = {d.get("after"): d for d in proc.get("decisions") or []}
         for a in proc.get("actions") or []:
-            flag = " · needs approval" if a.get("needs_approval") else ""
-            st.markdown(f"**{a.get('n')}. {str(a.get('phase', '')).capitalize()}** · {a.get('owner', '')}{flag}")
-            st.text(str(a.get("step", "")))
+            flag = " · needs approval" if a.get("needs_approval") is True else ""
+            st.markdown(f"**Step {int(a.get('n') or 0)}**")  # markdown only for fixed labels; data goes through st.text
+            st.text(f"{str(a.get('phase', '')).capitalize()} · {a.get('owner', '')}{flag}\n{a.get('step', '')}")
             if a.get("command"):
                 st.code(str(a["command"]), language="bash")
             st.caption(f"Tool: {a.get('tool') or '–'} · {KIND.get(a.get('command_kind'), '')} · Check: {a.get('verify') or '–'}")
