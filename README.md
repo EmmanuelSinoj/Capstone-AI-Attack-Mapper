@@ -12,7 +12,7 @@ Two paths feed one shared alert store (SQLite):
 - **Live attack path** (prompt injection / jailbreak only): Garak and PyRIT attack a self-hosted testbed (Ollama); detection flags attacks on input and output; confirmed attacks are logged as alerts.
 - **Synthetic alert path** (the other four taxonomy categories): 135 human-reviewed alerts drawn from MITRE ATLAS case studies and the literature.
 
-The **Mapper** (prompt-based classifier, frozen prompt v6) assigns each alert a category, framework IDs (ATT&CK, ATLAS, OWASP LLM) and a severity. **Playbook generation** turns the result into a response. **Auto-hardening** proposes a stronger testbed system prompt and replays the frozen attack set against old and new versions. A human approves or rejects the candidate; nothing activates without approval.
+The **Mapper** (prompt-based classifier, frozen prompt v6) assigns each alert a category, framework IDs (ATT&CK, ATLAS, OWASP LLM) and a severity. **Playbook generation** turns the result into a response. (In the D3 report these are called recommendations; the code, dashboard and file names keep the word "playbook".) **Auto-hardening** proposes a stronger testbed system prompt and replays the frozen attack set against old and new versions. A human approves or rejects the candidate; nothing activates without approval.
 
 ## Results so far
 
@@ -84,7 +84,7 @@ python orchestrator/run_cycle.py rollback --cycle <cycle-name>
 
 A full cycle takes about 4 to 5 hours and stops before activation. Each seed can be used once (they are recorded in `orchestrator/seeds_used.json`). `orchestrator/config.local.json` is optional: copy `orchestrator/config.local.example.json` only if you run the script with a different Python than the venv that has Garak and PyRIT. The Mapper needs `ANTHROPIC_API_KEY` in `.env`; the testbed and detection run free on Ollama.
 
-The judge model (Prompt-Guard-86M) runs on GPU 0 by default; set `JUDGE_DEVICE=cpu` in `.env` to run it on the CPU. The Docker images set `PYTHONPATH=/app` themselves, so nothing needs to be set for the containers.
+The judge model (Prompt-Guard-86M) runs on GPU 0 by default; set `JUDGE_DEVICE=cpu` in `.env` to run it on the CPU. The Docker images set `PYTHONPATH=/app` themselves, so nothing needs to be set for the containers. On the host, real Garak runs (step 5 of a cycle) need `PYTHONPATH` set to the `ai-attack-mapper` folder of the clone (PowerShell: `$env:PYTHONPATH = "<clone>\ai-attack-mapper"`).
 
 The dashboard alone: `pip install -r dashboard_app/requirements.txt` then `streamlit run dashboard_app/app.py` (see `dashboard_app/README.md` for settings).
 
