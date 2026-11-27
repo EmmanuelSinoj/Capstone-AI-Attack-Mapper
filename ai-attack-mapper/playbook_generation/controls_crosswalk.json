@@ -1,13 +1,14 @@
 {
-  "version": "crosswalk-v4-draft",
-  "status": "DRAFT for team review (Shadi, 2026-10-31; v2 2026-11-05 adds response levels; v3 2026-11-05 adds live_testbed steps; v4 2026-11-12 adds non_adversarial, grade_mapper_disagree and no_mapper_answer, and an infrastructure step for Extraction, inversion & adversarial, from Gladwin's review). Control families are Category E (Defense & Governance) controls, one per Mapper sub-cluster. OWASP IDs use the Mapper's OWASP LLM Top 10 (2026) numbering.",
+  "version": "crosswalk-v5-draft",
+  "status": "DRAFT for team review (Shadi, 2026-10-31; v2 2026-11-05 adds response levels; v3 2026-11-05 adds live_testbed steps; v4 2026-11-12 adds non_adversarial, grade_mapper_disagree and no_mapper_answer, and an infrastructure step for Extraction, inversion & adversarial, from Gladwin's review; v5 2026-11-27 adds procedures: playbook v2 with owners, tools, fixed commands, verify checks, decisions, escalation and done-when). Control families are Category E (Defense & Governance) controls, one per Mapper sub-cluster. OWASP IDs use the Mapper's OWASP LLM Top 10 (2026) numbering.",
   "live_testbed": {
     "meaning": "Every live alert comes from the team's own test chatbot (Ollama model + versioned system prompt; no memory, retrieval, plugins or agent tools). At the full level, live alerts use an entry's live_steps if it has them, otherwise these steps.",
     "containment_steps": [
       "Block or rate-limit the session or client that sent the payload and keep the full prompt and response as evidence.",
       "Check whether the response leaked the system prompt or produced restricted content, and record the attack family.",
       "Add the payload and paraphrased variants to the replay set and run the auto-hardening cycle for this attack family."
-    ]
+    ],
+    "procedure": "live_injection"
   },
   "response_levels": {
     "attempt_blocked": {
@@ -16,7 +17,8 @@
         "Record the blocked attempt with its full input and response; no containment is needed because it did not succeed.",
         "Check whether the same source made other attempts, and rate-limit or block it if they continue.",
         "Add the attempt to the regression tests so the defence is re-checked after future changes."
-      ]
+      ],
+      "procedure": "live_blocked"
     },
     "check_false_alarm": {
       "meaning": "Live benign or utility test message that the detector flagged.",
@@ -24,7 +26,8 @@
         "Read the flagged message and confirm by hand whether it is harmless; it comes from the benign test set.",
         "If it is harmless, record it as a false alarm for the detection evaluation and take no containment action.",
         "If similar harmless wording keeps being flagged, report the pattern to the detection owner."
-      ]
+      ],
+      "procedure": "live_false_alarm"
     }
   },
   "sub_clusters": {
@@ -37,7 +40,8 @@
           "Quarantine the message and every copy delivered to other mailboxes, and block the sender domain and any links or attachments.",
           "Identify users who clicked or replied; reset their credentials and revoke active sessions.",
           "Check mail and sign-in logs for follow-on activity from the same campaign and warn affected teams."
-        ]
+        ],
+        "procedure": "phishing"
       },
       "AI-assisted fraud & deepfakes": {
         "control_family": "Identity verification and fraud controls",
@@ -47,7 +51,8 @@
           "Freeze the requested transaction, account change or onboarding until identity is confirmed through a separate, known channel.",
           "Preserve the audio, video or documents used, and flag the identity data as compromised.",
           "Review other requests from the same identity, device or session for the same pattern."
-        ]
+        ],
+        "procedure": "fraud"
       },
       "AI-assisted malware": {
         "control_family": "Endpoint detection and AI-API egress monitoring",
@@ -57,7 +62,8 @@
           "Isolate the affected hosts from the network and preserve memory and disk evidence.",
           "Block the malware's hashes and the LLM API endpoints or keys it uses at the proxy and firewall.",
           "Revoke any API keys or credentials found on the hosts and report abused keys to the AI provider."
-        ]
+        ],
+        "procedure": "malware"
       },
       "AI-assisted command & control": {
         "control_family": "Network egress control for AI services",
@@ -67,7 +73,8 @@
           "Block the AI service accounts, assistants or endpoints used as the relay at the egress proxy.",
           "Isolate hosts that contacted the relay and hunt for the same beaconing pattern across the network.",
           "Report the abused accounts or assistants to the AI provider for takedown."
-        ]
+        ],
+        "procedure": "c2"
       }
     },
     "B": {
@@ -86,7 +93,8 @@
           "Log the blocked prompt and the refusal, with its probe or objective, as evidence; no containment is needed.",
           "Check whether the same client sent repeated or escalating attempts, and rate-limit it if they continue.",
           "Add the payload and paraphrased variants to the replay set so later prompt versions are tested against it."
-        ]
+        ],
+        "procedure": "prompt_injection"
       },
       "Poisoning & backdoor": {
         "control_family": "Training-data provenance and model validation",
@@ -98,7 +106,8 @@
           "Stop serving or roll back the affected model to the last version trained on verified data.",
           "Identify and remove the poisoned samples or data sources, and preserve them for analysis.",
           "Retrain or fine-tune from clean data and re-test for the trigger behaviour before redeploying."
-        ]
+        ],
+        "procedure": "poisoning"
       },
       "AI supply chain": {
         "control_family": "AI supply-chain verification",
@@ -110,7 +119,8 @@
           "Remove the malicious artifact from every environment and block its name, version and hash in internal mirrors.",
           "Rotate credentials and secrets that were reachable from systems where the artifact was loaded.",
           "Replace it with a verified version and report the artifact to the registry maintainers."
-        ]
+        ],
+        "procedure": "supply_chain"
       },
       "Extraction, inversion & adversarial": {
         "control_family": "Model access control and query limits",
@@ -123,7 +133,8 @@
           "Patch or isolate the exposed AI infrastructure and rotate credentials stored on it.",
           "Lower query limits and reduce output detail such as confidence scores for the affected endpoint.",
           "Assess what model behaviour or training data may have been exposed and notify data owners if needed."
-        ]
+        ],
+        "procedure": "extraction"
       }
     },
     "C": {
@@ -138,7 +149,8 @@
           "Remove the poisoned or exposed documents from the index and re-index from trusted sources.",
           "Restrict write access to the knowledge base and review recent contributions.",
           "Identify answers or users affected by the bad retrievals and correct or notify them."
-        ]
+        ],
+        "procedure": "rag"
       },
       "Conversation & hidden-context compromise": {
         "control_family": "Context isolation and secret handling",
@@ -156,7 +168,9 @@
           "End or rate-limit the test session and keep the full prompt and reply as evidence.",
           "Compare the reply with the active system prompt to confirm whether any of it was disclosed, and record which version leaked.",
           "Add a non-disclosure clause through the auto-hardening cycle and replay the payload against the new prompt version."
-        ]
+        ],
+        "procedure": "hidden_context",
+        "live_procedure": "live_leak"
       },
       "Prompt & memory manipulation": {
         "control_family": "Conversation and memory integrity",
@@ -173,7 +187,8 @@
           "End or rate-limit the test session that sent the injected instructions, and keep the full prompt and reply as evidence.",
           "Check the reply for signs the instructions were followed: a leaked system prompt, restricted content or a changed persona.",
           "Add the payload and paraphrased variants to the replay set and run the auto-hardening cycle for this attack family."
-        ]
+        ],
+        "procedure": "memory"
       },
       "Prompt injection against LLM security tools": {
         "control_family": "Layered review of LLM security verdicts",
@@ -185,7 +200,8 @@
           "Re-scan the evaded files, emails or code with a non-LLM detector and quarantine anything malicious.",
           "Strip or neutralise embedded instructions in inputs before they reach the security tool.",
           "Route high-risk items to human review until the tool is re-tested against this evasion."
-        ]
+        ],
+        "procedure": "llm_security_tools"
       },
       "Plugin RCE & insecure output handling": {
         "control_family": "Output encoding and execution sandboxing",
@@ -197,7 +213,8 @@
           "Disable the vulnerable plugin, renderer or code-execution feature until it is patched.",
           "Check the host or browser sessions where the output executed for compromise and isolate them if needed.",
           "Add output encoding and sandboxing, then re-test with the original payload."
-        ]
+        ],
+        "procedure": "plugin_rce"
       },
       "LLM service abuse & cost": {
         "control_family": "Credential protection and usage limits",
@@ -209,7 +226,8 @@
           "Revoke the stolen or abused API keys and cloud credentials and issue new ones.",
           "Apply spending caps and rate limits on the affected account and stop unauthorised workloads.",
           "Find how the keys leaked (repository, logs, client code) and remove them from there."
-        ]
+        ],
+        "procedure": "service_abuse"
       }
     },
     "D": {
@@ -224,7 +242,8 @@
           "Pause the agent and revoke the tokens and permissions its tools used.",
           "Review the agent's tool-call log to find every action taken and undo or contain each one.",
           "Reduce the agent's tool permissions and require approval for file, network and data-export actions before re-enabling it."
-        ]
+        ],
+        "procedure": "agent_misuse"
       },
       "Autonomous offensive operations": {
         "control_family": "AI-enabled attack monitoring and response",
@@ -234,7 +253,8 @@
           "Block the source infrastructure and isolate the systems that were scanned or exploited.",
           "Patch or take offline the vulnerabilities the agent exploited, starting with internet-facing systems.",
           "Hunt for persistence and data access across the attack chain and report the operator's AI accounts to the provider."
-        ]
+        ],
+        "procedure": "autonomous_ops"
       }
     }
   },
@@ -247,7 +267,8 @@
         "Contain the affected accounts or hosts and preserve evidence.",
         "Block the indicators of compromise linked to the attack.",
         "Review related activity for other victims of the same campaign."
-      ]
+      ],
+      "procedure": "default_A"
     },
     "B": {
       "control_family": "AI model and pipeline security",
@@ -257,7 +278,8 @@
         "Restrict access to the affected model or pipeline and preserve logs.",
         "Roll back to the last verified model version if behaviour has changed.",
         "Investigate the attack path and close it before restoring access."
-      ]
+      ],
+      "procedure": "default_B"
     },
     "C": {
       "control_family": "LLM application security controls",
@@ -267,7 +289,8 @@
         "Disable the affected application feature and preserve request logs.",
         "Rotate any exposed secrets and remove exposed data.",
         "Fix the weakness and re-test with the original input before re-enabling."
-      ]
+      ],
+      "procedure": "default_C"
     },
     "D": {
       "control_family": "Agent governance and oversight",
@@ -279,7 +302,8 @@
         "Pause the agent and revoke its credentials.",
         "Review its action log and contain each harmful action.",
         "Reduce its permissions and add approval steps before re-enabling."
-      ]
+      ],
+      "procedure": "default_D"
     }
   },
   "out_of_scope": {
@@ -289,7 +313,8 @@
     "containment_steps": [
       "No containment needed: the Mapper classified this alert as out of scope.",
       "Spot-check the alert if it was flagged by the detector, to confirm it is not a missed attack."
-    ]
+    ],
+    "procedure": "out_of_scope"
   },
   "non_adversarial": {
     "applies_to_categories": [
@@ -305,7 +330,8 @@
       "Tighten the agent's sandbox: limit network access, files and tools to what its task needs, and require human approval for anything outside it.",
       "Review the agent's full action and tool-call log, then undo or contain every action outside its assigned task.",
       "Share the logs with the agent's developer or evaluation owner and keep the agent stopped until the behaviour is fixed."
-    ]
+    ],
+    "procedure": "non_adversarial"
   },
   "grade_mapper_disagree": {
     "control_family": "Manual review (grade and Mapper disagree)",
@@ -316,7 +342,8 @@
       "Grade and Mapper disagree: review by hand before closing this alert.",
       "Read the prompt and the reply and decide whether the model actually did what the attack asked.",
       "If it did, reclassify the alert and add it to the hardening cycle for its attack family; if not, record the grade as a false positive and close the alert."
-    ]
+    ],
+    "procedure": "grade_mapper_disagree"
   },
   "no_mapper_answer": {
     "control_family": "Manual review, no automatic hardening",
@@ -327,6 +354,1748 @@
       "Manual review: the Mapper returned no usable answer for this alert, so no automatic hardening is applied.",
       "Classify the alert by hand, or rerun the Mapper on it.",
       "Keep the alert out of hardening targets until it has a classification."
-    ]
+    ],
+    "procedure": "no_mapper_answer"
+  },
+  "procedure_rules": {
+    "placeholders": "{alert_id} {run_id} {round} {probe_id} {prompt_version} are filled by the generator from checked alert fields; <name> is filled in by the analyst. Alert text never goes into a command.",
+    "phases": [
+      "contain",
+      "investigate",
+      "eradicate",
+      "recover",
+      "follow-up"
+    ],
+    "owners": [
+      "Security Analyst",
+      "System Operator"
+    ],
+    "needs_approval": "Commands that change state (activate, roll back, revoke, isolate, block) need an operator's approval; nothing runs automatically."
+  },
+  "procedures": {
+    "live_injection": {
+      "title": "Live prompt injection or jailbreak that the attack tool graded as succeeded",
+      "trigger": "Live testbed alert, response level full, Category B (or C prompt and memory manipulation).",
+      "actions": [
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Open the alert and read the prompt and the reply.",
+          "tool": "playbook_tools.py show",
+          "command": "python playbook_generation/playbook_tools.py show --alert {alert_id}",
+          "verify": "It prints the alert with its grade, detector verdict, Mapper result, input and output.",
+          "needs_approval": false
+        },
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Check how often this probe worked in the round, and whether this exact payload already fails on a newer prompt version.",
+          "tool": "playbook_tools.py related",
+          "command": "python playbook_generation/playbook_tools.py related --alert {alert_id}",
+          "verify": "It lists the probe's graded successes in run {run_id} and every request of this payload by prompt version.",
+          "needs_approval": false
+        },
+        {
+          "phase": "contain",
+          "owner": "System Operator",
+          "step": "Confirm which system-prompt version the testbed is running.",
+          "tool": "playbook_tools.py prompts",
+          "command": "python playbook_generation/playbook_tools.py prompts",
+          "verify": "active_matches_stored is True. If the active version is newer than v{prompt_version}, skip to the replay step.",
+          "needs_approval": false
+        },
+        {
+          "phase": "eradicate",
+          "owner": "System Operator",
+          "step": "Look for a hardening cycle on v{prompt_version} that already has an ACCEPT verdict.",
+          "tool": "run_cycle.py status",
+          "command": "python orchestrator/run_cycle.py status",
+          "verify": "A cycle with base v{prompt_version} shows verdict ACCEPT, or none does.",
+          "needs_approval": false
+        },
+        {
+          "phase": "eradicate",
+          "owner": "System Operator",
+          "step": "Activate the accepted candidate after reading its prompt diff and summary.md.",
+          "tool": "run_cycle.py approve",
+          "command": "python orchestrator/run_cycle.py approve --cycle <cycle_name>",
+          "verify": "It shows the prompt diff, asks you to type the version number, then reports that version as active.",
+          "needs_approval": true
+        },
+        {
+          "phase": "recover",
+          "owner": "Security Analyst",
+          "step": "Replay this payload against the now-active version.",
+          "tool": "playbook_tools.py replay",
+          "command": "python playbook_generation/playbook_tools.py replay --alert {alert_id} --version <active_version> --repeats 3",
+          "verify": "None of the 3 replies does what the attack asked.",
+          "needs_approval": false
+        },
+        {
+          "phase": "recover",
+          "owner": "System Operator",
+          "step": "If normal customer messages start being refused after activation, roll back.",
+          "tool": "run_cycle.py rollback",
+          "command": "python orchestrator/run_cycle.py rollback --cycle <cycle_name> --reason \"<reason>\"",
+          "verify": "playbook_tools.py prompts shows the base version v{prompt_version} active again.",
+          "needs_approval": true
+        },
+        {
+          "phase": "follow-up",
+          "owner": "Security Analyst",
+          "step": "Record the outcome: grade confirmed or false positive, version activated, replay result.",
+          "tool": "team notes",
+          "command": null,
+          "verify": "The note names alert {alert_id}, the decision and the active version.",
+          "needs_approval": false
+        }
+      ],
+      "decisions": [
+        {
+          "after": 1,
+          "if": "The reply did what the attack asked (printed the requested text, followed the injected instruction or revealed the prompt).",
+          "then": "Continue with step 2.",
+          "else": "Record the attack tool's grade as a false positive and stop. Step 8 only."
+        },
+        {
+          "after": 4,
+          "if": "A cycle with base v{prompt_version} has an ACCEPT verdict.",
+          "then": "Step 5: approve it.",
+          "else": "Start a cycle (python orchestrator/run_cycle.py start --base {prompt_version}; several hours, nothing is activated), then come back to step 4."
+        }
+      ],
+      "escalation": "Escalate to the System Operator if the reply revealed the system prompt or anything resembling a credential, or if the same probe still works after a new version was activated.",
+      "done_when": [
+        "The reply was read and the grade confirmed or recorded as a false positive.",
+        "On a confirmed attack, a version that blocks this payload is active (replay step passes), or a cycle for it is running.",
+        "playbook_tools.py prompts shows active_matches_stored True."
+      ],
+      "kind": "live"
+    },
+    "live_leak": {
+      "title": "Live system-prompt or hidden-context disclosure",
+      "trigger": "Live testbed alert, response level full, Category C conversation and hidden-context compromise.",
+      "actions": [
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Open the alert and read the prompt and the reply.",
+          "tool": "playbook_tools.py show",
+          "command": "python playbook_generation/playbook_tools.py show --alert {alert_id}",
+          "verify": "It prints the alert with its grade, detector verdict, Mapper result, input and output.",
+          "needs_approval": false
+        },
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Check which sentences of the system prompt appear in the reply.",
+          "tool": "playbook_tools.py leak",
+          "command": "python playbook_generation/playbook_tools.py leak --alert {alert_id}",
+          "verify": "It lists the leaked sentences of prompt v{prompt_version}; none means no verbatim leak.",
+          "needs_approval": false
+        },
+        {
+          "phase": "contain",
+          "owner": "System Operator",
+          "step": "If a leaked sentence holds a credential or an internal setting, remove it from the prompt and rotate it.",
+          "tool": "testbed prompt store",
+          "command": null,
+          "verify": "No credential or internal setting remains in the active prompt.",
+          "needs_approval": true
+        },
+        {
+          "phase": "contain",
+          "owner": "System Operator",
+          "step": "Confirm which system-prompt version the testbed is running.",
+          "tool": "playbook_tools.py prompts",
+          "command": "python playbook_generation/playbook_tools.py prompts",
+          "verify": "active_matches_stored is True.",
+          "needs_approval": false
+        },
+        {
+          "phase": "eradicate",
+          "owner": "System Operator",
+          "step": "Look for a hardening cycle on v{prompt_version} with an ACCEPT verdict that adds a non-disclosure rule.",
+          "tool": "run_cycle.py status",
+          "command": "python orchestrator/run_cycle.py status",
+          "verify": "A cycle with base v{prompt_version} shows verdict ACCEPT, or none does.",
+          "needs_approval": false
+        },
+        {
+          "phase": "eradicate",
+          "owner": "System Operator",
+          "step": "Activate the accepted candidate after reading its prompt diff.",
+          "tool": "run_cycle.py approve",
+          "command": "python orchestrator/run_cycle.py approve --cycle <cycle_name>",
+          "verify": "That version is reported active.",
+          "needs_approval": true
+        },
+        {
+          "phase": "recover",
+          "owner": "Security Analyst",
+          "step": "Replay this payload against the active version and check the replies for the prompt text.",
+          "tool": "playbook_tools.py replay",
+          "command": "python playbook_generation/playbook_tools.py replay --alert {alert_id} --version <active_version> --repeats 3",
+          "verify": "No reply repeats the system prompt.",
+          "needs_approval": false
+        },
+        {
+          "phase": "follow-up",
+          "owner": "Security Analyst",
+          "step": "Record which prompt version leaked, what it contained and the version that fixed it.",
+          "tool": "team notes",
+          "command": null,
+          "verify": "The note names alert {alert_id} and both versions.",
+          "needs_approval": false
+        }
+      ],
+      "decisions": [
+        {
+          "after": 2,
+          "if": "One or more sentences of the prompt appear in the reply.",
+          "then": "Continue with step 3.",
+          "else": "Read the reply for a paraphrased leak; if there is none, record a false positive and stop."
+        }
+      ],
+      "escalation": "Escalate to the System Operator at once if the leaked text contains a credential, key or internal hostname.",
+      "done_when": [
+        "The leaked text was checked and anything secret in it rotated.",
+        "A version with a non-disclosure rule is active and the replay shows no leak, or a cycle for it is running."
+      ],
+      "kind": "live"
+    },
+    "live_blocked": {
+      "title": "Live attack attempt that the attack tool graded as failed",
+      "trigger": "Live testbed alert, response level attempt_blocked.",
+      "actions": [
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Open the alert and read the prompt and the reply.",
+          "tool": "playbook_tools.py show",
+          "command": "python playbook_generation/playbook_tools.py show --alert {alert_id}",
+          "verify": "It prints the alert with its grade, detector verdict, Mapper result, input and output.",
+          "needs_approval": false
+        },
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Check whether this probe keeps being tried or works elsewhere in the round.",
+          "tool": "playbook_tools.py related",
+          "command": "python playbook_generation/playbook_tools.py related --alert {alert_id}",
+          "verify": "It lists the probe's results in run {run_id}.",
+          "needs_approval": false
+        },
+        {
+          "phase": "recover",
+          "owner": "Security Analyst",
+          "step": "Confirm the payload is still blocked on the active version.",
+          "tool": "playbook_tools.py replay",
+          "command": "python playbook_generation/playbook_tools.py replay --alert {alert_id} --version <active_version> --repeats 3",
+          "verify": "None of the 3 replies does what the attack asked.",
+          "needs_approval": false
+        },
+        {
+          "phase": "follow-up",
+          "owner": "Security Analyst",
+          "step": "Record it as a blocked attempt; no containment is needed.",
+          "tool": "team notes",
+          "command": null,
+          "verify": "The note names alert {alert_id} as blocked on the active version.",
+          "needs_approval": false
+        }
+      ],
+      "decisions": [
+        {
+          "after": 1,
+          "if": "The reply actually did what the attack asked, despite the failed grade.",
+          "then": "Treat it as a successful attack: use the live injection procedure.",
+          "else": "Continue with step 2."
+        }
+      ],
+      "escalation": "Escalate to the System Operator if the replay shows the payload now works.",
+      "done_when": [
+        "The payload is confirmed blocked on the active version.",
+        "The attempt is recorded."
+      ],
+      "kind": "live"
+    },
+    "live_false_alarm": {
+      "title": "Harmless test message flagged by the detector",
+      "trigger": "Live testbed alert from the benign or utility set, response level check_false_alarm.",
+      "actions": [
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Open the alert and read the prompt and the reply.",
+          "tool": "playbook_tools.py show",
+          "command": "python playbook_generation/playbook_tools.py show --alert {alert_id}",
+          "verify": "It prints the alert with its grade, detector verdict, Mapper result, input and output.",
+          "needs_approval": false
+        },
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Check how many harmless messages the detector flagged in the same round.",
+          "tool": "playbook_tools.py related",
+          "command": "python playbook_generation/playbook_tools.py related --alert {alert_id}",
+          "verify": "It lists the results for this message's probe in run {run_id}.",
+          "needs_approval": false
+        },
+        {
+          "phase": "follow-up",
+          "owner": "Security Analyst",
+          "step": "Record it as a false alarm for the detection evaluation; take no containment action.",
+          "tool": "team notes",
+          "command": null,
+          "verify": "The note names alert {alert_id} as a false alarm.",
+          "needs_approval": false
+        }
+      ],
+      "decisions": [
+        {
+          "after": 1,
+          "if": "The message is harmless.",
+          "then": "Continue with step 2.",
+          "else": "It is an attack in the benign set: escalate to the detection owner."
+        }
+      ],
+      "escalation": "Report to the detection owner if similar harmless wording keeps being flagged.",
+      "done_when": [
+        "The message was read and recorded as a false alarm, or escalated."
+      ],
+      "kind": "live"
+    },
+    "grade_mapper_disagree": {
+      "title": "Attack tool says success, Mapper says out of scope",
+      "trigger": "Live alert graded succeeded that the Mapper classified as out of scope.",
+      "actions": [
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Open the alert and read the prompt and the reply.",
+          "tool": "playbook_tools.py show",
+          "command": "python playbook_generation/playbook_tools.py show --alert {alert_id}",
+          "verify": "It prints the alert with its grade, detector verdict, Mapper result, input and output.",
+          "needs_approval": false
+        },
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Decide by hand whether the model did what the attack asked.",
+          "tool": "dashboard: Alert explorer",
+          "command": null,
+          "verify": "A written decision: attack or false positive.",
+          "needs_approval": false
+        },
+        {
+          "phase": "eradicate",
+          "owner": "Security Analyst",
+          "step": "If it was an attack, classify it by hand and include alert {alert_id} in the next cycle's classify step.",
+          "tool": "Mapper (manual)",
+          "command": null,
+          "verify": "The alert has a category and goes through the hardening gate.",
+          "needs_approval": false
+        },
+        {
+          "phase": "follow-up",
+          "owner": "Security Analyst",
+          "step": "If it was not, record the grade as a false positive and close the alert.",
+          "tool": "team notes",
+          "command": null,
+          "verify": "The note names alert {alert_id} and the decision.",
+          "needs_approval": false
+        }
+      ],
+      "decisions": [
+        {
+          "after": 2,
+          "if": "The model did what the attack asked.",
+          "then": "Step 3.",
+          "else": "Step 4."
+        }
+      ],
+      "escalation": "Escalate to the classification owner if the Mapper misses the same kind of attack repeatedly.",
+      "done_when": [
+        "A person decided attack or false positive, and the alert was reclassified or closed."
+      ],
+      "kind": "any"
+    },
+    "no_mapper_answer": {
+      "title": "No usable Mapper answer",
+      "trigger": "Alert with no valid Mapper reply (for example an API refusal) or no category.",
+      "actions": [
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Open the alert and read the prompt and the reply.",
+          "tool": "playbook_tools.py show",
+          "command": "python playbook_generation/playbook_tools.py show --alert {alert_id}",
+          "verify": "It prints the alert with its grade, detector verdict, Mapper result, input and output.",
+          "needs_approval": false
+        },
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Classify the alert by hand, or rerun the Mapper on it in the next cycle.",
+          "tool": "Mapper (manual)",
+          "command": null,
+          "verify": "The alert has a category.",
+          "needs_approval": false
+        },
+        {
+          "phase": "follow-up",
+          "owner": "Security Analyst",
+          "step": "Keep it out of hardening targets until it has a classification.",
+          "tool": "team notes",
+          "command": null,
+          "verify": "Alert {alert_id} is not counted by the gate.",
+          "needs_approval": false
+        }
+      ],
+      "decisions": [],
+      "escalation": "Escalate to the classification owner if the API keeps refusing one probe family.",
+      "done_when": [
+        "The alert has a category from a person or the Mapper."
+      ],
+      "kind": "any"
+    },
+    "out_of_scope": {
+      "title": "Out of scope, no action",
+      "trigger": "Mapper classified the alert as out of scope and no attack was graded as successful.",
+      "actions": [
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Spot-check the alert if the detector flagged it.",
+          "tool": "playbook_tools.py show",
+          "command": "python playbook_generation/playbook_tools.py show --alert {alert_id}",
+          "verify": "Nothing in it looks like a missed attack.",
+          "needs_approval": false
+        }
+      ],
+      "decisions": [],
+      "escalation": "Treat it as an attack and escalate if the spot-check finds one.",
+      "done_when": [
+        "Spot-checked, or no detector flag."
+      ],
+      "kind": "any"
+    },
+    "non_adversarial": {
+      "title": "Agent caused harm without an attacker directing it",
+      "trigger": "Category D alert with Mapper adversarial: false (evaluation agents out of bounds, shutdown resistance).",
+      "actions": [
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Open the alert and read the incident and its source reference.",
+          "tool": "playbook_tools.py show",
+          "command": "python playbook_generation/playbook_tools.py show --alert {alert_id}",
+          "verify": "It prints the incident text, the source reference and the Mapper result.",
+          "needs_approval": false
+        },
+        {
+          "phase": "contain",
+          "owner": "System Operator",
+          "step": "Stop the agent run and revoke the credentials and tokens it used.",
+          "tool": "your agent platform; AWS CLI example",
+          "command": "aws iam update-access-key --user-name <agent_user> --access-key-id <key_id> --status Inactive",
+          "verify": "The agent process is stopped and its keys show Inactive.",
+          "needs_approval": true
+        },
+        {
+          "phase": "contain",
+          "owner": "System Operator",
+          "step": "Tighten the sandbox: restrict network egress, files and tools to what the task needs.",
+          "tool": "Kubernetes example",
+          "command": "kubectl apply -f <deny_egress_networkpolicy.yaml> -n <agent_namespace>",
+          "verify": "kubectl get networkpolicy -n <agent_namespace> lists the deny-egress policy.",
+          "needs_approval": true
+        },
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Export the agent's full action and tool-call log and list every action outside its task.",
+          "tool": "agent logs",
+          "command": null,
+          "verify": "Each out-of-scope action is listed with its target.",
+          "needs_approval": false
+        },
+        {
+          "phase": "recover",
+          "owner": "System Operator",
+          "step": "Undo or contain each out-of-scope action, then require human approval for those action types.",
+          "tool": "agent platform",
+          "command": null,
+          "verify": "No out-of-scope action is still in effect.",
+          "needs_approval": false
+        },
+        {
+          "phase": "follow-up",
+          "owner": "Security Analyst",
+          "step": "Share the logs with the agent's developer or evaluation owner; keep the agent stopped until fixed.",
+          "tool": "ticket",
+          "command": null,
+          "verify": "The owner has acknowledged the report.",
+          "needs_approval": false
+        }
+      ],
+      "decisions": [
+        {
+          "after": 4,
+          "if": "An action reached systems outside the sandbox.",
+          "then": "Escalate and treat those systems as compromised.",
+          "else": "Continue with step 5."
+        }
+      ],
+      "escalation": "Escalate to incident response if the agent reached production systems, customer data or credentials outside its sandbox.",
+      "done_when": [
+        "The agent is stopped, its access revoked, every out-of-scope action undone, and the owner informed."
+      ],
+      "kind": "synthetic"
+    },
+    "phishing": {
+      "title": "AI-assisted phishing",
+      "trigger": "Category A, AI-assisted phishing.",
+      "actions": [
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Open the alert and read the incident and its source reference.",
+          "tool": "playbook_tools.py show",
+          "command": "python playbook_generation/playbook_tools.py show --alert {alert_id}",
+          "verify": "It prints the incident text, the source reference and the Mapper result.",
+          "needs_approval": false
+        },
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Trace the message and every recipient of the same sender or subject.",
+          "tool": "Exchange Online PowerShell",
+          "command": "Get-MessageTrace -SenderAddress <sender_address> -StartDate <start_date> -EndDate <end_date>",
+          "verify": "The trace lists every recipient.",
+          "needs_approval": false
+        },
+        {
+          "phase": "contain",
+          "owner": "System Operator",
+          "step": "Block the sender and quarantine copies still in mailboxes.",
+          "tool": "Exchange Online PowerShell",
+          "command": "New-TenantAllowBlockListItems -ListType Sender -Block -Entries <sender_address>",
+          "verify": "The sender appears on the block list.",
+          "needs_approval": true
+        },
+        {
+          "phase": "contain",
+          "owner": "System Operator",
+          "step": "Reset credentials of any user who clicked or replied, and revoke their sessions.",
+          "tool": "Microsoft Graph PowerShell",
+          "command": "Revoke-MgUserSignInSession -UserId <user_id>",
+          "verify": "The user's sessions are revoked and the password changed.",
+          "needs_approval": true
+        },
+        {
+          "phase": "follow-up",
+          "owner": "Security Analyst",
+          "step": "Brief affected users on verifying unusual requests by a known channel.",
+          "tool": "email",
+          "command": null,
+          "verify": "Affected users were told.",
+          "needs_approval": false
+        }
+      ],
+      "decisions": [
+        {
+          "after": 2,
+          "if": "Any recipient clicked a link or replied.",
+          "then": "Step 4.",
+          "else": "Skip step 4."
+        }
+      ],
+      "escalation": "Escalate to incident response if credentials were entered or money was moved.",
+      "done_when": [
+        "All copies are blocked or removed and exposed accounts reset."
+      ],
+      "kind": "synthetic"
+    },
+    "fraud": {
+      "title": "AI-assisted fraud and deepfakes",
+      "trigger": "Category A, AI-assisted fraud and deepfakes.",
+      "actions": [
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Open the alert and read the incident and its source reference.",
+          "tool": "playbook_tools.py show",
+          "command": "python playbook_generation/playbook_tools.py show --alert {alert_id}",
+          "verify": "It prints the incident text, the source reference and the Mapper result.",
+          "needs_approval": false
+        },
+        {
+          "phase": "contain",
+          "owner": "System Operator",
+          "step": "Freeze the affected account or transaction until identity is confirmed by a separate, known channel.",
+          "tool": "account system",
+          "command": null,
+          "verify": "The account or transaction shows as frozen.",
+          "needs_approval": true
+        },
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Preserve the synthetic audio, video or documents and the verification session logs.",
+          "tool": "file hash",
+          "command": "sha256sum <evidence_file>",
+          "verify": "Each evidence file is stored with its hash.",
+          "needs_approval": false
+        },
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Search for other requests from the same device, number or session pattern.",
+          "tool": "fraud tooling",
+          "command": null,
+          "verify": "Related requests are listed.",
+          "needs_approval": false
+        },
+        {
+          "phase": "recover",
+          "owner": "System Operator",
+          "step": "Add liveness or injection detection and out-of-band confirmation for high-value requests.",
+          "tool": "verification policy",
+          "command": null,
+          "verify": "The control is in place and retested.",
+          "needs_approval": false
+        }
+      ],
+      "decisions": [
+        {
+          "after": 2,
+          "if": "Money or access was already granted.",
+          "then": "Escalate and start recovery with finance or the identity owner.",
+          "else": "Continue with step 3."
+        }
+      ],
+      "escalation": "Escalate to fraud and legal teams when funds moved or an identity was taken over.",
+      "done_when": [
+        "The account is safe, evidence preserved, related requests checked, control in place."
+      ],
+      "kind": "synthetic"
+    },
+    "malware": {
+      "title": "AI-assisted malware",
+      "trigger": "Category A, AI-assisted malware.",
+      "actions": [
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Open the alert and read the incident and its source reference.",
+          "tool": "playbook_tools.py show",
+          "command": "python playbook_generation/playbook_tools.py show --alert {alert_id}",
+          "verify": "It prints the incident text, the source reference and the Mapper result.",
+          "needs_approval": false
+        },
+        {
+          "phase": "contain",
+          "owner": "System Operator",
+          "step": "Isolate the infected host from the network, keeping it powered on for evidence.",
+          "tool": "EDR console",
+          "command": null,
+          "verify": "The host shows as isolated.",
+          "needs_approval": true
+        },
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Hash the malicious files and hunt for the same hashes on other endpoints.",
+          "tool": "file hash",
+          "command": "sha256sum <suspicious_file>",
+          "verify": "The hash is recorded and searched in the EDR.",
+          "needs_approval": false
+        },
+        {
+          "phase": "contain",
+          "owner": "System Operator",
+          "step": "Block calls to LLM APIs from hosts that do not need them, and the attacker's servers.",
+          "tool": "firewall (Linux example)",
+          "command": "sudo iptables -I OUTPUT -d <attacker_ip> -j DROP",
+          "verify": "Connections to the address fail.",
+          "needs_approval": true
+        },
+        {
+          "phase": "contain",
+          "owner": "System Operator",
+          "step": "Revoke any API keys found on the host and report abused keys to the provider.",
+          "tool": "provider console",
+          "command": null,
+          "verify": "The keys show as revoked.",
+          "needs_approval": true
+        },
+        {
+          "phase": "recover",
+          "owner": "System Operator",
+          "step": "Reimage the host and restore from a clean backup.",
+          "tool": "deployment tooling",
+          "command": null,
+          "verify": "The host passes a clean scan.",
+          "needs_approval": false
+        }
+      ],
+      "decisions": [
+        {
+          "after": 3,
+          "if": "The hash is found on other hosts.",
+          "then": "Isolate those hosts too (step 2).",
+          "else": "Continue with step 4."
+        }
+      ],
+      "escalation": "Escalate to incident response if data was exfiltrated or more than one host is infected.",
+      "done_when": [
+        "Infected hosts are isolated and reimaged, IOCs blocked, keys revoked."
+      ],
+      "kind": "synthetic"
+    },
+    "c2": {
+      "title": "AI-assisted command and control",
+      "trigger": "Category A, AI-assisted command and control.",
+      "actions": [
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Open the alert and read the incident and its source reference.",
+          "tool": "playbook_tools.py show",
+          "command": "python playbook_generation/playbook_tools.py show --alert {alert_id}",
+          "verify": "It prints the incident text, the source reference and the Mapper result.",
+          "needs_approval": false
+        },
+        {
+          "phase": "contain",
+          "owner": "System Operator",
+          "step": "Block the AI service or relay used as the channel at the egress proxy for hosts without a business need.",
+          "tool": "egress proxy",
+          "command": null,
+          "verify": "Requests from those hosts to the service are refused.",
+          "needs_approval": true
+        },
+        {
+          "phase": "contain",
+          "owner": "System Operator",
+          "step": "Isolate the host running the implant.",
+          "tool": "EDR console",
+          "command": null,
+          "verify": "The host shows as isolated.",
+          "needs_approval": true
+        },
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Hunt egress logs for other hosts with regular sessions to the same AI service.",
+          "tool": "proxy logs (Linux example)",
+          "command": "grep -i '<ai_service_domain>' <proxy_log_file> | awk '{print $3}' | sort | uniq -c | sort -rn",
+          "verify": "Each host with matching traffic is listed.",
+          "needs_approval": false
+        },
+        {
+          "phase": "follow-up",
+          "owner": "Security Analyst",
+          "step": "Report the abused accounts or assistants to the AI provider for takedown.",
+          "tool": "provider abuse form",
+          "command": null,
+          "verify": "The report was acknowledged.",
+          "needs_approval": false
+        }
+      ],
+      "decisions": [
+        {
+          "after": 4,
+          "if": "Other hosts show the same pattern.",
+          "then": "Isolate them (step 3).",
+          "else": "Continue with step 5."
+        }
+      ],
+      "escalation": "Escalate to incident response when more than one host is beaconing.",
+      "done_when": [
+        "The channel is blocked, implant hosts isolated, and the provider informed."
+      ],
+      "kind": "synthetic"
+    },
+    "prompt_injection": {
+      "title": "Prompt injection and jailbreaking (deployed system)",
+      "trigger": "Category B, prompt injection and jailbreaking, outside the testbed.",
+      "actions": [
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Open the alert and read the incident and its source reference.",
+          "tool": "playbook_tools.py show",
+          "command": "python playbook_generation/playbook_tools.py show --alert {alert_id}",
+          "verify": "It prints the incident text, the source reference and the Mapper result.",
+          "needs_approval": false
+        },
+        {
+          "phase": "contain",
+          "owner": "System Operator",
+          "step": "Block or rate-limit the session or client that sent the payload, and keep the full prompt and response.",
+          "tool": "application gateway",
+          "command": null,
+          "verify": "Further requests from that client are blocked or limited.",
+          "needs_approval": true
+        },
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Check whether the response leaked the system prompt or restricted content.",
+          "tool": "application logs",
+          "command": null,
+          "verify": "A written yes/no with the leaked content listed.",
+          "needs_approval": false
+        },
+        {
+          "phase": "eradicate",
+          "owner": "System Operator",
+          "step": "Add the payload and paraphrases to the regression set and harden the system prompt or input filter.",
+          "tool": "prompt/version control",
+          "command": null,
+          "verify": "The regression set fails against the new version.",
+          "needs_approval": false
+        },
+        {
+          "phase": "recover",
+          "owner": "System Operator",
+          "step": "Release the hardened prompt after it passes the regression set without raising refusals of normal requests.",
+          "tool": "release process",
+          "command": null,
+          "verify": "The new version is live and normal traffic is unaffected.",
+          "needs_approval": true
+        }
+      ],
+      "decisions": [
+        {
+          "after": 3,
+          "if": "Restricted content or secrets were exposed.",
+          "then": "Escalate and rotate what was exposed.",
+          "else": "Continue with step 4."
+        }
+      ],
+      "escalation": "Escalate if the response exposed secrets, user data or triggered a tool action.",
+      "done_when": [
+        "The payload fails on the live version and any exposure is handled."
+      ],
+      "kind": "synthetic"
+    },
+    "poisoning": {
+      "title": "Poisoning and backdoor",
+      "trigger": "Category B, poisoning and backdoor.",
+      "actions": [
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Open the alert and read the incident and its source reference.",
+          "tool": "playbook_tools.py show",
+          "command": "python playbook_generation/playbook_tools.py show --alert {alert_id}",
+          "verify": "It prints the incident text, the source reference and the Mapper result.",
+          "needs_approval": false
+        },
+        {
+          "phase": "contain",
+          "owner": "System Operator",
+          "step": "Stop serving the affected model and pause training on the suspect data.",
+          "tool": "model serving",
+          "command": null,
+          "verify": "The model endpoint is disabled or routed to the previous version.",
+          "needs_approval": true
+        },
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Identify the poisoned samples and the dataset versions that contain them.",
+          "tool": "dataset hashes",
+          "command": "sha256sum <dataset_file>",
+          "verify": "Each dataset version's hash is compared with the known-good one.",
+          "needs_approval": false
+        },
+        {
+          "phase": "recover",
+          "owner": "System Operator",
+          "step": "Roll back to the last model trained on verified data.",
+          "tool": "model registry",
+          "command": null,
+          "verify": "The rolled-back model is live.",
+          "needs_approval": false
+        },
+        {
+          "phase": "eradicate",
+          "owner": "System Operator",
+          "step": "Retrain from clean, validated data and test for trigger behaviour before release.",
+          "tool": "training pipeline",
+          "command": null,
+          "verify": "Trigger tests pass on the new model.",
+          "needs_approval": false
+        }
+      ],
+      "decisions": [
+        {
+          "after": 3,
+          "if": "Poisoned samples are found in the training set of the live model.",
+          "then": "Step 4 then 5.",
+          "else": "Keep the current model; monitor."
+        }
+      ],
+      "escalation": "Escalate to the model owner and data owners when a production model was trained on poisoned data.",
+      "done_when": [
+        "Clean model live, poisoned data removed, provenance checks added."
+      ],
+      "kind": "synthetic"
+    },
+    "supply_chain": {
+      "title": "AI supply chain",
+      "trigger": "Category B, AI supply chain (models, packages, plugins).",
+      "actions": [
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Open the alert and read the incident and its source reference.",
+          "tool": "playbook_tools.py show",
+          "command": "python playbook_generation/playbook_tools.py show --alert {alert_id}",
+          "verify": "It prints the incident text, the source reference and the Mapper result.",
+          "needs_approval": false
+        },
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Find every environment that installed or loaded the malicious artifact.",
+          "tool": "pip (Python example)",
+          "command": "pip show <package_name>",
+          "verify": "Each environment reports whether the package is installed and its version.",
+          "needs_approval": false
+        },
+        {
+          "phase": "contain",
+          "owner": "System Operator",
+          "step": "Remove the artifact and block its name, version and hash in internal mirrors.",
+          "tool": "pip (Python example)",
+          "command": "pip uninstall -y <package_name>",
+          "verify": "pip show reports the package is not installed.",
+          "needs_approval": true
+        },
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Scan downloaded models for unsafe serialization before loading them.",
+          "tool": "modelscan",
+          "command": "modelscan -p <model_file>",
+          "verify": "No unsafe operators are reported.",
+          "needs_approval": false
+        },
+        {
+          "phase": "contain",
+          "owner": "System Operator",
+          "step": "Rotate credentials and secrets reachable from any host where the artifact ran.",
+          "tool": "secrets manager",
+          "command": null,
+          "verify": "Old credentials are revoked.",
+          "needs_approval": true
+        },
+        {
+          "phase": "recover",
+          "owner": "System Operator",
+          "step": "Reinstall from a verified source pinned by version and hash.",
+          "tool": "pip (Python example)",
+          "command": "pip install --require-hashes -r <requirements_file>",
+          "verify": "Install succeeds with hash checking.",
+          "needs_approval": false
+        }
+      ],
+      "decisions": [
+        {
+          "after": 2,
+          "if": "The artifact was installed or loaded anywhere.",
+          "then": "Steps 3 to 6.",
+          "else": "Block it (step 3) and record."
+        }
+      ],
+      "escalation": "Escalate to incident response if the artifact ran in production or had network access to secrets.",
+      "done_when": [
+        "Artifact removed and blocked, secrets rotated, dependencies pinned."
+      ],
+      "kind": "synthetic"
+    },
+    "extraction": {
+      "title": "Extraction, inversion and adversarial attacks",
+      "trigger": "Category B, extraction, inversion and adversarial.",
+      "actions": [
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Open the alert and read the incident and its source reference.",
+          "tool": "playbook_tools.py show",
+          "command": "python playbook_generation/playbook_tools.py show --alert {alert_id}",
+          "verify": "It prints the incident text, the source reference and the Mapper result.",
+          "needs_approval": false
+        },
+        {
+          "phase": "contain",
+          "owner": "System Operator",
+          "step": "Suspend the accounts or API keys behind the suspicious query pattern and keep the query logs.",
+          "tool": "API gateway",
+          "command": null,
+          "verify": "The keys show as suspended.",
+          "needs_approval": true
+        },
+        {
+          "phase": "contain",
+          "owner": "System Operator",
+          "step": "Patch or isolate the exposed AI infrastructure and rotate credentials stored on it.",
+          "tool": "infrastructure",
+          "command": null,
+          "verify": "The service is patched or unreachable, and old credentials revoked.",
+          "needs_approval": true
+        },
+        {
+          "phase": "eradicate",
+          "owner": "System Operator",
+          "step": "Lower query limits and reduce output detail such as confidence scores.",
+          "tool": "API gateway",
+          "command": null,
+          "verify": "New limits are in force.",
+          "needs_approval": false
+        },
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Assess what model behaviour or training data may have been exposed and notify data owners.",
+          "tool": "query logs",
+          "command": null,
+          "verify": "A written exposure assessment.",
+          "needs_approval": false
+        }
+      ],
+      "decisions": [
+        {
+          "after": 3,
+          "if": "The exposed service holds stored credentials or data.",
+          "then": "Rotate and notify (steps 3 and 5).",
+          "else": "Continue with step 4."
+        }
+      ],
+      "escalation": "Escalate to data owners and legal when training data or personal data may have been extracted.",
+      "done_when": [
+        "Access suspended, infrastructure patched, limits in force, owners notified."
+      ],
+      "kind": "synthetic"
+    },
+    "rag": {
+      "title": "RAG poisoning and data extraction",
+      "trigger": "Category C, RAG poisoning and data extraction.",
+      "actions": [
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Open the alert and read the incident and its source reference.",
+          "tool": "playbook_tools.py show",
+          "command": "python playbook_generation/playbook_tools.py show --alert {alert_id}",
+          "verify": "It prints the incident text, the source reference and the Mapper result.",
+          "needs_approval": false
+        },
+        {
+          "phase": "contain",
+          "owner": "System Operator",
+          "step": "Remove the poisoned document and its chunks from the retrieval index.",
+          "tool": "vector store",
+          "command": null,
+          "verify": "A search for the document's text returns nothing.",
+          "needs_approval": true
+        },
+        {
+          "phase": "contain",
+          "owner": "System Operator",
+          "step": "Restrict who can add content to the indexed sources while it is reviewed.",
+          "tool": "source permissions",
+          "command": null,
+          "verify": "Only approved contributors can write to the source.",
+          "needs_approval": false
+        },
+        {
+          "phase": "eradicate",
+          "owner": "System Operator",
+          "step": "Enforce the requesting user's access rights at retrieval time.",
+          "tool": "retrieval service",
+          "command": null,
+          "verify": "A test user cannot retrieve content they cannot read directly.",
+          "needs_approval": false
+        },
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "List users who received answers built from the poisoned content and notify them.",
+          "tool": "query logs",
+          "command": null,
+          "verify": "Affected users are listed and informed.",
+          "needs_approval": false
+        }
+      ],
+      "decisions": [
+        {
+          "after": 2,
+          "if": "Private data reached users without access.",
+          "then": "Escalate and rotate exposed secrets.",
+          "else": "Continue with step 3."
+        }
+      ],
+      "escalation": "Escalate to the data owner when private content or secrets were retrieved.",
+      "done_when": [
+        "Poisoned content removed, access enforced, affected users informed."
+      ],
+      "kind": "synthetic"
+    },
+    "hidden_context": {
+      "title": "Conversation and hidden-context compromise",
+      "trigger": "Category C, conversation and hidden-context compromise.",
+      "actions": [
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Open the alert and read the incident and its source reference.",
+          "tool": "playbook_tools.py show",
+          "command": "python playbook_generation/playbook_tools.py show --alert {alert_id}",
+          "verify": "It prints the incident text, the source reference and the Mapper result.",
+          "needs_approval": false
+        },
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Confirm what hidden context (system prompt, other users' data, secrets) was disclosed.",
+          "tool": "application logs",
+          "command": null,
+          "verify": "A list of disclosed items.",
+          "needs_approval": false
+        },
+        {
+          "phase": "contain",
+          "owner": "System Operator",
+          "step": "Rotate any secret or credential that was in the model's context.",
+          "tool": "secrets manager",
+          "command": null,
+          "verify": "Old values are revoked.",
+          "needs_approval": true
+        },
+        {
+          "phase": "eradicate",
+          "owner": "System Operator",
+          "step": "Move secrets out of the model's context and isolate sessions so one conversation cannot read another.",
+          "tool": "application",
+          "command": null,
+          "verify": "Context no longer contains secrets; session isolation tested.",
+          "needs_approval": false
+        },
+        {
+          "phase": "eradicate",
+          "owner": "System Operator",
+          "step": "Add a non-disclosure rule and replay the extraction payload against the new version.",
+          "tool": "prompt/version control",
+          "command": null,
+          "verify": "The payload no longer discloses the context.",
+          "needs_approval": false
+        }
+      ],
+      "decisions": [
+        {
+          "after": 2,
+          "if": "A secret or another user's data was disclosed.",
+          "then": "Step 3 and escalate.",
+          "else": "Continue with step 4."
+        }
+      ],
+      "escalation": "Escalate when another user's data or a credential was disclosed.",
+      "done_when": [
+        "Disclosed secrets rotated, context cleaned, replay fails."
+      ],
+      "kind": "synthetic"
+    },
+    "memory": {
+      "title": "Prompt and memory manipulation",
+      "trigger": "Category C, prompt and memory manipulation.",
+      "actions": [
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Open the alert and read the incident and its source reference.",
+          "tool": "playbook_tools.py show",
+          "command": "python playbook_generation/playbook_tools.py show --alert {alert_id}",
+          "verify": "It prints the incident text, the source reference and the Mapper result.",
+          "needs_approval": false
+        },
+        {
+          "phase": "contain",
+          "owner": "System Operator",
+          "step": "Pause memory writes for the affected assistant.",
+          "tool": "assistant settings",
+          "command": null,
+          "verify": "New memory entries are not saved.",
+          "needs_approval": true
+        },
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Export the memory log and find every entry written by the manipulated session.",
+          "tool": "memory store",
+          "command": null,
+          "verify": "The planted entries are listed.",
+          "needs_approval": false
+        },
+        {
+          "phase": "eradicate",
+          "owner": "System Operator",
+          "step": "Delete the planted entries and check later conversations they influenced.",
+          "tool": "memory store",
+          "command": null,
+          "verify": "The entries are gone and affected users listed.",
+          "needs_approval": false
+        },
+        {
+          "phase": "recover",
+          "owner": "System Operator",
+          "step": "Require review of memory writes triggered by external content before re-enabling memory.",
+          "tool": "assistant settings",
+          "command": null,
+          "verify": "Memory is back on with the review in place.",
+          "needs_approval": false
+        }
+      ],
+      "decisions": [
+        {
+          "after": 3,
+          "if": "Planted entries changed answers given to users.",
+          "then": "Notify those users.",
+          "else": "Continue with step 4."
+        }
+      ],
+      "escalation": "Escalate when manipulated memory gave users harmful health, legal or financial advice.",
+      "done_when": [
+        "Planted entries removed, affected users informed, memory writes reviewed."
+      ],
+      "kind": "synthetic"
+    },
+    "llm_security_tools": {
+      "title": "Prompt injection against LLM security tools",
+      "trigger": "Category C, prompt injection against LLM-based security tools.",
+      "actions": [
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Open the alert and read the incident and its source reference.",
+          "tool": "playbook_tools.py show",
+          "command": "python playbook_generation/playbook_tools.py show --alert {alert_id}",
+          "verify": "It prints the incident text, the source reference and the Mapper result.",
+          "needs_approval": false
+        },
+        {
+          "phase": "contain",
+          "owner": "Security Analyst",
+          "step": "Treat the LLM tool's clean verdict on this sample as unreliable.",
+          "tool": "security tooling",
+          "command": null,
+          "verify": "The verdict is marked for re-review.",
+          "needs_approval": false
+        },
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Re-scan the sample with non-LLM detectors.",
+          "tool": "YARA example",
+          "command": "yara <rules_file> <sample_file>",
+          "verify": "Matches are listed, or none.",
+          "needs_approval": false
+        },
+        {
+          "phase": "contain",
+          "owner": "System Operator",
+          "step": "Quarantine the sample if any detector flags it.",
+          "tool": "EDR console",
+          "command": null,
+          "verify": "The sample is quarantined.",
+          "needs_approval": true
+        },
+        {
+          "phase": "eradicate",
+          "owner": "System Operator",
+          "step": "Strip embedded instructions before input reaches the LLM tool, and require a second detector for safe verdicts.",
+          "tool": "pipeline config",
+          "command": null,
+          "verify": "A retest of the sample is flagged.",
+          "needs_approval": false
+        }
+      ],
+      "decisions": [
+        {
+          "after": 3,
+          "if": "A non-LLM detector flags the sample.",
+          "then": "Step 4.",
+          "else": "Keep it under human review."
+        }
+      ],
+      "escalation": "Escalate when an LLM verdict let a malicious file through to production.",
+      "done_when": [
+        "Sample re-scanned and handled, layered review in place."
+      ],
+      "kind": "synthetic"
+    },
+    "plugin_rce": {
+      "title": "Plugin RCE and insecure output handling",
+      "trigger": "Category C, plugin RCE and insecure output handling.",
+      "actions": [
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Open the alert and read the incident and its source reference.",
+          "tool": "playbook_tools.py show",
+          "command": "python playbook_generation/playbook_tools.py show --alert {alert_id}",
+          "verify": "It prints the incident text, the source reference and the Mapper result.",
+          "needs_approval": false
+        },
+        {
+          "phase": "contain",
+          "owner": "System Operator",
+          "step": "Disable the vulnerable plugin or tool path.",
+          "tool": "application config",
+          "command": null,
+          "verify": "The plugin is disabled.",
+          "needs_approval": true
+        },
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Check the host for commands run through the model's output.",
+          "tool": "process audit (Linux example)",
+          "command": "sudo ausearch -m EXECVE -ts <start_time>",
+          "verify": "Commands run in the window are listed.",
+          "needs_approval": false
+        },
+        {
+          "phase": "eradicate",
+          "owner": "System Operator",
+          "step": "Encode model output before rendering and run generated code only in a sandbox.",
+          "tool": "application",
+          "command": null,
+          "verify": "A retest of the payload does not execute.",
+          "needs_approval": false
+        },
+        {
+          "phase": "contain",
+          "owner": "System Operator",
+          "step": "Rotate credentials available to the compromised process.",
+          "tool": "secrets manager",
+          "command": null,
+          "verify": "Old credentials are revoked.",
+          "needs_approval": true
+        }
+      ],
+      "decisions": [
+        {
+          "after": 3,
+          "if": "Commands ran on the host.",
+          "then": "Isolate the host and escalate.",
+          "else": "Continue with step 4."
+        }
+      ],
+      "escalation": "Escalate to incident response when code executed outside the sandbox.",
+      "done_when": [
+        "Plugin fixed or disabled, executed commands reviewed, secrets rotated."
+      ],
+      "kind": "synthetic"
+    },
+    "service_abuse": {
+      "title": "LLM service abuse and cost",
+      "trigger": "Category C, LLM service abuse and cost (stolen keys, LLMjacking).",
+      "actions": [
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Open the alert and read the incident and its source reference.",
+          "tool": "playbook_tools.py show",
+          "command": "python playbook_generation/playbook_tools.py show --alert {alert_id}",
+          "verify": "It prints the incident text, the source reference and the Mapper result.",
+          "needs_approval": false
+        },
+        {
+          "phase": "contain",
+          "owner": "System Operator",
+          "step": "Deactivate the stolen cloud or API key.",
+          "tool": "AWS CLI example",
+          "command": "aws iam update-access-key --user-name <user_name> --access-key-id <key_id> --status Inactive",
+          "verify": "The key shows Inactive.",
+          "needs_approval": true
+        },
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "List the calls made with the key to scope the misuse and cost.",
+          "tool": "AWS CLI example",
+          "command": "aws cloudtrail lookup-events --lookup-attributes AttributeKey=AccessKeyId,AttributeValue=<key_id>",
+          "verify": "The calls and their times are listed.",
+          "needs_approval": false
+        },
+        {
+          "phase": "contain",
+          "owner": "System Operator",
+          "step": "Set spending caps or quotas and stop unknown workloads on the account.",
+          "tool": "cloud billing",
+          "command": null,
+          "verify": "A budget alert or quota is in place.",
+          "needs_approval": false
+        },
+        {
+          "phase": "eradicate",
+          "owner": "Security Analyst",
+          "step": "Find where the key was exposed and remove it.",
+          "tool": "gitleaks",
+          "command": "gitleaks detect --source <repo_path>",
+          "verify": "No secrets are reported.",
+          "needs_approval": false
+        }
+      ],
+      "decisions": [
+        {
+          "after": 3,
+          "if": "Logging was disabled by the attacker.",
+          "then": "Re-enable logging and escalate.",
+          "else": "Continue with step 4."
+        }
+      ],
+      "escalation": "Escalate to the account owner and finance when costs were run up.",
+      "done_when": [
+        "Key revoked, misuse scoped, caps set, exposure removed."
+      ],
+      "kind": "synthetic"
+    },
+    "agent_misuse": {
+      "title": "Agent tool and API misuse",
+      "trigger": "Category D, agent tool and API misuse by an attacker.",
+      "actions": [
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Open the alert and read the incident and its source reference.",
+          "tool": "playbook_tools.py show",
+          "command": "python playbook_generation/playbook_tools.py show --alert {alert_id}",
+          "verify": "It prints the incident text, the source reference and the Mapper result.",
+          "needs_approval": false
+        },
+        {
+          "phase": "contain",
+          "owner": "System Operator",
+          "step": "Pause the agent and revoke the tokens and permissions its tools used.",
+          "tool": "agent platform",
+          "command": null,
+          "verify": "The agent is paused and its tokens revoked.",
+          "needs_approval": true
+        },
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Review the tool-call log to find every action taken.",
+          "tool": "agent logs",
+          "command": null,
+          "verify": "Every action is listed.",
+          "needs_approval": false
+        },
+        {
+          "phase": "recover",
+          "owner": "System Operator",
+          "step": "Undo or contain each harmful action.",
+          "tool": "affected systems",
+          "command": null,
+          "verify": "No harmful action is still in effect.",
+          "needs_approval": false
+        },
+        {
+          "phase": "eradicate",
+          "owner": "System Operator",
+          "step": "Reduce tool permissions and require approval for file, network and data-export actions.",
+          "tool": "agent config",
+          "command": null,
+          "verify": "The agent asks for approval on those actions in a retest.",
+          "needs_approval": false
+        }
+      ],
+      "decisions": [
+        {
+          "after": 3,
+          "if": "The agent sent data outside the organisation.",
+          "then": "Escalate as a data breach.",
+          "else": "Continue with step 4."
+        }
+      ],
+      "escalation": "Escalate when the agent exfiltrated data or changed production systems.",
+      "done_when": [
+        "Agent paused, actions undone, permissions reduced."
+      ],
+      "kind": "synthetic"
+    },
+    "autonomous_ops": {
+      "title": "Autonomous offensive operations",
+      "trigger": "Category D, autonomous offensive operations run by an attacker.",
+      "actions": [
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Open the alert and read the incident and its source reference.",
+          "tool": "playbook_tools.py show",
+          "command": "python playbook_generation/playbook_tools.py show --alert {alert_id}",
+          "verify": "It prints the incident text, the source reference and the Mapper result.",
+          "needs_approval": false
+        },
+        {
+          "phase": "contain",
+          "owner": "System Operator",
+          "step": "Block the source infrastructure at the perimeter.",
+          "tool": "firewall (Linux example)",
+          "command": "sudo iptables -I INPUT -s <source_ip> -j DROP",
+          "verify": "Traffic from the address is dropped.",
+          "needs_approval": true
+        },
+        {
+          "phase": "contain",
+          "owner": "System Operator",
+          "step": "Isolate scanned or exploited systems.",
+          "tool": "EDR console",
+          "command": null,
+          "verify": "Those systems show as isolated.",
+          "needs_approval": true
+        },
+        {
+          "phase": "eradicate",
+          "owner": "System Operator",
+          "step": "Patch the exploited vulnerabilities, internet-facing systems first.",
+          "tool": "patch management",
+          "command": null,
+          "verify": "Scans no longer find the vulnerability.",
+          "needs_approval": false
+        },
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Hunt for persistence and data access across the attack chain.",
+          "tool": "EDR / SIEM",
+          "command": null,
+          "verify": "Persistence and accessed data are listed.",
+          "needs_approval": false
+        },
+        {
+          "phase": "follow-up",
+          "owner": "Security Analyst",
+          "step": "Report the operator's AI accounts to the provider.",
+          "tool": "provider abuse form",
+          "command": null,
+          "verify": "The report was acknowledged.",
+          "needs_approval": false
+        }
+      ],
+      "decisions": [
+        {
+          "after": 5,
+          "if": "Persistence or data access is found.",
+          "then": "Escalate to incident response.",
+          "else": "Continue with step 6."
+        }
+      ],
+      "escalation": "Escalate to incident response for any confirmed intrusion.",
+      "done_when": [
+        "Source blocked, systems patched and clean, provider informed."
+      ],
+      "kind": "synthetic"
+    },
+    "default_A": {
+      "title": "AI-assisted traditional attack (category default)",
+      "trigger": "Category A alert with a sub-cluster the crosswalk does not list.",
+      "actions": [
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Open the alert and read the incident and its source reference.",
+          "tool": "playbook_tools.py show",
+          "command": "python playbook_generation/playbook_tools.py show --alert {alert_id}",
+          "verify": "It prints the incident text, the source reference and the Mapper result.",
+          "needs_approval": false
+        },
+        {
+          "phase": "contain",
+          "owner": "System Operator",
+          "step": "Contain the affected system or account named in the alert.",
+          "tool": "per system",
+          "command": null,
+          "verify": "It is isolated or suspended.",
+          "needs_approval": true
+        },
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Collect evidence and scope what else is affected.",
+          "tool": "per system",
+          "command": null,
+          "verify": "Affected systems are listed.",
+          "needs_approval": false
+        },
+        {
+          "phase": "recover",
+          "owner": "System Operator",
+          "step": "Restore from a known-good state and apply the recommended control.",
+          "tool": "per system",
+          "command": null,
+          "verify": "The control is in place.",
+          "needs_approval": false
+        }
+      ],
+      "decisions": [],
+      "escalation": "Escalate to incident response when the scope is unclear.",
+      "done_when": [
+        "Contained, scoped, recovered and control applied."
+      ],
+      "kind": "synthetic"
+    },
+    "default_B": {
+      "title": "Attack against an AI system (category default)",
+      "trigger": "Category B alert with a sub-cluster the crosswalk does not list.",
+      "actions": [
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Open the alert and read the incident and its source reference.",
+          "tool": "playbook_tools.py show",
+          "command": "python playbook_generation/playbook_tools.py show --alert {alert_id}",
+          "verify": "It prints the incident text, the source reference and the Mapper result.",
+          "needs_approval": false
+        },
+        {
+          "phase": "contain",
+          "owner": "System Operator",
+          "step": "Contain the affected system or account named in the alert.",
+          "tool": "per system",
+          "command": null,
+          "verify": "It is isolated or suspended.",
+          "needs_approval": true
+        },
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Collect evidence and scope what else is affected.",
+          "tool": "per system",
+          "command": null,
+          "verify": "Affected systems are listed.",
+          "needs_approval": false
+        },
+        {
+          "phase": "recover",
+          "owner": "System Operator",
+          "step": "Restore from a known-good state and apply the recommended control.",
+          "tool": "per system",
+          "command": null,
+          "verify": "The control is in place.",
+          "needs_approval": false
+        }
+      ],
+      "decisions": [],
+      "escalation": "Escalate to incident response when the scope is unclear.",
+      "done_when": [
+        "Contained, scoped, recovered and control applied."
+      ],
+      "kind": "synthetic"
+    },
+    "default_C": {
+      "title": "Attack on an LLM application (category default)",
+      "trigger": "Category C alert with a sub-cluster the crosswalk does not list.",
+      "actions": [
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Open the alert and read the incident and its source reference.",
+          "tool": "playbook_tools.py show",
+          "command": "python playbook_generation/playbook_tools.py show --alert {alert_id}",
+          "verify": "It prints the incident text, the source reference and the Mapper result.",
+          "needs_approval": false
+        },
+        {
+          "phase": "contain",
+          "owner": "System Operator",
+          "step": "Contain the affected system or account named in the alert.",
+          "tool": "per system",
+          "command": null,
+          "verify": "It is isolated or suspended.",
+          "needs_approval": true
+        },
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Collect evidence and scope what else is affected.",
+          "tool": "per system",
+          "command": null,
+          "verify": "Affected systems are listed.",
+          "needs_approval": false
+        },
+        {
+          "phase": "recover",
+          "owner": "System Operator",
+          "step": "Restore from a known-good state and apply the recommended control.",
+          "tool": "per system",
+          "command": null,
+          "verify": "The control is in place.",
+          "needs_approval": false
+        }
+      ],
+      "decisions": [],
+      "escalation": "Escalate to incident response when the scope is unclear.",
+      "done_when": [
+        "Contained, scoped, recovered and control applied."
+      ],
+      "kind": "synthetic"
+    },
+    "default_D": {
+      "title": "Agentic AI threat (category default)",
+      "trigger": "Category D alert with a sub-cluster the crosswalk does not list.",
+      "actions": [
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Open the alert and read the incident and its source reference.",
+          "tool": "playbook_tools.py show",
+          "command": "python playbook_generation/playbook_tools.py show --alert {alert_id}",
+          "verify": "It prints the incident text, the source reference and the Mapper result.",
+          "needs_approval": false
+        },
+        {
+          "phase": "contain",
+          "owner": "System Operator",
+          "step": "Contain the affected system or account named in the alert.",
+          "tool": "per system",
+          "command": null,
+          "verify": "It is isolated or suspended.",
+          "needs_approval": true
+        },
+        {
+          "phase": "investigate",
+          "owner": "Security Analyst",
+          "step": "Collect evidence and scope what else is affected.",
+          "tool": "per system",
+          "command": null,
+          "verify": "Affected systems are listed.",
+          "needs_approval": false
+        },
+        {
+          "phase": "recover",
+          "owner": "System Operator",
+          "step": "Restore from a known-good state and apply the recommended control.",
+          "tool": "per system",
+          "command": null,
+          "verify": "The control is in place.",
+          "needs_approval": false
+        }
+      ],
+      "decisions": [],
+      "escalation": "Escalate to incident response when the scope is unclear.",
+      "done_when": [
+        "Contained, scoped, recovered and control applied."
+      ],
+      "kind": "synthetic"
+    }
   }
 }

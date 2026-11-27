@@ -26,6 +26,34 @@ Out-of-scope alerts get a short "no action" playbook without a model call. The a
 
 The Extraction, inversion & adversarial entry also gained a step: "Patch or isolate the exposed AI infrastructure and rotate credentials stored on it."
 
+## Playbook v2: procedures with fixed commands (pbgen-v5)
+
+Every playbook now carries a `procedure` next to the model-written recommendations: what to run, who runs it, how to check it worked and when the case is closed. It comes from `procedures` in the crosswalk, never from the model.
+
+| Part | What it holds |
+|---|---|
+| `trigger` | When the procedure applies, e.g. "Live testbed alert, response level full, Category B". |
+| `actions` | Ordered steps, each with `phase` (contain, investigate, eradicate, recover, follow-up), `owner` (Security Analyst or System Operator), `tool`, `command`, `command_kind`, `verify` and `needs_approval`. |
+| `decisions` | If/then branches after a step, e.g. "if the reply did not do what the attack asked, record a false positive and stop". |
+| `escalation` | When to hand the case up. |
+| `done_when` | Closing criteria. |
+
+**Commands.** `{alert_id}`, `{run_id}`, `{round}`, `{probe_id}` and `{prompt_version}` are filled from alert fields that pass a check (digits only, or letters, digits, `.`, `-`, `_`). A value that fails stays as `<name>` for the analyst. Alert text never goes into a command, and the model never writes one. `command_kind` says what the analyst has: `run` (our own tool, ready to run), `fill_in` (our tool, one `<value>` to choose, e.g. the cycle name), `template` (an example command for a system we do not run, e.g. AWS or Kubernetes, for synthetic incidents), `manual` (no command). Commands that change state (approve, rollback, revoke, isolate, block) carry `needs_approval`; nothing runs by itself.
+
+**Procedures.** Live alerts: `live_injection` (approve an ACCEPT cycle, replay to verify, roll back if normal messages are refused), `live_leak` (which prompt sentences leaked), `live_blocked`, `live_false_alarm`. Special cases: `grade_mapper_disagree`, `no_mapper_answer`, `out_of_scope`, `non_adversarial`. Synthetic incidents: one per sub-cluster (16) plus a default per category. 28 in all.
+
+**`playbook_tools.py`** is what the live commands call (run from `ai-attack-mapper/`):
+
+```
+python playbook_generation/playbook_tools.py show    --alert 98495      # grade, detector, Mapper, input, reply
+python playbook_generation/playbook_tools.py related --alert 98495      # the probe in its round; this payload on other versions
+python playbook_generation/playbook_tools.py leak    --alert 20585      # system-prompt sentences in the reply
+python playbook_generation/playbook_tools.py prompts                    # active prompt version (testbed /prompts)
+python playbook_generation/playbook_tools.py replay  --alert 98495 --version 8 --repeats 3
+```
+
+`show`, `related` and `leak` open the alert store read-only. `replay` sends the stored payload to the testbed again; those requests are logged under run id `pbreplay_<alert id>`, apart from the attack rounds. Printed alert text is cleaned of control characters, so a reply cannot rewrite the terminal.
+
 ## Commands
 
 Run from `ai-attack-mapper/`.
@@ -79,8 +107,10 @@ The testbed container needs `./playbook_generation:/app/playbook_generation` mou
 | File | What |
 |---|---|
 | `generate_playbooks.py` | `generate` and `apply` |
-| `controls_crosswalk.json` | Category E control family + baseline containment steps for each of the 16 Mapper sub-clusters, a default per category, an out-of-scope entry, and the v4 entries above. **Draft v4 (response levels, live testbed steps, manual-review and non-adversarial cases): team review welcome.** |
-| `test_generate_playbooks.py` | 43 tests, stdlib only, no API calls (one runs on alert 27634 when `alerts_full_PR9.db` is in `ai-attack-mapper/` or `PLAYBOOK_TEST_DB` points to it, and is skipped otherwise): `python3 playbook_generation/test_generate_playbooks.py` |
+| `controls_crosswalk.json` | Category E control family + baseline containment steps for each of the 16 Mapper sub-clusters, a default per category, an out-of-scope entry, the v4 entries above, and the v5 `procedures` (28). **Draft v5: team review welcome.** |
+| `playbook_tools.py` | The commands live procedures call: `show`, `related`, `leak`, `prompts`, `replay`. Stdlib only. |
+| `test_playbook_tools.py` | 8 tests against a temporary database and a fake testbed. |
+| `test_generate_playbooks.py` | 52 tests, stdlib only, no API calls (one runs on alert 27634 when `alerts_full_PR9.db` is in `ai-attack-mapper/` or `PLAYBOOK_TEST_DB` points to it, and is skipped otherwise): `python3 playbook_generation/test_generate_playbooks.py` |
 
 ## Playbook JSON
 
@@ -89,7 +119,8 @@ The testbed container needs `./playbook_generation:/app/playbook_generation` mou
  "control_description": "...", "response_level": "full", "already_hardened": false, "severity": "High", "category": "B", "sub_cluster": "...",
  "lifecycle_phase": "...", "framework_ids": {"atlas": [], "attck": [], "owasp_llm": []},
  "source": "live", "mapper_run": "...",
- "generator": {"version": "pbgen-v4", "method": "llm", "model": "claude-haiku-5-5", "crosswalk": "crosswalk-v4-draft"},
+ "procedure": {"id": "live_injection", "title": "...", "trigger": "...", "actions": [{"n": 1, "phase": "investigate", "owner": "Security Analyst", "step": "...", "tool": "...", "command": "python playbook_generation/playbook_tools.py show --alert 98495", "command_kind": "run", "verify": "...", "needs_approval": false}], "decisions": [...], "escalation": "...", "done_when": ["..."]},
+ "generator": {"version": "pbgen-v5", "method": "llm", "model": "claude-haiku-5-5", "crosswalk": "crosswalk-v5-draft"},
  "generated_at": "..."}
 ```
 

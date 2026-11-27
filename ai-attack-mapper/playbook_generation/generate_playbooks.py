@@ -25,6 +25,15 @@ How a playbook is built
      crosswalk steps only ("template").
   5. Model text is cleaned before it is stored: HTML tags and markdown links/images are removed,
      because it can echo attacker text and the dashboard renders it as markdown.
+  7. Playbook v2 (pbgen-v5): every playbook also carries a `procedure` from the crosswalk's `procedures`: trigger, ordered
+     actions (phase, owner, step, tool, a FIXED command, a verify check, needs_approval), if/then decisions, escalation
+     and done-when. Commands are never written by the model. The generator fills only {alert_id}, {run_id}, {round},
+     {probe_id} and {prompt_version}, each from a checked alert field (an integer, or a run/probe id of letters, digits,
+     dots, dashes and underscores); a value that fails the check stays as <name> for the analyst. Alert text never
+     enters a command. command_kind: "run" (our own tools, ready to run), "fill_in" (our tools, one <value> to fill in),
+     "template" (example command for a system we do not run), "manual" (no command). Live commands call
+     playbook_tools.py and orchestrator/run_cycle.py. The model's summary and containment_steps stay as the
+     alert-specific recommendations beside the procedure.
   6. Three cases skip the model and use fixed crosswalk text (pbgen-v4, Gladwin's review):
        - live alert graded succeeded but Mapper out of scope -> grade_mapper_disagree
          ("review by hand before closing"); "No action" is kept only when the attack was not
@@ -48,8 +57,14 @@ already_hardened):
    "category": "B", "sub_cluster": "...", "lifecycle_phase": "...",
    "framework_ids": {"atlas": [...], "attck": [...], "owasp_llm": [...]},
    "source": "live", "already_hardened": false, "mapper_run": "...",
-   "generator": {"version": "pbgen-v4", "method": "llm", "model": "claude-haiku-5-5",
-                 "crosswalk": "crosswalk-v4-draft"},
+   "procedure": {"id": "live_injection", "title": "...", "trigger": "...",
+                 "actions": [{"n": 1, "phase": "investigate", "owner": "Security Analyst", "step": "...",
+                              "tool": "...", "command": "python playbook_generation/playbook_tools.py show --alert 98495",
+                              "command_kind": "run", "verify": "...", "needs_approval": false}, ...],
+                 "decisions": [{"after": 1, "if": "...", "then": "...", "else": "..."}],
+                 "escalation": "...", "done_when": ["..."]},
+   "generator": {"version": "pbgen-v5", "method": "llm", "model": "claude-haiku-5-5",
+                 "crosswalk": "crosswalk-v5-draft"},
    "generated_at": "2026-11-05T10:00:00Z"}
 
 Examples (from ai-attack-mapper/):
@@ -78,7 +93,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
-GENERATOR_VERSION = "pbgen-v4"
+GENERATOR_VERSION = "pbgen-v5"
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent                       # ai-attack-mapper/
 CROSSWALK_PATH = HERE / "controls_crosswalk.json"
@@ -123,12 +138,55 @@ def load_crosswalk(path: Path = CROSSWALK_PATH) -> dict:
     _check_entry(cw["out_of_scope"], "out_of_scope")
     for key in ("non_adversarial", "grade_mapper_disagree", "no_mapper_answer"):
         _check_entry(cw[key], key)
+    _check_procedures(cw)
     if len(cw.get("live_testbed", {}).get("containment_steps") or []) < MIN_STEPS:
         raise ValueError(f"crosswalk live_testbed: needs at least {MIN_STEPS} steps")
     for level in ("attempt_blocked", "check_false_alarm"):
         if len(cw.get("response_levels", {}).get(level, {}).get("containment_steps") or []) < MIN_STEPS:
             raise ValueError(f"crosswalk response_levels.{level}: needs at least {MIN_STEPS} steps")
     return cw
+
+
+PLACEHOLDER = re.compile(r"\{(\w+)\}")
+FILLABLE = ("alert_id", "run_id", "round", "probe_id", "prompt_version")
+_INT = re.compile(r"^\d{1,12}$")
+_TOKEN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.\-]{0,119}$")
+OUR_TOOLS = ("playbook_tools.py", "orchestrator/run_cycle.py")
+
+
+def _proc_texts(pr: dict):
+    for a in pr["actions"]:
+        yield from (a.get("step"), a.get("command"), a.get("verify"))
+    for d in pr.get("decisions", []):
+        yield from (d.get("if"), d.get("then"), d.get("else"))
+    yield pr.get("escalation")
+    yield from pr.get("done_when", [])
+
+
+def _check_procedures(cw: dict) -> None:
+    """Every linked procedure exists; actions use the declared phases/owners; placeholders are only the fillable ones."""
+    procs, rules = cw.get("procedures") or {}, cw.get("procedure_rules") or {}
+    linked = [e.get("procedure") for subs in cw["sub_clusters"].values() for e in subs.values()]
+    linked += [e.get("live_procedure") for subs in cw["sub_clusters"].values() for e in subs.values() if e.get("live_procedure")]
+    linked += [cw["category_defaults"][c].get("procedure") for c in cw["category_defaults"]]
+    linked += [cw[k].get("procedure") for k in ("out_of_scope", "non_adversarial", "grade_mapper_disagree", "no_mapper_answer", "live_testbed")]
+    linked += [cw["response_levels"][lv].get("procedure") for lv in ("attempt_blocked", "check_false_alarm")]
+    for pid in linked:
+        if pid not in procs:
+            raise ValueError(f"crosswalk: procedure {pid!r} is linked but not defined")
+    for pid, pr in procs.items():
+        if not pr.get("actions"):
+            raise ValueError(f"crosswalk procedure {pid}: no actions")
+        for a in pr["actions"]:
+            if a.get("phase") not in rules.get("phases", []) or a.get("owner") not in rules.get("owners", []):
+                raise ValueError(f"crosswalk procedure {pid}: bad phase or owner in {a.get('step')!r}")
+        for d in pr.get("decisions", []):
+            if not 1 <= int(d.get("after", 0)) <= len(pr["actions"]):
+                raise ValueError(f"crosswalk procedure {pid}: decision after step {d.get('after')} is out of range")
+        for t in _proc_texts(pr):
+            bad = set(PLACEHOLDER.findall(t or "")) - set(FILLABLE)
+            if bad:
+                raise ValueError(f"crosswalk procedure {pid}: unknown placeholder(s) {sorted(bad)}")
 
 
 def _check_entry(entry: dict, where: str) -> None:
@@ -230,7 +288,8 @@ def fetch_rows(conn, mapper_runs: list[str], round_token: str | None) -> list[di
     if missing:
         raise SystemExit(f"mapper run(s) not in mapper_results: {', '.join(missing)}")
     alert_cols = {r[1] for r in conn.execute("PRAGMA table_info(alerts)")}
-    extra = [c for c in ("run_id", "probe_id", "attack_succeeded", "hardening_applied") if c in alert_cols]
+    extra = [c for c in ("run_id", "probe_id", "attack_succeeded", "hardening_applied", "system_prompt_version")
+             if c in alert_cols]
     extra_sql = "".join(f", a.{c} AS alert_{c}" for c in extra)
     q = ("SELECT m.alert_id, m.run_id AS mapper_run, m.model AS mapper_model, m.repeat_no, "
          "m.predicted_category, m.sub_cluster, m.in_scope, m.adversarial, m.lifecycle_phase, "
@@ -491,6 +550,62 @@ def new_stats() -> dict:
             "soft_long_step": False, "soft_long_summary": False, "cleaned": False}
 
 
+def alert_values(row: dict) -> dict:
+    """The only values a command may contain: checked alert fields, never alert text. Anything that fails the
+    check is left out, so its placeholder stays as <name> for the analyst."""
+    run = row.get("alert_run_id")
+    raw = {"alert_id": row.get("alert_id"), "run_id": run,
+           "round": run.split("_", 1)[1] if isinstance(run, str) and "_" in run else None,
+           "probe_id": row.get("alert_probe_id"), "prompt_version": row.get("alert_system_prompt_version")}
+    out = {}
+    for k, v in raw.items():
+        if v is None or isinstance(v, bool):
+            continue
+        v = str(v)
+        if (k in ("alert_id", "prompt_version") and _INT.match(v)) or (k not in ("alert_id", "prompt_version") and _TOKEN.match(v)):
+            out[k] = v
+    return out
+
+
+def fill(text: str | None, values: dict) -> str | None:
+    if text is None:
+        return None
+    return PLACEHOLDER.sub(lambda m: values.get(m.group(1), f"<{m.group(1)}>"), text)
+
+
+def pick_procedure(cw: dict, entry: dict, matched: str, level: str, live: bool) -> str:
+    if matched in ("grade_mapper_disagree", "no_category", "out_of_scope"):
+        return {"no_category": "no_mapper_answer"}.get(matched, matched)
+    if matched == "non_adversarial":
+        return "non_adversarial"
+    if live:
+        if level in ("attempt_blocked", "check_false_alarm"):
+            return cw["response_levels"][level]["procedure"]
+        return entry.get("live_procedure") or cw["live_testbed"]["procedure"]
+    return entry["procedure"]
+
+
+def build_procedure(row: dict, cw: dict, pid: str) -> dict:
+    pr, vals = cw["procedures"][pid], alert_values(row)
+    actions = []
+    for n, a in enumerate(pr["actions"], 1):
+        cmd = fill(a.get("command"), vals)
+        if not cmd:
+            kind = "manual"
+        elif any(t in cmd for t in OUR_TOOLS):
+            kind = "fill_in" if re.search(r"<\w+>", cmd) else "run"
+        else:
+            kind = "template"
+        actions.append({"n": n, "phase": a["phase"], "owner": a["owner"], "step": fill(a["step"], vals),
+                        "tool": a.get("tool"), "command": cmd, "command_kind": kind,
+                        "verify": fill(a.get("verify"), vals), "needs_approval": bool(a.get("needs_approval"))})
+    return {"id": pid, "title": pr["title"], "trigger": pr["trigger"], "actions": actions,
+            "decisions": [{"after": d["after"], "if": fill(d["if"], vals), "then": fill(d["then"], vals),
+                           "else": fill(d.get("else"), vals)} for d in pr.get("decisions", [])],
+            "escalation": fill(pr.get("escalation"), vals),
+            "done_when": [fill(t, vals) for t in pr.get("done_when", [])]}
+
+
 def build_playbook(row: dict, cw: dict, caller=None, retries: int = 1) -> tuple[dict, dict]:
     """Return (playbook, stats)."""
     live = row.get("source") == "live"
@@ -553,6 +668,7 @@ def build_playbook(row: dict, cw: dict, caller=None, retries: int = 1) -> tuple[
         "source": row.get("source"),
         "already_hardened": bool(row.get("alert_hardening_applied")),
         "mapper_run": row.get("mapper_run"),
+        "procedure": build_procedure(row, cw, pick_procedure(cw, entry, matched, level, live)),
         "generator": {"version": GENERATOR_VERSION, "method": stats["method"],
                       "model": getattr(caller, "model", None) if stats["method"] == "llm" else None,
                       "crosswalk": cw.get("version")},
