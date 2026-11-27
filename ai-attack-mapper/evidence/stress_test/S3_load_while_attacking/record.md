@@ -22,7 +22,7 @@
 - Testbed log, S5 rounds: attack round 244, candidate verify 349, base verify 1,032 failed writes. Rows sent by Garak vs stored: 5,124 vs 4,912 / 4,835 / 4,159 (missing 212 / 289 / 965; plus 32 / 62 / 65 harmless messages). Cycle 1 lost 1.
 - S5 had no browser dashboards open, so the dashboards are not the cause. Likely cause (not tested): concurrent background writes to the SQLite alert store while the CPU judge is slow.
 
-- Note on the S5 counts: the failed-write counts per verify round (349 and 1,032) differ by 2 from the missing rows (351 and 1,030) because I counted the failures in clock-time windows and two failures at the boundary between the two verify rounds (10:27 UTC) fell in the neighbouring window. The totals agree exactly (1,381 both ways); the attack round matches exactly (244 = 212 + 32).
+- Note on the S5 counts: the failed-write counts per verify round (349 and 1,032) differ by 2 from the missing rows (351 and 1,030). The likely cause (not checked) is that the failures were counted in clock-time windows, and two failures at the boundary between the two verify rounds fell in the neighbouring window; the differences are -2 and +2. The two verify rounds together agree exactly (1,381 on both sides); with the attack round (244 on both sides) the total is 1,625 on both sides.
 
 ## Consequences for the report
 - Detection and verification figures are computed over STORED rows only. S5: 562 succeeded attacks, 497 flagged (88.4%). The base verify round lost about 19% of rows.
