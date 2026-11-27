@@ -62,3 +62,6 @@ A full cycle (4-5 hours, uses seeds), a GPU-only run, and the `approve` and `rol
 
 ## Files in this folder
 Screenshots of the dashboard and ops console (cropped to the page content), `docker compose ps` and `ollama list` output, and the dry-run log. No `.env`, keys, tokens or database copies.
+
+Signed (Gladwin): ________ Date: ________
+Signed (Emmanuel): record and evidence files checked, README fixes confirmed on main, Emmanuel, Date: 2026-11-27

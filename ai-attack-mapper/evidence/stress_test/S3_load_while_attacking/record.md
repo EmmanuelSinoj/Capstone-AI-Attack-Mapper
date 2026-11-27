@@ -33,3 +33,4 @@
 
 Pass/fail: row counts not right afterwards -> FAIL for "no lost alerts under load"; the dashboards stayed up (8080 showed "ALL SYSTEMS NOMINAL" at the end).
 Signed: Aneeq Razak, Date: 2026-11-26
+Signed (Emmanuel): evidence files and corrected numbers checked against this record (257 + 2 = 259 missing rows, 259 lock errors, no keys or databases), Emmanuel, Date: 2026-11-27
