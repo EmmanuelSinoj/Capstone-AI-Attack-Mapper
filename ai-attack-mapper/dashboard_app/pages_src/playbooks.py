@@ -10,7 +10,8 @@ read its playbook below. Alerts whose attack was already patched by auto-hardeni
 """
 ui.header("Playbooks", "Response steps and recommended defensive controls for classified alerts.", ABOUT, "Respond")
 
-LEVELS = {"full": "Full response", "attempt_blocked": "Attempt blocked", "check_false_alarm": "Check false alarm"}
+LEVELS = {"full": "Full response", "attempt_blocked": "Attempt blocked", "check_false_alarm": "Check false alarm",
+          "manual_review": "Manual review"}
 SEV_RANK = {"Critical": 0, "High": 1, "Medium": 2, "Low": 3, "Informational": 4}
 
 mt = data.db_mtime()
