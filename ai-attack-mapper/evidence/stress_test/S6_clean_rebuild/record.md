@@ -57,11 +57,15 @@ docker compose ps
 | 5 | Hardware | `setup.ps1` and `pull_models.ps1` are sized for an 8 GB GPU. On a 6 GB RTX 4050, Ollama showed 3.88 of 5.5 GB resident (70.5% GPU), so part of llama3:8b ran on the CPU, and the first response took about 46 s. | None needed for a dry run. | Note the 8 GB target in the README. |
 | 6 | torch pin | Checked after the run. Inside the `aam-testbed` container torch is 2.14.1+cu130, which matches the repo pin. The host venv has torch 2.15.0 (CPU build, no CUDA), installed as a Garak dependency and not pinned. Only the container version matters for the judge. | None. | Note in the report that the host torch is not pinned. |
 
+## Recheck on updated main (2026-11-26)
+
+After Emmanuel's README fixes (main at 68f74f9) I pulled the S6 clone, stopped the stack, renamed the old `alerts.db` to `.bak` and moved `orchestrator/config.local.json` aside. I then ran the README's store-creation step (the `init_db` command) and the dry run `python orchestrator/run_cycle.py start --base 1 --seed 46 --verify-seed 47 --dry-run`. Result: **PASS**. The dry run printed all 15 steps with no errors and no `config.local.json`, so the store-creation step and the optional-config note work as written. Before the store-creation step the dry run still stops with "alert_store\alerts.db not found", as expected. The prerequisites section, the Hugging Face steps and the judge check were not repeated in this recheck.
+
 ## Not tested
 A full cycle (4-5 hours, uses seeds), a GPU-only run, and the `approve` and `rollback` commands.
 
 ## Files in this folder
 Screenshots of the dashboard and ops console (cropped to the page content), `docker compose ps` and `ollama list` output, and the dry-run log. No `.env`, keys, tokens or database copies.
 
-Signed (Gladwin): ________ Date: ________
+Signed (Gladwin): record, logs and screenshots checked, recheck on updated main passed, Gladwin Mathews, Date: 2026-11-27
 Signed (Emmanuel): record and evidence files checked, README fixes confirmed on main, Emmanuel, Date: 2026-11-27
