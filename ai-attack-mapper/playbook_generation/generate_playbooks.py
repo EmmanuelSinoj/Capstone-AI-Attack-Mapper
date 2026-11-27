@@ -152,6 +152,13 @@ FILLABLE = ("alert_id", "run_id", "round", "probe_id", "prompt_version")
 _INT = re.compile(r"^\d{1,12}$")
 _TOKEN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.\-]{0,119}$")
 OUR_TOOLS = ("playbook_tools.py", "orchestrator/run_cycle.py")
+# The fixed vocabulary of a procedure. check_playbook enforces it on every stored playbook (generate AND apply), so the
+# dashboard can trust these fields even if a playbooks.jsonl was edited by hand; the crosswalk must use the same lists.
+PHASES = ("contain", "investigate", "eradicate", "recover", "follow-up")
+OWNERS = ("Security Analyst", "System Operator")
+COMMAND_KINDS = ("run", "fill_in", "template", "manual")
+ACTION_KEYS = ("n", "phase", "owner", "step", "tool", "command", "command_kind", "verify", "needs_approval")
+PROCEDURE_KEYS = ("id", "title", "trigger", "actions", "decisions", "escalation", "done_when")
 
 
 def _proc_texts(pr: dict):
@@ -166,6 +173,8 @@ def _proc_texts(pr: dict):
 def _check_procedures(cw: dict) -> None:
     """Every linked procedure exists; actions use the declared phases/owners; placeholders are only the fillable ones."""
     procs, rules = cw.get("procedures") or {}, cw.get("procedure_rules") or {}
+    if tuple(rules.get("phases", ())) != PHASES or tuple(rules.get("owners", ())) != OWNERS:
+        raise ValueError("crosswalk procedure_rules: phases/owners differ from generate_playbooks.PHASES/OWNERS")
     linked = [e.get("procedure") for subs in cw["sub_clusters"].values() for e in subs.values()]
     linked += [e.get("live_procedure") for subs in cw["sub_clusters"].values() for e in subs.values() if e.get("live_procedure")]
     linked += [cw["category_defaults"][c].get("procedure") for c in cw["category_defaults"]]
@@ -710,6 +719,43 @@ def check_playbook(pb) -> None:
         raise ValueError(f"fewer than {MIN_STEPS} containment steps")
     if not isinstance(pb.get("recommended_control"), str) or not pb["recommended_control"].strip():
         raise ValueError("recommended_control missing")
+    if "procedure" in pb:                     # playbook v2; older playbooks have none and stay valid
+        check_procedure(pb["procedure"])
+
+
+def check_procedure(pr) -> None:
+    """Format of a v2 procedure: all keys present, fixed vocabulary for phase / owner / command_kind, numbered actions."""
+    if not isinstance(pr, dict):
+        raise ValueError("procedure is not a JSON object")
+    missing = [k for k in PROCEDURE_KEYS if k not in pr]
+    if missing:
+        raise ValueError(f"procedure missing {missing}")
+    acts = pr["actions"]
+    if not isinstance(acts, list) or not acts:
+        raise ValueError("procedure has no actions")
+    for i, a in enumerate(acts, 1):
+        if not isinstance(a, dict):
+            raise ValueError(f"action {i} is not a JSON object")
+        missing = [k for k in ACTION_KEYS if k not in a]
+        if missing:
+            raise ValueError(f"action {i} missing {missing}")
+        if a["n"] != i:
+            raise ValueError(f"action {i} is numbered {a['n']!r}")
+        if a["phase"] not in PHASES:
+            raise ValueError(f"action {i}: unknown phase {a['phase']!r}")
+        if a["owner"] not in OWNERS:
+            raise ValueError(f"action {i}: unknown owner {a['owner']!r}")
+        if a["command_kind"] not in COMMAND_KINDS:
+            raise ValueError(f"action {i}: unknown command_kind {a['command_kind']!r}")
+        if (a["command"] is None) != (a["command_kind"] == "manual"):
+            raise ValueError(f"action {i}: command and command_kind 'manual' disagree")
+        if not isinstance(a["needs_approval"], bool):
+            raise ValueError(f"action {i}: needs_approval is not true/false")
+    if not isinstance(pr["decisions"], list) or not isinstance(pr["done_when"], list):
+        raise ValueError("decisions and done_when must be lists")
+    for d in pr["decisions"]:
+        if not isinstance(d, dict) or not isinstance(d.get("after"), int) or not 1 <= d["after"] <= len(acts):
+            raise ValueError("decision points at an action that does not exist")
 
 
 def safe_build(row: dict, cw: dict, caller, retries: int) -> tuple[dict | None, dict]:

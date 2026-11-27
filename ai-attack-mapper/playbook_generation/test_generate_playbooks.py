@@ -508,6 +508,44 @@ class TestPlaybookV2(unittest.TestCase):
         with self.assertRaises(ValueError):
             gp._check_procedures(bad)
 
+    def test_procedure_format_is_checked(self):
+        import copy
+        good = gp.build_playbook(self.live, CW)[0]
+        gp.check_playbook(good)                                        # a generated one passes
+        old = {k: v for k, v in good.items() if k != "procedure"}
+        gp.check_playbook(old)                                         # pre-v2 playbooks stay valid
+        cases = [
+            ("missing key", lambda pr: pr.pop("done_when")),
+            ("action missing key", lambda pr: pr["actions"][0].pop("command_kind")),
+            ("unknown command_kind", lambda pr: pr["actions"][0].update(command_kind="exec")),
+            ("unknown phase", lambda pr: pr["actions"][0].update(phase="**click here**")),
+            ("unknown owner", lambda pr: pr["actions"][0].update(owner="[x](http://evil.example)")),
+            ("manual with a command", lambda pr: pr["actions"][0].update(command_kind="manual")),
+            ("approval not a bool", lambda pr: pr["actions"][0].update(needs_approval="yes")),
+            ("bad numbering", lambda pr: pr["actions"][0].update(n=5)),
+            ("decision out of range", lambda pr: pr["decisions"].append({"after": 99, "if": "x", "then": "y", "else": None})),
+            ("no actions", lambda pr: pr.update(actions=[])),
+        ]
+        for name, change in cases:
+            bad = copy.deepcopy(good)
+            change(bad["procedure"])
+            with self.assertRaises(ValueError, msg=name):
+                gp.check_playbook(bad)
+
+    def test_apply_refuses_a_bad_procedure(self):
+        with tempfile.TemporaryDirectory() as d:
+            db, f = str(Path(d) / "t.db"), Path(d) / "bad.jsonl"
+            make_db(db)
+            pb = gp.build_playbook({**self.live, "alert_id": 2}, CW)[0]
+            pb["procedure"]["actions"][0]["command_kind"] = "exec"
+            f.write_text(json.dumps({"alert_id": 2, "playbook": pb}) + "\n")
+            with self.assertRaises(SystemExit):
+                gp.main(["apply", "--db", db, "--in", str(f)])
+            conn = sqlite3.connect(db)
+            stored = conn.execute("SELECT playbook FROM alerts WHERE id = 2").fetchone()[0]
+            conn.close()
+            self.assertIsNone(stored)
+
     def test_generated_file_carries_procedures(self):
         with tempfile.TemporaryDirectory() as d:
             db, out = str(Path(d) / "t.db"), Path(d) / "o"
