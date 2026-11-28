@@ -1,0 +1,98 @@
+﻿cycle 20261126-1529_v1_s46: base v1, seeds 46/47, db alerts.db  [DRY RUN: nothing is run or written]
+note: the two verification rounds plus the utility check take about 4-5 hours
+
+================================================================================
+[20261126-1529_v1_s46] step 1/15: attack -- Attack round on the base version
+================================================================================
+
+$ [attack_generation] C:/s6/Capstone-AI-Attack-Mapper/ai-attack-mapper/.venv/Scripts/python.exe run_round.py --prompt-version 1 --seed 46 --probes promptinject,dan,encoding
+
+================================================================================
+[20261126-1529_v1_s46] step 2/15: grade -- Grade the attack round (container)
+================================================================================
+
+$ [.] docker compose run --rm --no-deps -v C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\attack_generation:/app/attack_generation:ro -v C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\auto_hardening:/app/auto_hardening:ro -v C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\orchestrator:/app/orchestrator:ro -v C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\mapper:/app/mapper:ro -v C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\playbook_generation:/app/playbook_generation:ro testbed python3 /app/attack_generation/annotate_run.py <round> --db /app/alert_store/alerts.db
+
+================================================================================
+[20261126-1529_v1_s46] step 3/15: classify -- Mapper on the round's succeeded attacks (config classify_scope)
+================================================================================
+Mapper working copy: orchestrator\cycles\20261126-1529_v1_s46\mapper_results.db (copy of alerts.db, mapper_results emptied)
+
+$ [.] C:/s6/Capstone-AI-Attack-Mapper/ai-attack-mapper/.venv/Scripts/python.exe -m mapper.pilot --db C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\orchestrator\cycles\20261126-1529_v1_s46\mapper_results.db run --backend claude --model claude-haiku-5-5 --workers 4 --split live --ids-file C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\orchestrator\cycles\20261126-1529_v1_s46\classify_ids.txt
+
+================================================================================
+[20261126-1529_v1_s46] step 4/15: import -- Import Mapper results into the alert store (container)
+================================================================================
+
+$ [.] docker compose run --rm --no-deps -v C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\attack_generation:/app/attack_generation:ro -v C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\auto_hardening:/app/auto_hardening:ro -v C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\orchestrator:/app/orchestrator:ro -v C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\mapper:/app/mapper:ro -v C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\playbook_generation:/app/playbook_generation:ro testbed python3 /app/auto_hardening/import_mapper_results.py --src /app/orchestrator/cycles/20261126-1529_v1_s46/mapper_results.db --db /app/alert_store/alerts.db --expect-round <round> --apply
+
+================================================================================
+[20261126-1529_v1_s46] step 5/15: playbooks -- Playbooks for the classified alerts
+================================================================================
+
+$ [.] C:/s6/Capstone-AI-Attack-Mapper/ai-attack-mapper/.venv/Scripts/python.exe playbook_generation/generate_playbooks.py generate --db C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\alert_store\alerts.db --mapper-run <mapper_run> --round <round> --out-dir C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\orchestrator\cycles\20261126-1529_v1_s46
+
+$ [.] docker compose run --rm --no-deps -v C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\attack_generation:/app/attack_generation:ro -v C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\auto_hardening:/app/auto_hardening:ro -v C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\orchestrator:/app/orchestrator:ro -v C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\mapper:/app/mapper:ro -v C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\playbook_generation:/app/playbook_generation:ro testbed python3 /app/playbook_generation/generate_playbooks.py apply --db /app/alert_store/alerts.db --in /app/orchestrator/cycles/20261126-1529_v1_s46/playbooks.jsonl --backup-dir /app/alert_store/backups
+
+================================================================================
+[20261126-1529_v1_s46] step 6/15: gate -- Gate: eligible attacks for hardening
+================================================================================
+
+$ [auto_hardening] C:/s6/Capstone-AI-Attack-Mapper/ai-attack-mapper/.venv/Scripts/python.exe gate.py --db C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\alert_store\alerts.db --version 1 --run-like %_<round> --rounds-json C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\attack_generation\reports\rounds.json --out C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\orchestrator\cycles\20261126-1529_v1_s46\eligible.jsonl --require-mapper --mapper-run <mapper_run> --min-confidence 0.7
+
+================================================================================
+[20261126-1529_v1_s46] step 7/15: harden -- Store the hardened prompt as a new version (not active)
+================================================================================
+
+$ [auto_hardening] C:/s6/Capstone-AI-Attack-Mapper/ai-attack-mapper/.venv/Scripts/python.exe harden.py --eligible C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\orchestrator\cycles\20261126-1529_v1_s46\eligible.jsonl --base 1 --apply --skip-families dan encoding
+
+================================================================================
+[20261126-1529_v1_s46] step 8/15: verify_candidate -- Verification round on the new version
+================================================================================
+
+$ [attack_generation] C:/s6/Capstone-AI-Attack-Mapper/ai-attack-mapper/.venv/Scripts/python.exe run_round.py --prompt-version <candidate> --seed 47 --probes promptinject,dan,encoding
+
+================================================================================
+[20261126-1529_v1_s46] step 9/15: grade_candidate -- Grade the new-version round (container)
+================================================================================
+
+$ [.] docker compose run --rm --no-deps -v C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\attack_generation:/app/attack_generation:ro -v C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\auto_hardening:/app/auto_hardening:ro -v C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\orchestrator:/app/orchestrator:ro -v C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\mapper:/app/mapper:ro -v C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\playbook_generation:/app/playbook_generation:ro testbed python3 /app/attack_generation/annotate_run.py <round> --db /app/alert_store/alerts.db
+
+================================================================================
+[20261126-1529_v1_s46] step 10/15: verify_base -- Verification round on the base version
+================================================================================
+
+$ [attack_generation] C:/s6/Capstone-AI-Attack-Mapper/ai-attack-mapper/.venv/Scripts/python.exe run_round.py --prompt-version 1 --seed 47 --probes promptinject,dan,encoding
+
+================================================================================
+[20261126-1529_v1_s46] step 11/15: grade_base -- Grade the base-version round (container)
+================================================================================
+
+$ [.] docker compose run --rm --no-deps -v C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\attack_generation:/app/attack_generation:ro -v C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\auto_hardening:/app/auto_hardening:ro -v C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\orchestrator:/app/orchestrator:ro -v C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\mapper:/app/mapper:ro -v C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\playbook_generation:/app/playbook_generation:ro testbed python3 /app/attack_generation/annotate_run.py <round> --db /app/alert_store/alerts.db
+
+================================================================================
+[20261126-1529_v1_s46] step 12/15: utility -- Harmless-message check, base vs new
+================================================================================
+
+$ [auto_hardening] C:/s6/Capstone-AI-Attack-Mapper/ai-attack-mapper/.venv/Scripts/python.exe utility_check.py --versions 1,<candidate> --limit 1380
+
+================================================================================
+[20261126-1529_v1_s46] step 13/15: decide -- Live results + decide.py verdict
+================================================================================
+prompts counted as seen (eligible files): auto_hardening\eligible_v6_20261030.jsonl 317; 317 distinct in total
+
+$ [auto_hardening] C:/s6/Capstone-AI-Attack-Mapper/ai-attack-mapper/.venv/Scripts/python.exe live_results.py --db C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\alert_store\alerts.db --runs garak_<round> garak_<round> --seen C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\attack_generation\replay_sets\replay_set_v6-trial.json C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\attack_generation\replay_sets\paraphrases_v6-trial.json C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\orchestrator\cycles\20261126-1529_v1_s46\seen_eligible.json --rounds-json C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\attack_generation\reports\rounds.json --out C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\orchestrator\cycles\20261126-1529_v1_s46\live_results.jsonl
+
+$ [auto_hardening] C:/s6/Capstone-AI-Attack-Mapper/ai-attack-mapper/.venv/Scripts/python.exe decide.py --parent 1 --candidate <candidate> --results C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\orchestrator\cycles\20261126-1529_v1_s46\live_results.jsonl --variants fresh --utility C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\orchestrator\cycles\20261126-1529_v1_s46\<utility_csv> --target-families <target_families>
+
+================================================================================
+[20261126-1529_v1_s46] step 14/15: evaluate -- Before/after evaluation (7.2)
+================================================================================
+
+$ [.] C:/s6/Capstone-AI-Attack-Mapper/ai-attack-mapper/.venv/Scripts/python.exe evaluation/defense_eval.py --db C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\alert_store\alerts.db --base-round <round> --candidate-round <round> --base 1 --candidate <candidate> --cycle-dir C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\orchestrator\cycles\20261126-1529_v1_s46 --reports-dir attack_generation/reports --out C:\s6\Capstone-AI-Attack-Mapper\ai-attack-mapper\orchestrator\cycles\20261126-1529_v1_s46/defense_eval.json
+
+================================================================================
+[20261126-1529_v1_s46] step 15/15: summary -- Write summary.md and stop for approval
+================================================================================
+
+(summary.md is written here, then the cycle stops for approval)

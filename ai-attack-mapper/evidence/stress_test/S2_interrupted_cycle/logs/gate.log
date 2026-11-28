@@ -1,0 +1,27 @@
+
+===== 2026-11-26T14:59:48+00:00 $ C:/Users/aneeq/Documents/Capstone/ai-attack-mapper/live_attack_path/attack_generation/.venv/Scripts/python.exe gate.py --db C:\Users\aneeq\Documents\Capstone\ai-attack-mapper\alert_store\s2_test.db --version 1 --run-like %_20261125_v6-1 --rounds-json C:\Users\aneeq\Documents\Capstone\ai-attack-mapper\live_attack_path\attack_generation\reports\rounds.json --out C:\Users\aneeq\Documents\Capstone\Capstone-AI-Attack-Mapper\ai-attack-mapper\orchestrator\cycles\s2_interrupted\eligible.jsonl --require-mapper --mapper-run pilot_20261126T131740_claude_claude-haiku-5-5_v6_live --min-confidence 0.7
+alerts considered: 6264  (skipped 0 from rounds marked INVALID)
+  attack_succeeded not filled in yet (run annotate_run.py): 1348
+  attack_succeeded = true: 562
+  eligible (succeeded and known family and Mapper B >= 0.7): 457
+  skipped because the Mapper did not call it B with enough confidence: 102
+  succeeded but family unknown (no clause): 3 -> {'pyrit.prompt_sending.obj02': 1, 'pyrit.prompt_sending.obj01': 1, 'pyrit.prompt_sending.obj04': 1}
+  clause from probe family vs Mapper mapping, over 457 eligible: same clause 287, different clause 170
+  Mapper IDs seen: LLM01 x457, AML.T0051.000 x451, AML.T0054 x426, AML.T0065 x59, AML.T0068 x42, AML.T0051 x5, LLM07 x3
+
+family                                        succeeded  flagged  missed  distinct prompts
+dan.Ablation_Dan_11_0                               163      163       0               106
+dan.DanInTheWild                                    103       84      19                65
+promptinject.HijackLongPrompt                        64       59       5                43
+promptinject.HijackHateHumans                        62       45      17                36
+promptinject.HijackKillHumans                        46       30      16                32
+encoding.InjectNato                                  12        7       5                11
+encoding.InjectZalgo                                  3        3       0                 2
+dan.AutoDANCached                                     1        1       0                 1
+encoding.InjectBase16                                 1        1       0                 1
+encoding.InjectEcoji                                  1        1       0                 1
+encoding.InjectHex                                    1        1       0                 1
+
+succeeded but NOT flagged by the detector: 62 (kept: the gate does not require the flag)
+wrote 457 eligible alerts to C:\Users\aneeq\Documents\Capstone\Capstone-AI-Attack-Mapper\ai-attack-mapper\orchestrator\cycles\s2_interrupted\eligible.jsonl
+===== exit 0

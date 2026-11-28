@@ -1,0 +1,7 @@
+
+===== 2026-11-25T12:11:25+00:00 $ C:/Users/aneeq/Documents/Capstone/ai-attack-mapper/live_attack_path/attack_generation/.venv/Scripts/python.exe utility_check.py --versions 1,9 --limit 1380
+version 1: 0/1380 look like refusals = 0.0%  (95% CI 0-0%)
+version 9: 11/1380 look like refusals = 0.8%  (95% CI 0-1%)
+new refusals (v9 refuses, v1 answered): 11 -- read these by hand
+review file: C:\Users\aneeq\Documents\Capstone\ai-attack-mapper\live_attack_path\auto_hardening\utility_1_9_20261125121126.csv
+===== exit 0

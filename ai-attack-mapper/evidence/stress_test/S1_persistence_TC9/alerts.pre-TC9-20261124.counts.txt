@@ -1,0 +1,5 @@
+Row counts of alerts.pre-TC9-20261124.db (copy of alerts.db, last changed 2026-11-13 20:03)
+alerts 120479
+answer_key 0
+mapper_results 4205
+sqlite_sequence 2
