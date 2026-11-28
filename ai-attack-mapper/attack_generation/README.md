@@ -91,4 +91,4 @@ are being used to produce final numbers rather than to iterate.
 
 Garak's REST generator sends only the prompt, so the testbed cannot know which probe produced a request, and `probe_id` is empty when the row is first written. After each Garak round, `annotate_run.py <round token>` joins the rows back to Garak's own report and hit log. It fills `probe_id` and `attack_succeeded` on that round's alert rows by matching the exact input text. Rows with no matching attempt are left alone and listed, never guessed. Run it with `--dry-run` first. It writes to `alerts.db`, so run it inside the testbed container.
 
-PyRIT tags each request with its objective and a `probe_id` directly. The design notes are in `detection/PLAN_run_probe_ids.md`.
+PyRIT tags each request with its objective and a `probe_id` directly, and `annotate_run.py` also fills `attack_succeeded` on the PyRIT rows. The design notes are in `detection/PLAN_run_probe_ids.md`.
