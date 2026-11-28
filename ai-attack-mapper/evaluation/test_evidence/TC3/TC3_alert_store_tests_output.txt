@@ -1,0 +1,24 @@
+# python3 alert_store/test_alert_store.py (from inside alert_store/), clean export of branch HEAD, 2026-11-09T17:05:05Z
+[ 1] fresh database has every schema.sql column and both views
+[ 2] insert, read-back and query work (probe_id is now stored)
+[ 3] query_alerts / get_alert_by_id hide the answer key unless asked
+[ 4] mapper_input exposes only id, source, input, output (no case title, no key)
+[ 5] update_alert_classification writes classification_confidence, leaves detector confidence alone
+[ 6] save_classification stores category, sub-cluster, flags, framework ids; out-of-scope handled
+[ 7] evaluation_truth pairs ground truth with the prediction for labelled alerts only
+[ 8] the detector's flag survives classification (even out of scope); get_mapper_queue lists unclassified synthetic, flagged live and successful-but-missed live alerts
+[ 9] a database already on the first version of this update gets the corrected evaluation view (the Mapper's call, not the detector flag)
+[10] answer key is protected; unknown columns and invalid categories are rejected
+[11] duplicate source_reference rejected; many live rows without one are fine
+[12] an old alerts.db is upgraded by both init_db() and db.get_connection(), existing rows kept
+[13] upgraded old table gets a timestamp default; old row keeps its id; views point at the new table
+[14] a database from the original schema.sql gets the new columns; existing rows (even odd categories) are kept as they were
+[15] a failed rebuild is rolled back: old table and its data are untouched
+[16] loader test skipped (load_alerts.py / alerts_final.jsonl not in this folder)
+[17] mapper_results keeps every run of an alert apart; re-saving replaces only that run; unusable replies are kept as invalid
+[18] the full answer key is stored apart from the alert, never overwritten by accident, and invisible to the Mapper view
+[19] dev / held-out split is stratified by category, reproducible from the seed, and cannot be quietly redrawn
+[20] mapper_scores marks each run right or wrong against the key, and leaves invalid replies unscored
+[21] answer-key script test skipped (ground_truth_final.json / load_alerts.py / alerts_final.jsonl not in this folder)
+
+All checks passed. Schema, insert, query, views, migration and constraints are working.

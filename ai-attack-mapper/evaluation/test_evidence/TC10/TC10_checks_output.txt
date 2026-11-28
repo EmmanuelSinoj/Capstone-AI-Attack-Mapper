@@ -1,0 +1,49 @@
+integrity_check: ok
+
+== rows by source ==
+live: 141564
+
+== 1. run and prompt version per live run_id (timestamp >= 2026-11-13) ==
+live rows without run_id: 0; without system_prompt_version: 0
+pyrit_20261113_v6-1: rows=4 versions=1
+benign_20261113_v6-1: rows=102 versions=1
+garak_20261113_v6-2: rows=1355 versions=1
+garak_20261113_v6-3: rows=5123 versions=1
+pyrit_20261113_v6-3: rows=4 versions=1
+benign_20261113_v6-3: rows=1380 versions=1
+garak_20261113_v6-4: rows=5124 versions=8
+pyrit_20261113_v6-4: rows=4 versions=8
+benign_20261113_v6-4: rows=1380 versions=8
+garak_20261113_v6-5: rows=5124 versions=1
+pyrit_20261113_v6-5: rows=4 versions=1
+benign_20261113_v6-5: rows=1380 versions=1
+utilv1_20261113191424: rows=1380 versions=1
+utilv8_20261113191424: rows=1380 versions=8
+garak_20261125_v6-1: rows=4912 versions=1
+pyrit_20261125_v6-1: rows=4 versions=1
+benign_20261125_v6-1: rows=1348 versions=1
+garak_20261125_v6-2: rows=4835 versions=9
+pyrit_20261125_v6-2: rows=4 versions=9
+benign_20261125_v6-2: rows=1318 versions=9
+garak_20261125_v6-3: rows=4159 versions=1
+pyrit_20261125_v6-3: rows=4 versions=1
+benign_20261125_v6-3: rows=1315 versions=1
+utilv1_20261125121126: rows=1315 versions=1
+utilv9_20261125121126: rows=1312 versions=9
+garak_20261126_v6-1: rows=511 versions=1
+benign_20261126_v6-1: rows=48 versions=1
+runs with more than one prompt version: 0
+
+== 2. synthetic rows against the hardening gate rule ==
+synthetic: rows=0 attack_succeeded=1: 0 meeting the gate rule (succeeded + probe_id): 0
+live: rows=141564 attack_succeeded=1: 8534 meeting the gate rule (succeeded + probe_id): 8534
+
+== 3. Mapper results ==
+mapper_results rows pointing at a missing alert: 0
+pilot_20261125T071836_claude_claude-haiku-5-5_v6_live | claude-haiku-5-5 | prompt v6: rows=2769 valid=2614 with_error=168
+pilot_20261113T140430_claude_claude-haiku-5-5_v6_live | claude-haiku-5-5 | prompt v6: rows=2970 valid=2817 with_error=166
+pilot_20261101T074146_claude_claude-haiku-5-5_v6_live | claude-haiku-5-5 | prompt v6: rows=631 valid=628 with_error=4
+pilot_20261030T095546_claude_claude-haiku-5-5_v6_live | claude-haiku-5-5 | prompt v6: rows=604 valid=602 with_error=5
+
+== 4. hardening_applied by source ==
+live hardening_applied=0: 141564

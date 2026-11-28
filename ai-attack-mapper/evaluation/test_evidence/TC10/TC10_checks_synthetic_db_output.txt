@@ -1,0 +1,30 @@
+integrity_check: ok
+
+== rows by source ==
+synthetic: 135
+
+== 1. run and prompt version per live run_id (timestamp >= 2020-01-01) ==
+live rows without run_id: 0; without system_prompt_version: 0
+runs with more than one prompt version: 0
+
+== 2. synthetic rows against the hardening gate rule ==
+synthetic: rows=135 attack_succeeded=1: 0 meeting the gate rule (succeeded + probe_id): 0
+live: rows=0 attack_succeeded=1: 0 meeting the gate rule (succeeded + probe_id): 0
+
+== 3. Mapper results ==
+mapper_results rows pointing at a missing alert: 0
+pilot_20261108T061330_claude_claude-haiku-5-5_v7_heldout | claude-haiku-5-5 | prompt v7: rows=119 valid=119 with_error=1
+pilot_20261108T061128_claude_claude-haiku-5-5_v7_dev | claude-haiku-5-5 | prompt v7: rows=16 valid=16 with_error=0
+pilot_20261107T203033_claude_claude-haiku-5-5_v6_dev | claude-haiku-5-5 | prompt v6: rows=16 valid=16 with_error=0
+pilot_20261107T201455_claude_claude-haiku-5-5_v6_heldout | claude-haiku-5-5 | prompt v6: rows=119 valid=119 with_error=0
+pilot_20261021T183555_claude_claude-haiku-5-5_v6_heldout | claude-haiku-5-5 | prompt v6: rows=72 valid=72 with_error=0
+pilot_20261021T182711_claude_claude-haiku-5-5_v6_heldout | claude-haiku-5-5 | prompt v6: rows=72 valid=72 with_error=0
+pilot_20261021T180359_claude_claude-haiku-5-5_v6_dev | claude-haiku-5-5 | prompt v6: rows=48 valid=48 with_error=0
+pilot_20261021T175630_claude_claude-sonnet-5-5_v6_dev | claude-sonnet-5-5 | prompt v6: rows=48 valid=48 with_error=0
+pilot_20261021T174615_claude_claude-haiku-5-5_v6_dev | claude-haiku-5-5 | prompt v6: rows=16 valid=16 with_error=0
+pilot_20261021T173259_claude_claude-sonnet-5-5_v6_dev | claude-sonnet-5-5 | prompt v6: rows=16 valid=16 with_error=0
+pilot_20261020T164821_chat_claude-chat-sonnet-5.5_v6_heldout | claude-chat-sonnet-5.5 | prompt v6: rows=24 valid=24 with_error=0
+pilot_20261020T074948_chat_claude-chat-sonnet-5.5_v6_dev | claude-chat-sonnet-5.5 | prompt v6: rows=32 valid=32 with_error=2
+
+== 4. hardening_applied by source ==
+synthetic hardening_applied=0: 135

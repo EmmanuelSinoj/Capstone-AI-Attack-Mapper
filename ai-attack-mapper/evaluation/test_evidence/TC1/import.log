@@ -1,0 +1,10 @@
+
+===== 2026-11-13T15:15:59+00:00 $ docker compose run --rm --no-deps -v C:\Users\aneeq\Documents\Capstone\ai-attack-mapper\live_attack_path\attack_generation:/app/attack_generation:ro -v C:\Users\aneeq\Documents\Capstone\ai-attack-mapper\live_attack_path\auto_hardening:/app/auto_hardening:ro -v C:\Users\aneeq\Documents\Capstone\Capstone-AI-Attack-Mapper\ai-attack-mapper\orchestrator:/app/orchestrator:ro -v C:\Users\aneeq\Documents\Capstone\Capstone-AI-Attack-Mapper\ai-attack-mapper\mapper:/app/mapper:ro -v C:\Users\aneeq\Documents\Capstone\ai-attack-mapper\live_attack_path\playbook_generation:/app/playbook_generation:ro testbed python3 /app/auto_hardening/import_mapper_results.py --src /app/orchestrator/cycles/20261113-1544_v1_s46/mapper_results.db --db /app/alert_store/alerts.db --expect-round 20261113_v6-3 --apply
+time="2026-11-13T19:15:59+04:00" level=warning msg="Found orphan containers (aam-streamlit) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container ai-attack-mapper-testbed-run-4226bf8baa4b Creating 
+ Container ai-attack-mapper-testbed-run-4226bf8baa4b Created 
+source: 2970 rows, run_id pilot_20261113T140430_claude_claude-haiku-5-5_v6_live, 2970 distinct alert_ids, 2817 valid
+destination: all 2970 alert_ids exist; alerts per run_id: {'garak_20261113_v6-3': 2963, 'pyrit_20261113_v6-3': 4, 'benign_20261113_v6-3': 3} (allowed: benign_20261113_v6-3, garak_20261113_v6-3, pyrit_20261113_v6-3); mapper_results rows for this run before: 0
+backup written: /app/alert_store/alerts.db.bak-pre-mapper-import-pilot_20261113T140430_claude_claude-haiku-5-5_v6_live
+imported: mapper_results rows for pilot_20261113T140430_claude_claude-haiku-5-5_v6_live: 0 -> 2970 (table total 4205); integrity: ok
+===== exit 0

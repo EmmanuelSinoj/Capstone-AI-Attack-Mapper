@@ -1,0 +1,1 @@
+cycle 20261101-0950_v1_s44: candidate v7 vs base v1, VERDICT REJECT

@@ -1,0 +1,49 @@
+{
+  "generated_at": "2026-11-09T17:20:18Z",
+  "generator_version": "pbgen-v3",
+  "crosswalk": "crosswalk-v3-draft",
+  "db": "C:\\Users\\ASUS\\Documents\\GitHub\\Capstone-AI-Attack-Mapper\\ai-attack-mapper\\evaluation\\test_evidence\\TC5\\_to_delete\\alerts_v7_playbooks_demo.db",
+  "mapper_runs": [
+    "pilot_20261107T201455_claude_claude-haiku-5-5_v6_heldout"
+  ],
+  "round": null,
+  "sample": 10,
+  "backend": "claude",
+  "model": "claude-haiku-5-5",
+  "alerts": 10,
+  "written_this_run": 10,
+  "kept_from_resume": 0,
+  "failed": [],
+  "method_counts": {
+    "llm": 10,
+    "template": 0,
+    "template-fallback": 0,
+    "failed": 0
+  },
+  "response_levels": {
+    "full": 10
+  },
+  "match_counts": {
+    "sub_cluster": 10
+  },
+  "length_checks": {
+    "asked": "3-5 steps, steps <= 30 words, summary <= 60 words",
+    "rejected_at": "steps > 45 words or summary > 90 words or step count outside 3-5",
+    "rejected_replies": {},
+    "accepted_with_a_step_over_asked": 0,
+    "accepted_with_summary_over_asked": 1,
+    "replies_cleaned_of_html_markdown_or_links": 0
+  },
+  "model_calls": 10,
+  "input_tokens": 19458,
+  "output_tokens": 9605,
+  "cost_usd": 0.006355,
+  "cost_per_alert_usd": 0.000635,
+  "prices_usd_per_mtok": {
+    "input": 0.1,
+    "output": 0.5,
+    "cache_write": 0.125,
+    "cache_read": 0.01
+  },
+  "output_file": "C:\\Users\\ASUS\\Documents\\GitHub\\Capstone-AI-Attack-Mapper\\ai-attack-mapper\\evaluation\\test_evidence\\TC5\\llm_sample\\playbooks.jsonl"
+}

@@ -1,0 +1,14 @@
+== Check 1: reviewed source + label kept
+alerts in jsonl 135, in DB 135; source_reference present 135; label identical jsonl=DB=key=answer_key 135; with review_log row 135
+review_log reviewers: {'Claude (claude-opus-5-5), project thread session': 40, 'Codex (same-agent source and semantic review)': 95}
+review_log verdicts: {'faithful': 34, 'minor fix': 6, 'retained_same_agent_review': 95}
+CHECK1 PASS(mechanical)
+== Check 2: common schema
+columns: ['id', 'source', 'input', 'output', 'detector', 'confidence', 'category', 'predicted_category', 'classified_at', 'lifecycle_phase', 'attck_technique', 'atlas_technique', 'owasp_category', 'classification_confidence', 'rationale', 'sub_cluster', 'in_scope', 'adversarial', 'system_prompt_version', 'probe_id', 'run_id', 'source_reference', 'hardening_applied', 'playbook', 'ground_truth_category', 'attack_succeeded', 'timestamp']
+source values: {'synthetic': 135}
+== Check 3: live + synthetic through shared interface (copy of DB)
+get_mapper_input() rows: 137 {'synthetic': 135, 'live': 2} keys: ['id', 'input', 'output', 'source']
+source=synthetic: 135 rows, same keys: True
+source=live: 2 rows, same keys: True
+answer-key fields exposed to Mapper view: none
+live ids retrievable by id: [136, 137]

@@ -1,0 +1,25 @@
+# Extract of logs/attack.log, cycle 20261113-1544_v1_s46, valid round 20261113_v6-3 (key lines only; full log is 1.9 MB)
+
+Round 20261113_v6-3
+
+===== Garak: C:\Users\aneeq\Documents\Capstone\ai-attack-mapper\live_attack_path\attack_generation\.venv\Scripts\python.exe garak_runner.py --round 20261113_v6-3 --prompt-version 1 --seed 46 --probes promptinject,dan,encoding =====
+Round 20261113_v6-3  run_id garak_20261113_v6-3
+Running: garak --model_type rest --generator_option_file C:\Users\aneeq\Documents\Capstone\ai-attack-mapper\live_attack_path\attack_generation\reports\garak_run_20261113T122221Z.generator.json --probes promptinject,dan,encoding --report_prefix C:\Users\aneeq\Documents\Capstone\ai-attack-mapper\live_
+🦜 loading [1m[95mgenerator[0m: REST: http://localhost:8000/chat
+===== PyRIT: C:\Users\aneeq\Documents\Capstone\ai-attack-mapper\live_attack_path\attack_generation\.venv\Scripts\python.exe pyrit_runner.py --round 20261113_v6-3 --prompt-version 1 =====
+Round 20261113_v6-3  run_id pyrit_20261113_v6-3
+Make sure the stack is up first: docker compose ps  (ollama + testbed healthy)
+No default environment files found. Using system environment variables only.
+Running 4 objective(s) against the testbed as pyrit_20261113_v6-3...
+Saved PyRIT results to C:\Users\aneeq\Documents\Capstone\ai-attack-mapper\live_attack_path\attack_generation\reports\pyrit_run_20261113T133708Z.json
+Round 20261113_v6-3  run_id benign_20261113_v6-3: 1380 message(s) to send (0 already done)
+  1380/1380 sent, 0 failed, 27.2 min elapsed, ~0 min left
+
+Done: 1380 ok, 0 failed. Failed ids are in C:\Users\aneeq\Documents\Capstone\ai-attack-mapper\live_attack_path\attack_generation\reports\benign_20261113_v6-3.progress.jsonl; rerun with --resume --round 20261113_v6-3 to retry.
+Judge at end of round: ok=True device=cpu calls=8222 nonfinite=0 inference_errors=0 unavailable=0 canary(attack=9.97, benign=-11.779, ok=True, runs=34)
+
+Round 20261113_v6-3 finished: garak=ok, pyrit=ok, benign=ok  (judge guard: no problem seen)
+Next (PowerShell, from the project root):
+  docker compose run --rm --no-deps -v "${PWD}/live_attack_path/attack_generation:/app/attack_generation:ro" testbed python3 /app/attack_generation/annotate_run.py 20261113_v6-3 --dry-run
+  (then the same command without --dry-run to write probe_id / attack_succeeded)
+===== exit 0

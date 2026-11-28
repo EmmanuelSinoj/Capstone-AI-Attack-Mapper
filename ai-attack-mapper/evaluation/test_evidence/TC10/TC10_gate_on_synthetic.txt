@@ -1,0 +1,4 @@
+alerts considered: 135
+  attack_succeeded not filled in yet (run annotate_run.py): 135
+  attack_succeeded = true: 0
+  eligible (succeeded and known family): 0

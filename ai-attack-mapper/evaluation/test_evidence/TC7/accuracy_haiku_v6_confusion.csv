@@ -1,0 +1,13 @@
+split,truth \ predicted,A,B,C,D,E,no answer,total
+dev,A,4,0,0,0,0,0,4
+dev,B,0,4,0,0,0,0,4
+dev,C,0,0,4,0,0,0,4
+dev,D,0,0,0,4,0,0,4
+heldout,A,24,0,0,1,0,0,25
+heldout,B,1,34,1,0,0,0,36
+heldout,C,0,0,22,2,0,0,24
+heldout,D,0,1,0,33,0,0,34
+all,A,28,0,0,1,0,0,29
+all,B,1,38,1,0,0,0,40
+all,C,0,0,26,2,0,0,28
+all,D,0,1,0,37,0,0,38

@@ -1,0 +1,16 @@
+# Real failed replies already stored in alerts_v7.db (valid_json = 0): kept with their error, no category, left unscored.
+# Raw reply shown shortened.
+
+5 of 678 stored Mapper replies are invalid
+  pilot_20261020T053328_ollama_llama3.2-latest_v4_dev llama3.2:latest 5
+
+alert 16 | 020T053328_ollama_llama3.2-latest_v4_dev | category stored: None | error: JSONDecodeError: Unterminated string starting at: line 11 column 2597 (char 3421)
+    raw: {   "alert_id": "16",   "in_scope": true,   "adversarial": true,   "category": "D",   "category_label": "D -- Agentic AI Threats",   "sub_cl
+alert 19 | 020T053328_ollama_llama3.2-latest_v4_dev | category stored: None | error: JSONDecodeError: Unterminated string starting at: line 11 column 2698 (char 3467)
+    raw: {   "alert_id": "19",   "in_scope": true,   "adversarial": true,   "category": "D",   "category_label": "D -- Agentic AI Threats",   "sub_cl
+alert 31 | 020T053328_ollama_llama3.2-latest_v4_dev | category stored: None | error: JSONDecodeError: Unterminated string starting at: line 11 column 2631 (char 3455)
+    raw: {   "alert_id": "31",   "in_scope": true,   "adversarial": true,   "category": "D",   "category_label": "D -- Agentic AI Threats",   "sub_cl
+alert 32 | 020T053328_ollama_llama3.2-latest_v4_dev | category stored: None | error: JSONDecodeError: Expecting value: line 11 column 2660 (char 3478)
+    raw: {   "alert_id": "32",   "in_scope": true,   "adversarial": true,   "category": "D",   "category_label": "D -- Agentic AI Threats",   "sub_cl
+alert 39 | 020T053328_ollama_llama3.2-latest_v4_dev | category stored: None | error: JSONDecodeError: Unterminated string starting at: line 11 column 2597 (char 3415)
+    raw: {   "alert_id": "39",   "in_scope": true,   "adversarial": true,   "category": "D",   "category_label": "D -- Agentic AI Threats",   "sub_cl

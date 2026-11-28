@@ -1,0 +1,6 @@
+Type 1 to re-activate v1 (currently v7 from this cycle): 
+$ [C:\Users\aneeq\Documents\Capstone\ai-attack-mapper] docker compose run --rm --no-deps -v C:\Users\aneeq\Documents\Capstone\ai-attack-mapper\live_attack_path\attack_generation:/app/attack_generation:ro -v C:\Users\aneeq\Documents\Capstone\ai-attack-mapper\live_attack_path\auto_hardening:/app/auto_hardening:ro -v C:\Users\aneeq\Documents\Capstone\Capstone-AI-Attack-Mapper\ai-attack-mapper\orchestrator:/app/orchestrator:ro -v C:\Users\aneeq\Documents\Capstone\Capstone-AI-Attack-Mapper\ai-attack-mapper\mapper:/app/mapper:ro -v C:\Users\aneeq\Documents\Capstone\ai-attack-mapper\live_attack_path\playbook_generation:/app/playbook_generation:ro testbed python3 /app/orchestrator/mark_hardened.py --db /app/alert_store/alerts.db --ids-file /app/orchestrator/cycles/20261101-0950_v1_s44/hardening_ids_0.txt --value 0
+ Container ai-attack-mapper-testbed-run-a322aa565001 Creating 
+ Container ai-attack-mapper-testbed-run-a322aa565001 Created 
+hardening_applied = 0 on 509 of 509 alerts
+v1 active again; hardening_applied reset on 509 alerts

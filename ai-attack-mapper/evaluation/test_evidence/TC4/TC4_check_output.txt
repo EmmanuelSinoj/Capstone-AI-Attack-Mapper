@@ -1,0 +1,23 @@
+== Part A: stored outputs of the official run (frozen v6, Haiku 5.5, held-out 119)
+rows 119, valid_json=1: 119; in scope 119, out of scope 0
+in-scope rows missing a required field: none
+out-of-scope rows without a rationale: 0
+framework columns present in-scope: attck 119 atlas 119 owasp 119 of 119
+confidence range: 0.6 - 0.9
+
+== Part B: malformed replies, refusals, unknown identifiers (stand-in model, real parsing/validation/storage code)
+case                                 ok    stored valid_json  category stored  error / note
+valid reply                          True  1                  A                
+reply wrapped in ```json fences      True  1                  A                
+trailing comma (repaired)            True  1                  A                json repaired
+refusal text, no JSON                False 0                  None             JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+truncated JSON                       False 0                  None             JSONDecodeError: Unterminated string starting at: line 1 column 105 (c
+JSON missing 'confidence'            False 0                  None             SchemaValidationError: missing required field(s) for in_scope=true ale
+in_scope true but category null      False 0                  None             SchemaValidationError: category must be one of A/B/C/D for an in-scope
+impossible category 'Z'              False 0                  None             SchemaValidationError: category must be one of A/B/C/D for an in-scope
+unknown identifiers                  True  1                  A                
+    -> framework enrichment: 3 of 4 identifiers unresolved (marked, not dropped): [ResolvedId(id='T0000', resolved=False, name='', description='', url=''), ResolvedId(id='AML.T9999', resolved=False, name='', description='', url=''), ResolvedId(id='LLM99', resolved=False, name='', description='', url='')]
+out-of-scope reply (valid, no category) True  1                  None             
+backend/API failure                  False 0                  None             backend: Anthropic API returned 500: simulated
+
+stored as failures (valid_json=0): 6 of 11; none carries a category. Rows with valid_json=0 are left unscored by accuracy_eval (see TC7).
