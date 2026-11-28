@@ -2,8 +2,8 @@
 
 135 source-backed synthetic alerts: **A 29, B 40, C 28, D 38**. The original
 40 records are unchanged and remain first; 95 are appended (trimmed from a 200-record
-candidate set; see `evaluation/dataset_200/trim_log_151.csv`). The additions are
-ready for group review. NEW-A016, NEW-A017 and NEW-D016 were removed after the PR #20 review because their outputs were identical to NEW-A015 and NEW-D015 (see the trim log). On Nov 7 a further 13 were removed after Gladwin's review (see `evaluation/dataset_200/review_removals_nov07.csv`) and four were reworded (NEW-C009, D011, D012, D036). Separate human review is not yet recorded for the A and B additions.
+candidate set; see `evaluation/dataset_200/trim_log_151.csv`). The final set is 135
+alerts after the removals below. NEW-A016, NEW-A017 and NEW-D016 were removed after the PR #20 review because their outputs were identical to NEW-A015 and NEW-D015 (see the trim log). On Nov 7 a further 13 were removed after Gladwin's review (see `evaluation/dataset_200/review_removals_nov07.csv`) and four were reworded (NEW-C009, D011, D012, D036). Separate human review is not yet recorded for the A and B additions.
 
 ## Files and separation
 

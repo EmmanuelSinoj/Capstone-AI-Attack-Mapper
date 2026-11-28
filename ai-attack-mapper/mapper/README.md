@@ -149,11 +149,6 @@ streamlit run mapper/dashboard_app.py
 
 ## Notes for the team
 
-- Live path (Aneeq / Emmanuel): `docker-compose.yml` and `testbed/Dockerfile` point at a
-  `live_attack_path/` folder that doesn't exist, and `testbed/app.py` calls
-  `log_interaction()` with 5 arguments while `detection_v2`'s logger takes 4 (the
-  TypeError is swallowed by `_log_interaction_safe`). Until fixed, no live alerts reach
-  the store.
 - Sub-cluster scoring in `mapper_scores` is exact string equality; `pilot.py` also reports
   a normalized match. Listing the answer key's sub-cluster names in the prompt would make
   the exact score meaningful.

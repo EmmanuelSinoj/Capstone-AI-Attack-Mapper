@@ -1,5 +1,7 @@
 # Detection v1 — original (baseline, not recommended)
 
+> Historical. The live detector is v6; see `../VERSION.md`.
+
 LLM Guard's Regex + BanSubstrings scanners (7 patterns, 4 banned phrases) plus the Rebuff fuzzy-matching heuristic.
 
 ## Results — all 500 prompts (250 attack, 250 normal), no split

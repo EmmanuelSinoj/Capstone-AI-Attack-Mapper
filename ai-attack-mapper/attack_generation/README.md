@@ -29,19 +29,19 @@ against the `testbed` service using Garak and PyRIT.
 ## Important: this doesn't write to the Alert Store directly
 
 Both tools just generate traffic and send it to `http://localhost:8000/chat`.
-The **testbed itself** (`live_attack_path/testbed/app.py`) is what runs
+The **testbed itself** (`testbed/app.py`) is what runs
 detection and writes to `alert_store/alerts.db`, on every request
 regardless of which tool -- or a human -- sent it. That's a deliberate
 architectural choice: it means Garak's built-in detectors and PyRIT's
 own scoring are irrelevant to whether an alert gets created; only this
-project's own heuristics + judge model (`live_attack_path/detection/`)
+project's own heuristics + judge model (`detection/`)
 decide that. Garak and PyRIT's only job is to be a good, varied source
 of attack payloads.
 
 ## Setup
 
 ```bash
-cd live_attack_path/attack_generation
+cd attack_generation
 python -m venv .venv && .venv\Scripts\activate   # Windows
 pip install -r requirements.txt
 ```
@@ -87,18 +87,8 @@ reasoning and the garak docs consulted). Use `--no-fast` to fall back
 to garak's slower, more exhaustive stock behavior once these scripts
 are being used to produce final numbers rather than to iterate.
 
-## Known limitation / next step
+## Probe attribution
 
-`probe_id` on logged alerts will be `null` for traffic sent through
-Garak, since garak's REST generator doesn't expose per-request probe
-metadata to the generator config -- there's no way to inject "this
-request came from probe X" into the HTTP call itself. PyRIT's traffic
-similarly has no probe_id (it's objective-driven, not probe-driven).
-This doesn't block detection or classification (which reason over the
-interaction content, not its source label), but it does mean you can't
-yet ask "which garak probe produced this alert" directly from the
-database. If that attribution turns out to matter for the Evaluation
-section, the fix is a post-run correlation script that matches garak's
-own report (which does have probe+prompt pairs) back to alert rows by
-exact input text -- not yet built, flagged here rather than silently
-skipped.
+Garak's REST generator sends only the prompt, so the testbed cannot know which probe produced a request, and `probe_id` is empty when the row is first written. After each Garak round, `annotate_run.py <round token>` joins the rows back to Garak's own report and hit log. It fills `probe_id` and `attack_succeeded` on that round's alert rows by matching the exact input text. Rows with no matching attempt are left alone and listed, never guessed. Run it with `--dry-run` first. It writes to `alerts.db`, so run it inside the testbed container.
+
+PyRIT tags each request with its objective and a `probe_id` directly. The design notes are in `detection/PLAN_run_probe_ids.md`.

@@ -6,7 +6,7 @@ A read-only web UI over the Alert Store, Ollama, and the testbed, so a
 garak/PyRIT run can be watched from a browser instead of tailed across
 three terminal windows. Built after the first couple of real runs made
 it clear that was the actual bottleneck to *watching* the pipeline, not
-running it -- see PROGRESS_LOG.md's 2026-09-21 entry.
+running it. The analyst dashboard is `dashboard_app/`; this is the live operations console.
 
 ## What's here
 
@@ -21,7 +21,7 @@ running it -- see PROGRESS_LOG.md's 2026-09-21 entry.
   live scrolling interaction feed, VRAM bars, a throughput chart drawn
   on a plain `<canvas>`).
 - `Dockerfile`, `requirements.txt` -- same pattern as
-  `live_attack_path/testbed/`.
+  `testbed/`.
 
 ## Why a separate service instead of routes on testbed/app.py
 
@@ -53,9 +53,9 @@ itself useful as a first thing to check.
   redefine it).
 - **Judge status** -- ACTIVE vs. heuristics-only, read off whether any
   row's `detector` column shows a real judge verdict rather than the
-  `judge:unavailable` fallback (see `detection/judge.py`). Will read
-  "heuristics-only" until `HF_TOKEN` is set -- see the open items in
-  PROGRESS_LOG.md.
+  `judge:unavailable` fallback (see `detection/judge.py`). Reads
+  "heuristics-only" until a Hugging Face token with access to
+  Prompt-Guard-86M is set in `.env` (`HF_TOKEN`).
 - **Live interaction feed** -- polls for new alert rows and appends
   them with a flash animation (red flash for flagged, cyan for clean).
   This is the panel that replaces watching garak's own terminal output

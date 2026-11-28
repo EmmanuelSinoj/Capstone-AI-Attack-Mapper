@@ -1,5 +1,7 @@
 # Dataset expansion: evidence and group review
 
+> **Final set: 135 alerts** (A 29, B 40, C 28, D 38), after the Nov 7 review removals at the end of this file. The sections before that describe the 151-alert stage. See `synthetic_alerts/README.md` for the final set. This folder keeps the working records from the 200-candidate stage; no independent group review is recorded.
+
 The dataset has 151 records (A 31, B 40, C 40, D 40), including the unchanged
 original 40. It was trimmed from a 200-record candidate set (see the last section). This is evaluation/research material and must stay outside anything
 supplied to the Mapper as alert input.

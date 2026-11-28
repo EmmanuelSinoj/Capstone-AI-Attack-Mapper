@@ -1,4 +1,6 @@
-# Detection v4 — v2 plus input normalization (recommended)
+# Detection v4 — v2 plus input normalization (superseded)
+
+> Historical. The live detector is v6; see `../VERSION.md`.
 
 v2 unchanged, plus one addition: text is cleaned of invisible/zero-width characters and Unicode-normalized before either detection signal runs. Diff against v2's `heuristics.py` is three lines. `rebuff_heuristics.py` is v2's original (8,800 phrases) — the two new phrase families from v3 are NOT included.
 
