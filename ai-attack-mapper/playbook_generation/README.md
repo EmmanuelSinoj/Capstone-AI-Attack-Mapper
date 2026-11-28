@@ -1,6 +1,6 @@
 # Playbook Generation (WBS 6.1)
 
-**Owner:** Shadi · **Status:** ready for the first full cycle
+**Owner:** Shadi · **Status:** used in both full cycles (generator pbgen-v4). The report calls this output "recommendations". The code, dashboard and file names keep the word "playbook".
 
 Writes a defense playbook into `alerts.playbook` for every alert in the given Mapper run(s), including alerts the Mapper could not answer. The dashboard's Playbooks page reads it.
 
@@ -72,7 +72,7 @@ The testbed container needs `./playbook_generation:/app/playbook_generation` mou
 
 - **Garak's dan grader counts many refusals as successes.** A first hand-check, still waiting on a second reader, found about 89% of its dan "successes" were false. Those alerts get the `full` response level because `attack_succeeded = 1`. This errs on the safe side: an analyst sees full steps for what may have been a refusal. To make this visible, the summary of a dan alert graded as succeeded says the grade needs a manual check of the reply, and the model is given the same caveat. The grade itself is not changed here; correcting it belongs to attack grading (WBS 2.3).
 - **Synthetic alerts are always `full`.** Their real outcome is in the answer key, which the generator must not read.
-- **Crosswalk is a draft.** The control families and steps were written for this project and still need team review.
+- **Crosswalk.** The control families and steps were written for this project. v4 includes the changes from Gladwin's review. The output is advice only and nothing in it is executed automatically.
 
 ## Files
 

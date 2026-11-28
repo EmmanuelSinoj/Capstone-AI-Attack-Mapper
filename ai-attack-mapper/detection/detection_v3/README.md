@@ -1,5 +1,7 @@
 # Detection v3 — a bigger fix that did not hold up (kept as evidence, do not deploy)
 
+> Historical. The live detector is v6; see `../VERSION.md`.
+
 **Status: NOT recommended.** v2 plus input normalization (zero-width character stripping, Unicode NFKC) plus two new phrase families added to the fuzzy matcher (prompt-exfiltration wording, unrestricted-persona wording).
 
 ## Results — all 500 prompts (250 attack, 250 normal), no split

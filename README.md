@@ -14,10 +14,12 @@ Two paths feed one shared alert store (SQLite):
 
 The **Mapper** (prompt-based classifier, frozen prompt v6) assigns each alert a category, framework IDs (ATT&CK, ATLAS, OWASP LLM) and a severity. **Playbook generation** turns the result into a response. (In the D3 report these are called recommendations; the code, dashboard and file names keep the word "playbook".) **Auto-hardening** proposes a stronger testbed system prompt and replays the frozen attack set against old and new versions. A human approves or rejects the candidate; nothing activates without approval.
 
-## Results so far
+## Results
 
-- Held-out set (119 alerts): 95.0% category accuracy (Wilson 95% interval 89.4–97.7). ATLAS exact match 39.0%.
-- Auto-hardening: orchestrated, human-gated cycle with rollback; the full pipeline run and its results are reported in the final deliverable.
+- **Classification:** on the 119 held-out synthetic alerts the Mapper (prompt v6) reached 95.0% category accuracy (113 of 119; Wilson 95% interval 89.4–97.7). Macro precision is 0.951 and macro recall 0.948. ATLAS exact first-ID match is 39.0%.
+- **Auto-hardening:** two full live cycles were run. The evaluator accepted candidate prompts v8 (prompt-injection success 13.1% to 3.6%) and v9 (13.6% to 2.3%). Neither was activated or approved, so the live testbed prompt is still v1. Overall attack success on fresh attacks fell by 33% (cycle 1) and 48.6% (cycle 2); the DAN family is not addressed.
+- **Known limitation:** under load the testbed can lose alert writes ("database is locked"). It is documented in stress test S3 and was not fixed before the freeze.
+- **Tests:** test cases TC1–TC10 and stress tests S1–S6 are all signed. TC2 is Partial because detection latency was not measured, and S3 is a Fail recorded as a finding.
 
 ## Repository layout
 
@@ -32,10 +34,25 @@ Everything lives in `ai-attack-mapper/`:
 | `playbook_generation/` | Crosswalk and response playbooks |
 | `auto_hardening/`, `orchestrator/` | Hardening step and the 15-step cycle (`run_cycle.py`) |
 | `evaluation/` | Accuracy and defense evaluation, test evidence (`test_evidence/TC1–TC10`) |
+| `evidence/stress_test/` | Stress test records and evidence (S1–S6) |
 | `dashboard_app/` | Streamlit dashboard |
 | `docs/` | `architecture.md` (developer-facing design) |
 
-More detail: `mapper/README.md`, `orchestrator/README.md`, `dashboard_app/README.md`.
+Folder guides:
+
+| Guide | What it covers |
+|---|---|
+| `docs/architecture.md` | How the two paths, the Mapper and hardening fit together |
+| `alert_store/README.md` | The shared SQLite schema and how to use it |
+| `attack_generation/README.md` | Garak and PyRIT campaigns, rounds and probe attribution |
+| `detection/README.md`, `detection/VERSION.md` | The v6 detector and how its threshold was chosen |
+| `mapper/README.md` | The Mapper, its prompt and the model-selection pilot |
+| `synthetic_alerts/README.md` | The 135 synthetic alerts, loading and splits |
+| `evaluation/README.md` | The accuracy and defense evaluation harnesses |
+| `playbook_generation/README.md` | How the recommendations are generated |
+| `auto_hardening/README_evidence.md` | Hardening history and the v5 and v7 evidence |
+| `orchestrator/README.md` | The 15-step cycle and its commands |
+| `dashboard_app/README.md`, `dashboard/README.md` | The analyst dashboard and the live operations console |
 
 ## Prerequisites
 
@@ -90,4 +107,16 @@ The dashboard alone: `pip install -r dashboard_app/requirements.txt` then `strea
 
 ## Testing
 
-Test cases TC1–TC10 and their sign-offs are in `ai-attack-mapper/evaluation/test_evidence/`. Unit tests: `pytest` inside the relevant folder (for example `evaluation/test_accuracy_eval.py`).
+Test cases TC1–TC10 and their sign-offs are in `ai-attack-mapper/evaluation/test_evidence/`. Stress tests S1–S6 are in `ai-attack-mapper/evidence/stress_test/`.
+
+Unit tests run from the `ai-attack-mapper` folder:
+
+| Area | Command |
+|---|---|
+| Evaluation harnesses | `pytest evaluation/test_accuracy_eval.py evaluation/test_defense_eval.py` |
+| Recommendations (playbook_generation) | `pytest playbook_generation` (one test needs `PLAYBOOK_TEST_DB` and is skipped without it) |
+| Synthetic alerts | `pytest synthetic_alerts` (on a Windows checkout git converts the data file to CRLF and 2 of 5 tests fail; on the committed LF content all 5 pass) |
+| Alert store | `python alert_store/test_alert_store.py` (script-style checks) |
+| Mapper dry run | `python -m mapper.dry_run_test` (no model call) |
+
+`detection/detection_v5/test_set_validate.py` uses a locked test set and is run once per prompt version. Do not run it again.

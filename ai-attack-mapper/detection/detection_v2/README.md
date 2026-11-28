@@ -1,4 +1,6 @@
-# Detection v2 — Aneeq's version (live in production)
+# Detection v2 — Aneeq's version (historical)
+
+> Superseded. The live detector is v6; see `../VERSION.md`. The judge described below as inert is active in v6.
 
 12 hand-written regex patterns (checked on both prompt and response) + the Rebuff fuzzy matcher + Prompt-Guard-86M as a second-pass judge model (`judge.py`, currently inert — gated HF model, access not yet requested).
 
